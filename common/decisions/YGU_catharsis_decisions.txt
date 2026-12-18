@@ -1,0 +1,106 @@
+# 0.0.6.3.5 — политическое урегулирование после Катарсиса ЕС.
+YGU_post_catharsis = {
+
+    YGU_postcatharsis_integrate_caucasus = {
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            NOT = { has_country_flag = YGU_postcatharsis_caucasus_integrated }
+            OR = {
+                CHE = { exists = yes }
+                DAG = { exists = yes }
+                KBK = { exists = yes }
+                NOA = { exists = yes }
+                ABK = { exists = yes }
+                KUB = { exists = yes }
+            }
+        }
+        available = {
+            AND = {
+                OR = { CHE = { exists = no } CHE = { is_subject_of = YGU } }
+                OR = { DAG = { exists = no } DAG = { is_subject_of = YGU } }
+                OR = { KBK = { exists = no } KBK = { is_subject_of = YGU } }
+                OR = { NOA = { exists = no } NOA = { is_subject_of = YGU } }
+                OR = { ABK = { exists = no } ABK = { is_subject_of = YGU } }
+                OR = { KUB = { exists = no } KUB = { is_subject_of = YGU } }
+            }
+        }
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            if = { limit = { CHE = { exists = yes } } CHE = { every_owned_state = { add_core_of = YGU } } annex_country = { target = CHE transfer_troops = yes } }
+            if = { limit = { DAG = { exists = yes } } DAG = { every_owned_state = { add_core_of = YGU } } annex_country = { target = DAG transfer_troops = yes } }
+            if = { limit = { KBK = { exists = yes } } KBK = { every_owned_state = { add_core_of = YGU } } annex_country = { target = KBK transfer_troops = yes } }
+            if = { limit = { NOA = { exists = yes } } NOA = { every_owned_state = { add_core_of = YGU } } annex_country = { target = NOA transfer_troops = yes } }
+            if = { limit = { ABK = { exists = yes } } ABK = { every_owned_state = { add_core_of = YGU } } annex_country = { target = ABK transfer_troops = yes } }
+            if = { limit = { KUB = { exists = yes } } KUB = { every_owned_state = { add_core_of = YGU } } annex_country = { target = KUB transfer_troops = yes } }
+            set_country_flag = YGU_postcatharsis_caucasus_integrated
+            add_to_variable = { var = yug_integration_progress value = 12 }
+            add_to_variable = { var = yug_unification_fatigue value = 6 }
+            add_to_variable = { var = yug_legitimacy value = -4 }
+            }
+    }
+
+    YGU_postcatharsis_belarus_puppet = {
+        cost = 80
+        fire_only_once = yes
+        visible = {
+            BLR = { exists = yes }
+            NOT = { has_country_flag = YGU_postcatharsis_belarus_settled }
+        }
+        available = {
+            NOT = { has_war_with = BLR }
+            BLR = {
+                exists = yes
+                NOT = { is_subject = yes }
+            }
+        }
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            BLR = {
+                if = {
+                    limit = { is_in_faction = yes }
+                    leave_faction = yes
+                }
+                puppet = YGU
+            }
+            set_country_flag = YGU_postcatharsis_belarus_settled
+            add_to_variable = { var = yug_formal_power value = 5 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_to_variable = { var = yug_unification_fatigue value = 2 }
+        }
+    }
+
+    YGU_postcatharsis_ukraine_alliance = {
+        cost = 60
+        fire_only_once = yes
+        visible = {
+            UKR = { exists = yes }
+            NOT = { has_country_flag = YGU_postcatharsis_ukraine_allied }
+        }
+        available = {
+            NOT = { has_war_with = UKR }
+            UKR = {
+                exists = yes
+                NOT = { is_subject = yes }
+            }
+        }
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            if = {
+                limit = { is_in_faction = no }
+                create_faction = YGU_northern_eurasian_pact
+            }
+            UKR = {
+                if = {
+                    limit = { is_in_faction = yes }
+                    leave_faction = yes
+                }
+                add_to_faction = YGU
+            }
+            set_country_flag = YGU_postcatharsis_ukraine_allied
+            add_to_variable = { var = yug_formal_power value = 3 }
+            add_to_variable = { var = yug_legitimacy value = 3 }
+            add_to_variable = { var = yug_unification_fatigue value = 1 }
+        }
+    }
+}

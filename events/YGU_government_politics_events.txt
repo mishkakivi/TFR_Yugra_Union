@@ -1,0 +1,325 @@
+﻿add_namespace = YGU_government_politics
+
+# Called after a normal post-coup leader is formally installed. This opens a short coalition window.
+country_event = {
+    id = YGU_government_politics.1
+    title = YGU_government_politics.1.t
+    desc = YGU_government_politics.1.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        if = {
+            limit = { NOT = { has_country_flag = YGU_government_politics_started } }
+            set_country_flag = YGU_government_politics_started
+            set_country_flag = YGU_coalition_negotiations_open
+            clr_country_flag = YGU_coalition_phase_completed
+            clr_country_flag = YGU_government_budget_crisis_resolved
+            set_variable = { YGU_coalition_agreements_used = 0 }
+            set_variable = { YGU_political_debt = 0 }
+            remove_ideas = YGU_government_compact_majority
+            remove_ideas = YGU_government_compact_fragile
+            remove_ideas = YGU_government_minority_cabinet
+            country_event = { id = YGU_government_politics.2 days = 60 }
+            country_event = { id = YGU_government_politics.20 days = 180 }
+            country_event = { id = YGU_government_politics.21 days = 360 }
+            country_event = { id = YGU_government_politics.22 days = 540 }
+            country_event = { id = YGU_government_politics.23 days = 720 }
+        }
+    }
+    option = { name = YGU_government_politics.1.a add_political_power = 15 }
+}
+
+# Close negotiations and make the cost of a weak coalition visible.
+country_event = {
+    id = YGU_government_politics.2
+    title = YGU_government_politics.2.t
+    desc = YGU_government_politics.2.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+    immediate = {
+        clr_country_flag = YGU_coalition_negotiations_open
+        set_country_flag = YGU_coalition_phase_completed
+        if = {
+            limit = { check_variable = { YGU_coalition_agreements_used > 1 } }
+            set_country_flag = YGU_government_compact_majority
+            add_ideas = YGU_government_compact_majority
+            add_stability = 0.03
+            add_to_variable = { var = yug_legitimacy value = 2 }
+        }
+        else_if = {
+            limit = { check_variable = { YGU_coalition_agreements_used > 0 } }
+            set_country_flag = YGU_government_compact_fragile
+            add_ideas = YGU_government_compact_fragile
+            add_stability = -0.01
+        }
+        else = {
+            set_country_flag = YGU_government_minority_cabinet
+            add_ideas = YGU_government_minority_cabinet
+            add_stability = -0.04
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+        # The surviving old apparatus can keep services running, but it raises the cost of a clean civilian mandate.
+        if = {
+            limit = { check_variable = { YGU_old_apparatus_influence > 8 } }
+            add_to_variable = { var = yug_shadow_power value = 2 }
+            add_to_variable = { var = yug_elite_loyalty value = 2 }
+        }
+    }
+    option = { name = YGU_government_politics.2.a add_political_power = 5 }
+}
+
+# Promise review: military and veteran guarantees.
+country_event = {
+    id = YGU_government_politics.10
+    title = YGU_government_politics.10.t
+    desc = YGU_government_politics.10.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { has_country_flag = YGU_coalition_promise_military_due }
+    option = {
+        name = YGU_government_politics.10.a
+        clr_country_flag = YGU_coalition_promise_military_due
+        set_country_flag = YGU_promise_military_kept
+        add_to_variable = { var = yug_veterans_influence value = 1 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_stability = 0.02
+        add_political_power = -10
+        add_to_variable = { var = YGU_political_debt value = -1 }
+    }
+    option = {
+        name = YGU_government_politics.10.b
+        clr_country_flag = YGU_coalition_promise_military_due
+        set_country_flag = YGU_promise_military_broken
+        add_to_variable = { var = yug_veterans_influence value = -2 }
+        add_to_variable = { var = yug_legitimacy value = -3 }
+        add_stability = -0.02
+    }
+}
+
+# Promise review: regional revenue and appointments.
+country_event = {
+    id = YGU_government_politics.11
+    title = YGU_government_politics.11.t
+    desc = YGU_government_politics.11.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { has_country_flag = YGU_coalition_promise_regions_due }
+    option = {
+        name = YGU_government_politics.11.a
+        clr_country_flag = YGU_coalition_promise_regions_due
+        set_country_flag = YGU_promise_regions_kept
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -3 }
+        add_political_power = -10
+        add_to_variable = { var = YGU_political_debt value = -1 }
+    }
+    option = {
+        name = YGU_government_politics.11.b
+        clr_country_flag = YGU_coalition_promise_regions_due
+        set_country_flag = YGU_promise_regions_broken
+        add_to_variable = { var = yug_formal_power value = -2 }
+        add_to_variable = { var = yug_shadow_power value = 3 }
+        add_to_variable = { var = yug_legitimacy value = -3 }
+        add_to_variable = { var = yug_resistance value = 3 }
+    }
+}
+
+# Promise review: civil reformers and disclosure of emergency contracts.
+country_event = {
+    id = YGU_government_politics.12
+    title = YGU_government_politics.12.t
+    desc = YGU_government_politics.12.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { has_country_flag = YGU_coalition_promise_reformers_due }
+    option = {
+        name = YGU_government_politics.12.a
+        clr_country_flag = YGU_coalition_promise_reformers_due
+        set_country_flag = YGU_promise_reformers_kept
+        add_to_variable = { var = yug_legitimacy value = 4 }
+        add_to_variable = { var = yug_shadow_power value = -3 }
+        add_to_variable = { var = yug_elite_loyalty value = -2 }
+        add_political_power = -10
+        add_to_variable = { var = YGU_political_debt value = -1 }
+    }
+    option = {
+        name = YGU_government_politics.12.b
+        clr_country_flag = YGU_coalition_promise_reformers_due
+        set_country_flag = YGU_promise_reformers_broken
+        add_to_variable = { var = yug_legitimacy value = -4 }
+        add_to_variable = { var = yug_opposition_strength value = 4 }
+        add_to_variable = { var = yug_elite_loyalty value = 2 }
+    }
+}
+
+# Promise review: energy and transport companies' supply guarantees.
+country_event = {
+    id = YGU_government_politics.13
+    title = YGU_government_politics.13.t
+    desc = YGU_government_politics.13.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { has_country_flag = YGU_coalition_promise_industry_due }
+    option = {
+        name = YGU_government_politics.13.a
+        clr_country_flag = YGU_coalition_promise_industry_due
+        set_country_flag = YGU_promise_industry_kept
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = yug_elite_loyalty value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -10
+        add_to_variable = { var = YGU_political_debt value = -1 }
+    }
+    option = {
+        name = YGU_government_politics.13.b
+        clr_country_flag = YGU_coalition_promise_industry_due
+        set_country_flag = YGU_promise_industry_broken
+        add_to_variable = { var = yug_living_standards value = -1 }
+        add_to_variable = { var = yug_elite_loyalty value = -4 }
+        add_to_variable = { var = yug_legitimacy value = -2 }
+        add_to_variable = { var = yug_shadow_power value = 1 }
+    }
+}
+
+# First government crisis: how to divide scarce revenue between households and export capacity.
+country_event = {
+    id = YGU_government_politics.20
+    title = YGU_government_politics.20.t
+    desc = YGU_government_politics.20.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+    option = {
+        name = YGU_government_politics.20.a
+        set_country_flag = YGU_government_budget_crisis_resolved
+        add_to_variable = { var = yug_living_standards value = 3 }
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_political_power = -15
+        add_stability = 0.02
+        if = { limit = { check_variable = { YGU_political_debt > 0 } } add_to_variable = { var = yug_elite_loyalty value = -1 } add_to_variable = { var = yug_legitimacy value = -1 } }
+    }
+    option = {
+        name = YGU_government_politics.20.b
+        set_country_flag = YGU_government_budget_crisis_resolved
+        add_to_variable = { var = yug_formal_power value = 2 }
+        add_to_variable = { var = YGU_asset_concentration value = 2 }
+        add_to_variable = { var = yug_living_standards value = -1 }
+        add_to_variable = { var = yug_legitimacy value = -2 }
+        add_political_power = 10
+        if = { limit = { check_variable = { YGU_political_debt > 0 } } add_to_variable = { var = yug_elite_loyalty value = -2 } }
+    }
+    option = {
+        name = YGU_government_politics.20.c
+        set_country_flag = YGU_government_budget_crisis_resolved
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_living_standards value = 1 }
+        add_to_variable = { var = yug_shadow_power value = -2 }
+        add_political_power = -10
+        if = { limit = { check_variable = { YGU_political_debt > 0 } } add_to_variable = { var = YGU_political_debt value = -1 } }
+    }
+}
+
+# Second crisis: procurement transparency becomes an institutional test.
+country_event = {
+    id = YGU_government_politics.21
+    title = YGU_government_politics.21.t
+    desc = YGU_government_politics.21.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+    option = {
+        name = YGU_government_politics.21.a
+        set_country_flag = YGU_government_procurement_audited
+        add_to_variable = { var = yug_legitimacy value = 4 }
+        add_to_variable = { var = yug_shadow_power value = -3 }
+        add_to_variable = { var = yug_elite_loyalty value = -3 }
+        if = { limit = { check_variable = { YGU_political_debt > 0 } } add_to_variable = { var = YGU_political_debt value = -1 } }
+    }
+    option = {
+        name = YGU_government_politics.21.b
+        set_country_flag = YGU_government_procurement_limited
+        add_to_variable = { var = yug_formal_power value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_to_variable = { var = yug_shadow_power value = -1 }
+        add_political_power = 10
+    }
+    option = {
+        name = YGU_government_politics.21.c
+        set_country_flag = YGU_government_procurement_postponed
+        add_to_variable = { var = yug_shadow_power value = 3 }
+        add_to_variable = { var = yug_elite_loyalty value = 2 }
+        add_to_variable = { var = yug_legitimacy value = -4 }
+        add_to_variable = { var = yug_opposition_strength value = 4 }
+        add_to_variable = { var = YGU_political_debt value = 1 }
+    }
+}
+
+# Third crisis: veteran benefits and demobilisation compete with the budget for reconstruction.
+country_event = {
+    id = YGU_government_politics.22
+    title = YGU_government_politics.22.t
+    desc = YGU_government_politics.22.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+    option = {
+        name = YGU_government_politics.22.a
+        set_country_flag = YGU_government_demobilisation_agreed
+        add_to_variable = { var = yug_unification_fatigue value = -4 }
+        add_to_variable = { var = yug_veterans_influence value = -3 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_stability = 0.02
+    }
+    option = {
+        name = YGU_government_politics.22.b
+        set_country_flag = YGU_government_veteran_contracts_extended
+        add_to_variable = { var = yug_veterans_influence value = 4 }
+        add_to_variable = { var = yug_unification_fatigue value = 3 }
+        add_to_variable = { var = yug_legitimacy value = -2 }
+        add_political_power = 10
+    }
+    option = {
+        name = YGU_government_politics.22.c
+        set_country_flag = YGU_government_veterans_regional_jobs
+        add_to_variable = { var = yug_living_standards value = 3 }
+        add_to_variable = { var = yug_formal_power value = 1 }
+        add_to_variable = { var = yug_veterans_influence value = -1 }
+        add_political_power = -10
+    }
+}
+
+# Fourth crisis: appointment powers are contested by the centre and regional administrations.
+country_event = {
+    id = YGU_government_politics.23
+    title = YGU_government_politics.23.t
+    desc = YGU_government_politics.23.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+    option = {
+        name = YGU_government_politics.23.a
+        set_country_flag = YGU_government_central_appointments
+        add_to_variable = { var = yug_formal_power value = 4 }
+        add_to_variable = { var = yug_resistance value = 3 }
+        add_to_variable = { var = yug_legitimacy value = -2 }
+    }
+    option = {
+        name = YGU_government_politics.23.b
+        set_country_flag = YGU_government_regional_appointments
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_to_variable = { var = yug_formal_power value = -2 }
+        add_to_variable = { var = yug_resistance value = -4 }
+        add_to_variable = { var = yug_opposition_regions value = -2 }
+    }
+    option = {
+        name = YGU_government_politics.23.c
+        set_country_flag = YGU_government_public_appointments
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_to_variable = { var = yug_elite_loyalty value = -3 }
+        add_political_power = -10
+    }
+}

@@ -1,0 +1,19 @@
+﻿add_namespace = YGU_capacity
+
+country_event = {
+    id = YGU_capacity.1
+    title = YGU_capacity.1.t
+    desc = YGU_capacity.1.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = { name = YGU_capacity.1.a }
+}
+
+country_event = {
+    id = YGU_capacity.2
+    title = YGU_capacity.2.t
+    desc = YGU_capacity.2.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = YGU_capacity.2.a }
+}

@@ -1,0 +1,14 @@
+﻿# Cabinet safety net for dynamically released YGU and saves started on older builds.
+on_actions = {
+    on_monthly = {
+        effect = {
+            if = {
+                limit = {
+                    tag = YGU
+                    has_country_flag = YGU_post_defeat_spawned
+                }
+                YGU_refresh_ministerial_cabinet = yes
+            }
+        }
+    }
+}

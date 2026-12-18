@@ -1,0 +1,97 @@
+﻿# YGU Energy policy — first playable abstraction pass.
+# Direct effects on other countries are intentionally omitted until pipeline/grid connectivity is verified.
+YGU_energy_policy = {
+ YGU_energy_modernisation = {
+  cost = 50
+  fire_only_once = yes
+  visible = {
+   has_country_flag = YGU_reconstruction_program_unlocked
+   OR = { has_completed_focus = YGU_northern_industry has_completed_focus = YGU_oil_rents }
+   NOT = { has_country_flag = YGU_energy_modernisation_completed }
+  }
+  complete_effect = {
+   remove_ideas = YGU_energy_backbone
+   add_ideas = YGU_energy_backbone_modernised
+   set_country_flag = YGU_energy_backbone_established
+   set_country_flag = YGU_energy_modernisation_completed
+   add_stability = 0.01
+   add_to_variable = { var = yug_oil_dependency value = -4 }
+   add_to_variable = { var = yug_living_standards value = 2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ # Oil-rent governance: the choice has ongoing monthly effects and can be revised once per year.
+ YGU_resource_rent_review = {
+  cost = 35
+  days_re_enable = 365
+  visible = {
+   has_country_flag = YGU_reconstruction_program_unlocked
+   has_country_flag = YGU_breakthrough_initialized
+   OR = { has_completed_focus = YGU_northern_industry has_completed_focus = YGU_oil_rents }
+   NOT = { has_country_flag = YGU_resource_review_pending }
+  }
+  complete_effect = {
+   set_country_flag = YGU_resource_review_pending
+   country_event = { id = YGU_resource_governance.1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_putin_energy_bargaining = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_flag_putin has_completed_focus = YGU_putin_economy }
+  complete_effect = {
+   add_timed_idea = { idea = YGU_putin_energy_bargaining_idea days = 180 }
+add_stability = -0.01
+   set_country_flag = YGU_energy_pressure_used
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_medvedev_close_valve = {
+  cost = 50
+  days_re_enable = 240
+  visible = { has_country_flag = YGU_flag_medvedev has_completed_focus = YGU_medvedev_economy }
+  complete_effect = {
+   add_timed_idea = { idea = YGU_medvedev_energy_coercion_idea days = 180 }
+   add_war_support = 0.03
+   add_stability = -0.03
+   add_to_variable = { var = yug_living_standards value = -3 }
+   add_to_variable = { var = yug_elite_loyalty value = 2 }
+   set_country_flag = YGU_energy_pressure_used
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ # 0.0.6.2.0 — pressure campaign stages. These decisions model political and economic costs inside YGU;
+ # no foreign country is damaged until an actual export corridor/target relationship is verified.
+ YGU_energy_pressure_campaign = {
+  cost = 40
+  days_re_enable = 180
+  visible = {
+   has_country_flag = YGU_energy_pressure_used
+   NOT = { has_country_flag = YGU_energy_pressure_campaign_active }
+   OR = { has_country_flag = YGU_flag_putin has_country_flag = YGU_flag_medvedev }
+  }
+  complete_effect = {
+   set_country_flag = YGU_energy_pressure_campaign_active
+   add_to_variable = { var = yug_energy_pressure value = 10 }
+   add_timed_idea = { idea = YGU_energy_pressure_backlash days = 180 }
+   add_stability = -0.01
+}
+  ai_will_do = { factor = 0 }
+ }
+ YGU_energy_restore_contracts = {
+  cost = 25
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_energy_pressure_campaign_active }
+  complete_effect = {
+   clr_country_flag = YGU_energy_pressure_campaign_active
+   add_to_variable = { var = yug_energy_pressure value = -10 }
+   remove_ideas = YGU_energy_pressure_backlash
+   add_stability = 0.02
+   add_political_power = 10
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

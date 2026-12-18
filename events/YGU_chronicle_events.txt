@@ -1,0 +1,180 @@
+add_namespace = YGU_chronicle
+
+# Civilian and administrative stories. Scheduled by the selected leader route.
+
+country_event = {
+ id = YGU_chronicle.1
+ title = YGU_chronicle.1.t
+ desc = YGU_chronicle.1.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.1.a
+  add_to_variable = { var = yug_living_standards value = 2 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_formal_power value = 1 }
+  add_stability = -0.01
+  set_country_flag = YGU_chronicle_citizens_first
+  country_event = { id = YGU_chronicle.2 days = 12 }
+ }
+ option = {
+  name = YGU_chronicle.1.b
+  add_to_variable = { var = yug_elite_loyalty value = 3 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_to_variable = { var = yug_legitimacy value = -1 }
+  add_stability = 0.01
+  set_country_flag = YGU_chronicle_continuity_first
+  country_event = { id = YGU_chronicle.2 days = 12 }
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.2
+ title = YGU_chronicle.2.t
+ desc = YGU_chronicle.2.d
+ picture = GFX_report_event_generic
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.2.a
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  add_to_variable = { var = yug_shadow_power value = -1 }
+  set_country_flag = YGU_chronicle_kitchen_heard
+  country_event = { id = YGU_chronicle.3 days = 28 }
+ }
+ option = {
+  name = YGU_chronicle.2.b
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  set_country_flag = YGU_chronicle_kitchen_dismissed
+  country_event = { id = YGU_chronicle.3 days = 28 }
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.3
+ title = YGU_chronicle.3.t
+ desc = YGU_chronicle.3.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.3.a
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_living_standards value = 2 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+  set_country_flag = YGU_chronicle_public_deadline
+ }
+ option = {
+  name = YGU_chronicle.3.b
+  add_to_variable = { var = yug_elite_loyalty value = 3 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_to_variable = { var = yug_legitimacy value = -3 }
+  set_country_flag = YGU_chronicle_closed_report
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.4
+ title = YGU_chronicle.4.t
+ desc = YGU_chronicle.4.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.4.a
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_shadow_power value = -2 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+  set_country_flag = YGU_zolotov_external_audit
+  country_event = { id = YGU_chronicle.5 days = 18 }
+ }
+ option = {
+  name = YGU_chronicle.4.b
+  add_to_variable = { var = yug_elite_loyalty value = 4 }
+  add_to_variable = { var = yug_shadow_power value = 3 }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  set_country_flag = YGU_zolotov_internal_audit
+  country_event = { id = YGU_chronicle.5 days = 18 }
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.5
+ title = YGU_chronicle.5.t
+ desc = YGU_chronicle.5.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.5.a
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_shadow_power value = -2 }
+  add_stability = -0.01
+  set_country_flag = YGU_zolotov_reviewed_roster
+ }
+ option = {
+  name = YGU_chronicle.5.b
+  add_to_variable = { var = yug_elite_loyalty value = 3 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  set_country_flag = YGU_zolotov_roster_sealed
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.6
+ title = YGU_chronicle.6.t
+ desc = YGU_chronicle.6.d
+ picture = GFX_report_event_generic_army
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.6.a
+  add_to_variable = { var = yug_living_standards value = 2 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_war_memory value = -1 }
+  set_country_flag = YGU_sever_civilian_fuel_priority
+  country_event = { id = YGU_chronicle.7 days = 18 }
+ }
+ option = {
+  name = YGU_chronicle.6.b
+  add_to_variable = { var = yug_veterans_influence value = 3 }
+  add_war_support = 0.02
+  add_to_variable = { var = yug_legitimacy value = -1 }
+  set_country_flag = YGU_sever_military_fuel_priority
+  country_event = { id = YGU_chronicle.7 days = 18 }
+ }
+}
+
+
+country_event = {
+ id = YGU_chronicle.7
+ title = YGU_chronicle.7.t
+ desc = YGU_chronicle.7.d
+ picture = GFX_report_event_generic_army
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_chronicle.7.a
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_integration_progress value = 2 }
+  add_to_variable = { var = yug_unification_fatigue value = -2 }
+  set_country_flag = YGU_sever_convoy_inspection
+ }
+ option = {
+  name = YGU_chronicle.7.b
+  add_to_variable = { var = yug_veterans_influence value = 2 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_to_variable = { var = yug_unification_fatigue value = 3 }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  set_country_flag = YGU_sever_convoy_discipline
+ }
+}
+

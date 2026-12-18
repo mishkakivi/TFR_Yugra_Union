@@ -1,0 +1,172 @@
+characters = {
+ YGU_viktor_zolotov = {
+ name = YGU_viktor_zolotov
+ portraits = {
+   civilian = { large = GFX_YGU_viktor_zolotov small = GFX_YGU_viktor_zolotov }
+   army = { small = "gfx/interface/ideas/SOV/advisors/Viktor Zolotov.png" large = "gfx/leaders/SOV/Viktor Zolotov.dds" }
+ }
+ country_leader = { ideology = military_democracy traits = { YGU_zolotov_security_patron } desc = YGU_viktor_zolotov_desc }
+ can_be_captured = no
+ corps_commander = {
+   traits = { politically_connected infantry_officer organizer }
+   skill = 1
+   attack_skill = 1
+   defense_skill = 3
+   planning_skill = 1
+   logistics_skill = 2
+ }
+ }
+ YGU_sever = {
+ name = YGU_sever
+ portraits = {
+   civilian = { large = GFX_YGU_sever_masked small = GFX_YGU_sever_masked }
+   army = { small = "gfx/interface/ideas/generic/advisors/generic_vacant.png" large = GFX_YGU_sever }
+ }
+ country_leader = { ideology = military_junta traits = { YGU_sever_logistics_commander } desc = YGU_sever_desc }
+ can_be_captured = no
+ corps_commander = {
+   traits = { winter_expert organizer infantry_officer }
+   skill = 2
+   attack_skill = 2
+   defense_skill = 2
+   planning_skill = 2
+   logistics_skill = 3
+ }
+ }
+ # Identity revealed by the Sever route: the user-established lore identifies Sever as Dmitry Utkin.
+ YGU_dmitry_utkin = {
+ name = YGU_dmitry_utkin
+ portraits = { civilian = { large = GFX_YGU_sever  small = GFX_YGU_sever } }
+ country_leader = { ideology = military_junta traits = { YGU_utkin_operational_commander } desc = YGU_dmitry_utkin_desc }
+ }
+ # При поражении России в Первой европейской войне биография включает фронтовую службу медиком.
+ YGU_mikhalkov = {
+ name = YGU_mikhalkov
+ portraits = { civilian = { large = GFX_YGU_mikhalkov  small = GFX_YGU_mikhalkov } }
+ country_leader = {
+ ideology = centrist_pluralism
+ traits = { YGU_frontline_medic }
+ desc = YGU_mikhalkov_desc
+ }
+ }
+ # В победной ветке он остаётся врачом и предпринимателем, но не переживает описанные потери под Ростовом и Москвой.
+ YGU_mikhalkov_victory = {
+ name = YGU_mikhalkov
+ portraits = { civilian = { large = GFX_YGU_mikhalkov  small = GFX_YGU_mikhalkov } }
+ country_leader = {
+ ideology = centrist_pluralism
+ traits = { YGU_regional_reconstructor }
+ desc = YGU_mikhalkov_victory_desc
+ }
+ }
+ YGU_vladimir_putin = {
+ name = YGU_vladimir_putin
+ portraits = { civilian = { large = GFX_YGU_vladimir_putin  small = GFX_YGU_vladimir_putin } }
+ country_leader = { ideology = putinism traits = { YGU_putin_restorer_of_centre } desc = YGU_vladimir_putin_desc }
+ }
+ YGU_dmitry_medvedev = {
+ name = YGU_dmitry_medvedev
+ portraits = { civilian = { large = GFX_YGU_dmitry_medvedev  small = GFX_YGU_dmitry_medvedev } }
+ country_leader = { ideology = ultra_putinism traits = { YGU_medvedev_retribution_doctrine } desc = YGU_dmitry_medvedev_desc }
+ }
+ YGU_alexei_navalny = {
+ name = YGU_alexei_navalny
+ portraits = { civilian = { large = GFX_YGU_alexei_navalny  small = GFX_YGU_alexei_navalny } }
+ country_leader = { ideology = centrist_pluralism traits = { YGU_navalny_public_mandate } desc = YGU_alexei_navalny_desc }
+ }
+
+ YGU_opposition_sokolov = {
+ name = YGU_opposition_sokolov
+ country_leader = { ideology = military_democracy traits = { } desc = YGU_opposition_sokolov_desc }
+ }
+ YGU_opposition_krestov = {
+ name = YGU_opposition_krestov
+ country_leader = { ideology = centrist_pluralism traits = { } desc = YGU_opposition_krestov_desc }
+ }
+ YGU_opposition_belova = {
+ name = YGU_opposition_belova
+ country_leader = { ideology = hybrid_regime traits = { } desc = YGU_opposition_belova_desc }
+ }
+ YGU_opposition_korneev = {
+ name = YGU_opposition_korneev
+ country_leader = { ideology = marxism_leninism traits = { } desc = YGU_opposition_korneev_desc }
+ }
+ YGU_opposition_orlov = {
+ name = YGU_opposition_orlov
+ country_leader = { ideology = populist_sovietism traits = { } desc = YGU_opposition_orlov_desc }
+ }
+ YGU_opposition_yashin = {
+ name = YGU_opposition_yashin
+ country_leader = { ideology = centrist_pluralism traits = { } desc = YGU_opposition_yashin_desc }
+ }
+
+ # Корпоративные лидеры: Богданов — реальный руководитель «Сургутнефтегаза»; его политический маршрут вымышлен.
+ YGU_vladimir_bogdanov = {
+ name = YGU_vladimir_bogdanov
+ country_leader = { ideology = oligarchist traits = { YGU_bogdanov_resource_technocrat } desc = YGU_vladimir_bogdanov_desc }
+ }
+ # Сергей Собянин — художественная роль в альтернативной истории; портрет подключить после проверки источника и прав.
+ YGU_sergei_sobyanin = {
+ name = YGU_sergei_sobyanin
+ country_leader = { ideology = corporatocracy traits = { YGU_sobyanin_admin_pragmatist } desc = YGU_sergei_sobyanin_desc }
+ }
+ YGU_directorate_chair = {
+ name = YGU_directorate_chair
+ country_leader = { ideology = corporatocracy traits = { YGU_directorate_consensus_broker } desc = YGU_directorate_chair_desc }
+ }
+
+ # POLARIS is a fictional digital leader; portrait reuses the existing project artwork.
+ YGU_polaris = {
+ name = YGU_polaris
+ portraits = { civilian = { large = GFX_YGU_polaris_leader  small = GFX_YGU_polaris_leader } }
+ country_leader = { ideology = technocracy traits = { YGU_polaris_algorithmic_governor } desc = YGU_polaris_desc }
+ }
+
+ # Recruited from the post-collapse remnants of the Russian command structure.
+ YGU_andrey_mordvichev = {
+   name = YGU_andrey_mordvichev
+   portraits = {
+     army = { small = "gfx/interface/ideas/generic/advisors/generic_vacant.png" large = "gfx/leaders/SOV/generals/SOV_Andrey_Mordvichev.png" }
+   }
+   can_be_captured = no
+   corps_commander = {
+     traits = { fortress_buster urban_assault_specialist ambusher }
+     skill = 3
+     attack_skill = 3
+     defense_skill = 1
+     planning_skill = 2
+     logistics_skill = 1
+   }
+ }
+ YGU_mikhail_teplinsky = {
+   name = YGU_mikhail_teplinsky
+   portraits = {
+     army = { small = "gfx/interface/ideas/generic/advisors/generic_vacant.png" large = "gfx/leaders/SOV/generals/SOV_Mikhail_Teplinsky.png" }
+   }
+   can_be_captured = no
+   corps_commander = {
+     traits = { adaptable hill_fighter }
+     skill = 2
+     attack_skill = 1
+     defense_skill = 2
+     planning_skill = 2
+     logistics_skill = 2
+   }
+ }
+ YGU_aleksandr_lapin = {
+   name = YGU_aleksandr_lapin
+   portraits = {
+     army = { small = "gfx/interface/ideas/SOV/advisors/Aleksandr Lapin.png" large = "gfx/leaders/SOV/generals/Alexander_Lapin.png" }
+   }
+   can_be_captured = no
+   corps_commander = {
+     traits = { trickster career_officer }
+     skill = 2
+     attack_skill = 2
+     defense_skill = 1
+     planning_skill = 2
+     logistics_skill = 2
+   }
+ }
+
+}

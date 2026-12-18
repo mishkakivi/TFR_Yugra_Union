@@ -1,0 +1,494 @@
+# 0.0.6 — региональные решения для специального пути Севера.
+YGU_sever_reunification = {
+
+ YGU_sever_negotiate_urals = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_urals_selected
+    } has_country_flag = YGU_sever_negotiated_reunification NOT = { has_country_flag = YGU_sever_deal_urals } }
+  available = {
+   AND = {
+    KOM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    OVO = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_urals = yes
+   set_country_flag = YGU_gathered_urals
+   add_to_variable = { var = yug_integration_progress value = 5 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_to_variable = { var = yug_resistance value = -5 }
+   add_to_variable = { var = yug_unification_fatigue value = -1 }
+   set_country_flag = YGU_sever_deal_urals
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sever_operation_urals = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_urals_selected
+    } has_country_flag = YGU_sever_military_reunification NOT = { has_country_flag = YGU_sever_campaign_urals } }
+  complete_effect = {
+   if = { limit = { KOM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KOM } } declare_war_on = { target = KOM type = annex_everything } }
+   if = { limit = { OVO = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = OVO } } declare_war_on = { target = OVO type = annex_everything } }
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_resistance value = -6 }
+   add_to_variable = { var = yug_war_memory value = 3 }
+   army_experience = 5
+   set_country_flag = YGU_sever_campaign_urals
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_sever_negotiate_siberia = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_siberia_selected
+    } has_country_flag = YGU_sever_negotiated_reunification NOT = { has_country_flag = YGU_sever_deal_siberia } }
+  available = {
+   AND = {
+    ALT = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KHA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    YAM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    TAY = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    NEN = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_siberia = yes
+   set_country_flag = YGU_gathered_siberia
+   add_to_variable = { var = yug_integration_progress value = 6 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_resistance value = -5 }
+   add_to_variable = { var = yug_unification_fatigue value = 0 }
+   set_country_flag = YGU_sever_deal_siberia
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sever_operation_siberia = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_siberia_selected
+    } has_country_flag = YGU_sever_military_reunification NOT = { has_country_flag = YGU_sever_campaign_siberia } }
+  complete_effect = {
+   if = { limit = { ALT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = ALT } } declare_war_on = { target = ALT type = annex_everything } }
+   if = { limit = { KHA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KHA } } declare_war_on = { target = KHA type = annex_everything } }
+   if = { limit = { YAM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = YAM } } declare_war_on = { target = YAM type = annex_everything } }
+   if = { limit = { TAY = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = TAY } } declare_war_on = { target = TAY type = annex_everything } }
+   if = { limit = { NEN = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NEN } } declare_war_on = { target = NEN type = annex_everything } }
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_resistance value = -6 }
+   add_to_variable = { var = yug_war_memory value = 3 }
+   army_experience = 5
+   set_country_flag = YGU_sever_campaign_siberia
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_sever_negotiate_volga = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_volga_selected
+    } has_country_flag = YGU_sever_negotiated_reunification NOT = { has_country_flag = YGU_sever_deal_volga } }
+  available = {
+   AND = {
+    DON = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KUB = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KAL = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    TAT = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    BSK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CHU = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    UDM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    MEL = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    VGE = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_volga = yes
+   set_country_flag = YGU_gathered_volga
+   add_to_variable = { var = yug_integration_progress value = 5 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_to_variable = { var = yug_resistance value = -5 }
+   add_to_variable = { var = yug_unification_fatigue value = -1 }
+   set_country_flag = YGU_sever_deal_volga
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sever_operation_volga = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_volga_selected
+    } has_country_flag = YGU_sever_military_reunification NOT = { has_country_flag = YGU_sever_campaign_volga } }
+  complete_effect = {
+   if = { limit = { DON = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = DON } } declare_war_on = { target = DON type = annex_everything } }
+   if = { limit = { KUB = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KUB } } declare_war_on = { target = KUB type = annex_everything } }
+   if = { limit = { KAL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KAL } } declare_war_on = { target = KAL type = annex_everything } }
+   if = { limit = { TAT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = TAT } } declare_war_on = { target = TAT type = annex_everything } }
+   if = { limit = { BSK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = BSK } } declare_war_on = { target = BSK type = annex_everything } }
+   if = { limit = { CHU = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CHU } } declare_war_on = { target = CHU type = annex_everything } }
+   if = { limit = { UDM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = UDM } } declare_war_on = { target = UDM type = annex_everything } }
+   if = { limit = { MEL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = MEL } } declare_war_on = { target = MEL type = annex_everything } }
+   if = { limit = { VGE = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = VGE } } declare_war_on = { target = VGE type = annex_everything } }
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_resistance value = -6 }
+   add_to_variable = { var = yug_war_memory value = 3 }
+   army_experience = 5
+   set_country_flag = YGU_sever_campaign_volga
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_sever_negotiate_northwest = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_northwest_selected
+    } has_country_flag = YGU_sever_negotiated_reunification NOT = { has_country_flag = YGU_sever_deal_northwest } }
+  available = {
+   AND = {
+    NOV = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KAR = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CRI = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    NFJ = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_northwest = yes
+   set_country_flag = YGU_gathered_northwest
+   add_to_variable = { var = yug_integration_progress value = 4 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_resistance value = -5 }
+   add_to_variable = { var = yug_unification_fatigue value = 0 }
+   set_country_flag = YGU_sever_deal_northwest
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sever_operation_northwest = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_northwest_selected
+    } has_country_flag = YGU_sever_military_reunification NOT = { has_country_flag = YGU_sever_campaign_northwest } }
+  complete_effect = {
+   if = { limit = { NOV = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NOV } } declare_war_on = { target = NOV type = annex_everything } }
+   if = { limit = { KAR = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KAR } } declare_war_on = { target = KAR type = annex_everything } }
+   if = { limit = { CRI = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CRI } } declare_war_on = { target = CRI type = annex_everything } }
+   if = { limit = { NFJ = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NFJ } } declare_war_on = { target = NFJ type = annex_everything } }
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_resistance value = -6 }
+   add_to_variable = { var = yug_war_memory value = 3 }
+   army_experience = 5
+   set_country_flag = YGU_sever_campaign_northwest
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_sever_negotiate_far_east = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_far_east_selected
+    } has_country_flag = YGU_sever_negotiated_reunification NOT = { has_country_flag = YGU_sever_deal_far_east } }
+  available = {
+   AND = {
+    BYA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    YAK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    VLA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    FER = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CKK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_far_east = yes
+   set_country_flag = YGU_gathered_far_east
+   add_to_variable = { var = yug_integration_progress value = 5 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_resistance value = -5 }
+   add_to_variable = { var = yug_unification_fatigue value = 0 }
+   set_country_flag = YGU_sever_deal_far_east
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sever_operation_far_east = {
+  cost = 20
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_far_east_selected
+    } has_country_flag = YGU_sever_military_reunification NOT = { has_country_flag = YGU_sever_campaign_far_east } }
+  complete_effect = {
+   if = { limit = { BYA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = BYA } } declare_war_on = { target = BYA type = annex_everything } }
+   if = { limit = { YAK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = YAK } } declare_war_on = { target = YAK type = annex_everything } }
+   if = { limit = { VLA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = VLA } } declare_war_on = { target = VLA type = annex_everything } }
+   if = { limit = { FER = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = FER } } declare_war_on = { target = FER type = annex_everything } }
+   if = { limit = { CKK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CKK } } declare_war_on = { target = CKK type = annex_everything } }
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_resistance value = -6 }
+   add_to_variable = { var = yug_war_memory value = 3 }
+   army_experience = 5
+   set_country_flag = YGU_sever_campaign_far_east
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+}

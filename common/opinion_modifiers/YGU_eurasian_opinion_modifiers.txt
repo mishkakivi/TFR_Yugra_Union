@@ -1,0 +1,4 @@
+opinion_modifiers = {
+YGU_eurasian_security_overture = { value = 25 }
+YGU_eurasian_ultimatum = { value = -35 }
+}

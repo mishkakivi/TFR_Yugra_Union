@@ -1,0 +1,230 @@
+# 0.0.6.3.7.7.3 — военные фронты и сценарный мир; все теги сверены с оригинальными файлами TFR.
+YGU_scripted_unification_campaign = {
+    YGU_open_front_west = {
+        icon = GFX_decision_category_military_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_claim has_country_flag = YGU_unification_method_military NOT = { has_country_flag = YGU_flag_sever } NOT = { has_country_flag = YGU_front_opened_west } OR = {
+            NOV = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KAR = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CRI = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            NFJ = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        available = { OR = {
+            NOV = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KAR = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CRI = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            NFJ = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        complete_effect = {
+            if = { limit = { NOV = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NOV } } declare_war_on = { target = NOV type = annex_everything } }
+            if = { limit = { KAR = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KAR } } declare_war_on = { target = KAR type = annex_everything } }
+            if = { limit = { CRI = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CRI } } declare_war_on = { target = CRI type = annex_everything } }
+            if = { limit = { NFJ = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NFJ } } declare_war_on = { target = NFJ type = annex_everything } }
+            set_country_flag = YGU_front_opened_west
+            add_to_variable = { var = yug_unification_fatigue value = 3 }
+            add_to_variable = { var = yug_war_memory value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+    }
+
+    YGU_open_front_volga_south = {
+        icon = GFX_decision_category_military_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_claim has_country_flag = YGU_unification_method_military NOT = { has_country_flag = YGU_flag_sever } NOT = { has_country_flag = YGU_front_opened_volga_south } OR = {
+            DON = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KUB = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KAL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            TAT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            BSK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CHU = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            UDM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            MEL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            VGE = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        available = { OR = {
+            DON = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KUB = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KAL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            TAT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            BSK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CHU = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            UDM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            MEL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            VGE = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        complete_effect = {
+            if = { limit = { DON = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = DON } } declare_war_on = { target = DON type = annex_everything } }
+            if = { limit = { KUB = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KUB } } declare_war_on = { target = KUB type = annex_everything } }
+            if = { limit = { KAL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KAL } } declare_war_on = { target = KAL type = annex_everything } }
+            if = { limit = { TAT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = TAT } } declare_war_on = { target = TAT type = annex_everything } }
+            if = { limit = { BSK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = BSK } } declare_war_on = { target = BSK type = annex_everything } }
+            if = { limit = { CHU = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CHU } } declare_war_on = { target = CHU type = annex_everything } }
+            if = { limit = { UDM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = UDM } } declare_war_on = { target = UDM type = annex_everything } }
+            if = { limit = { MEL = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = MEL } } declare_war_on = { target = MEL type = annex_everything } }
+            if = { limit = { VGE = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = VGE } } declare_war_on = { target = VGE type = annex_everything } }
+            set_country_flag = YGU_front_opened_volga_south
+            add_to_variable = { var = yug_unification_fatigue value = 3 }
+            add_to_variable = { var = yug_war_memory value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+    }
+
+    YGU_open_front_siberia_north = {
+        icon = GFX_decision_category_military_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_claim has_country_flag = YGU_unification_method_military NOT = { has_country_flag = YGU_flag_sever } NOT = { has_country_flag = YGU_front_opened_siberia_north } OR = {
+            ALT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KHA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KOM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            YAM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            TAY = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            OVO = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            NEN = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            BYA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        available = { OR = {
+            ALT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KHA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            KOM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            YAM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            TAY = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            OVO = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            NEN = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            BYA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        complete_effect = {
+            if = { limit = { ALT = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = ALT } } declare_war_on = { target = ALT type = annex_everything } }
+            if = { limit = { KHA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KHA } } declare_war_on = { target = KHA type = annex_everything } }
+            if = { limit = { KOM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = KOM } } declare_war_on = { target = KOM type = annex_everything } }
+            if = { limit = { YAM = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = YAM } } declare_war_on = { target = YAM type = annex_everything } }
+            if = { limit = { TAY = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = TAY } } declare_war_on = { target = TAY type = annex_everything } }
+            if = { limit = { OVO = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = OVO } } declare_war_on = { target = OVO type = annex_everything } }
+            if = { limit = { NEN = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = NEN } } declare_war_on = { target = NEN type = annex_everything } }
+            if = { limit = { BYA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = BYA } } declare_war_on = { target = BYA type = annex_everything } }
+            set_country_flag = YGU_front_opened_siberia_north
+            add_to_variable = { var = yug_unification_fatigue value = 3 }
+            add_to_variable = { var = yug_war_memory value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+    }
+
+    YGU_open_front_far_east = {
+        icon = GFX_decision_category_military_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_claim has_country_flag = YGU_unification_method_military NOT = { has_country_flag = YGU_flag_sever } NOT = { has_country_flag = YGU_front_opened_far_east } OR = {
+            YAK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            VLA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            FER = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CKK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        available = { OR = {
+            YAK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            VLA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            FER = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+            CKK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } }
+        } }
+        complete_effect = {
+            if = { limit = { YAK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = YAK } } declare_war_on = { target = YAK type = annex_everything } }
+            if = { limit = { VLA = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = VLA } } declare_war_on = { target = VLA type = annex_everything } }
+            if = { limit = { FER = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = FER } } declare_war_on = { target = FER type = annex_everything } }
+            if = { limit = { CKK = { exists = yes NOT = { is_subject_of = YGU } NOT = { has_capitulated = yes } } NOT = { has_war_with = CKK } } declare_war_on = { target = CKK type = annex_everything } }
+            set_country_flag = YGU_front_opened_far_east
+            add_to_variable = { var = yug_unification_fatigue value = 3 }
+            add_to_variable = { var = yug_war_memory value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+    }
+
+    YGU_scripted_peace_russia = {
+        icon = GFX_decision_category_military_operation
+        cost = 0
+        fire_only_once = yes
+        visible = {
+            has_country_flag = YGU_unification_claim
+            has_country_flag = YGU_unification_method_military
+            has_completed_focus = YGU_russia_reunification
+            NOT = { has_country_flag = YGU_russia_scripted_peace_done }
+            OR = {
+                NOT = { has_country_flag = YGU_flag_sever }
+                AND = {
+                    has_country_flag = YGU_sever_campaign_urals
+                    has_country_flag = YGU_sever_campaign_siberia
+                    has_country_flag = YGU_sever_campaign_volga
+                    has_country_flag = YGU_sever_campaign_northwest
+                    has_country_flag = YGU_sever_campaign_far_east
+                }
+            }
+        }
+        available = {
+            NOV = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            KAR = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            CRI = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            NFJ = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            DON = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            KUB = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            KAL = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            TAT = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            BSK = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            CHU = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            UDM = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            MEL = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            VGE = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            ALT = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            KHA = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            KOM = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            YAM = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            TAY = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            OVO = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            NEN = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            BYA = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            YAK = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            VLA = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            FER = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+            CKK = { OR = { exists = no has_capitulated = yes is_subject_of = YGU } }
+        }
+        complete_effect = {
+            if = { limit = { NOV = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = NOV transfer_troops = no } }
+            if = { limit = { KAR = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = KAR transfer_troops = no } }
+            if = { limit = { CRI = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = CRI transfer_troops = no } }
+            if = { limit = { NFJ = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = NFJ transfer_troops = no } }
+            if = { limit = { DON = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = DON transfer_troops = no } }
+            if = { limit = { KUB = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = KUB transfer_troops = no } }
+            if = { limit = { KAL = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = KAL transfer_troops = no } }
+            if = { limit = { TAT = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = TAT transfer_troops = no } }
+            if = { limit = { BSK = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = BSK transfer_troops = no } }
+            if = { limit = { CHU = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = CHU transfer_troops = no } }
+            if = { limit = { UDM = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = UDM transfer_troops = no } }
+            if = { limit = { MEL = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = MEL transfer_troops = no } }
+            if = { limit = { VGE = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = VGE transfer_troops = no } }
+            if = { limit = { ALT = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = ALT transfer_troops = no } }
+            if = { limit = { KHA = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = KHA transfer_troops = no } }
+            if = { limit = { KOM = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = KOM transfer_troops = no } }
+            if = { limit = { YAM = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = YAM transfer_troops = no } }
+            if = { limit = { TAY = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = TAY transfer_troops = no } }
+            if = { limit = { OVO = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = OVO transfer_troops = no } }
+            if = { limit = { NEN = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = NEN transfer_troops = no } }
+            if = { limit = { BYA = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = BYA transfer_troops = no } }
+            if = { limit = { YAK = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = YAK transfer_troops = no } }
+            if = { limit = { VLA = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = VLA transfer_troops = no } }
+            if = { limit = { FER = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = FER transfer_troops = no } }
+            if = { limit = { CKK = { exists = yes OR = { has_capitulated = yes is_subject_of = YGU } } } annex_country = { target = CKK transfer_troops = no } }
+            every_owned_state = { add_core_of = YGU }
+            set_country_flag = YGU_gathered_urals
+            set_country_flag = YGU_gathered_siberia
+            set_country_flag = YGU_gathered_volga
+            set_country_flag = YGU_gathered_northwest
+            set_country_flag = YGU_gathered_far_east
+            set_country_flag = YGU_russia_scripted_peace_done
+            set_country_flag = YGU_unification_confirmed
+            add_ideas = YGU_unification_drive
+            add_to_variable = { var = yug_legitimacy value = 10 }
+            add_to_variable = { var = yug_integration_progress value = 25 }
+            add_to_variable = { var = yug_unification_fatigue value = 6 }
+            country_event = { id = YGU_scripted_peace.59 }
+        }
+    }
+}

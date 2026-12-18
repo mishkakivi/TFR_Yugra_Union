@@ -1,0 +1,194 @@
+add_namespace = YGU_refugee_return
+
+# The allegations made by arriving veterans are deliberately presented as claims to be assessed, not as settled fact.
+country_event = {
+ id = YGU_refugee_return.1
+ title = YGU_refugee_return.1.t
+ desc = YGU_refugee_return.1.d
+ picture = GFX_YGU_war_northern_city_night
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.1.a
+  add_stability = 0.02
+  add_political_power = -10
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_refugees_civilian_office
+  country_event = { id = YGU_refugee_return.2 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.1.b
+  add_political_power = 15
+  add_to_variable = { var = yug_shadow_power value = 4 }
+  set_country_flag = YGU_refugees_security_office
+  country_event = { id = YGU_refugee_return.2 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.2
+ title = YGU_refugee_return.2.t
+ desc = YGU_refugee_return.2.d
+ picture = GFX_YGU_war_snowbound_street
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.2.a
+  add_political_power = -15
+  add_stability = 0.01
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_refugees_american_return_corridor
+  country_event = { id = YGU_refugee_return.3 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.2.b
+  add_political_power = 10
+  add_stability = 0.01
+  add_to_variable = { var = yug_legitimacy value = 1 }
+  set_country_flag = YGU_refugees_american_local_residence
+  country_event = { id = YGU_refugee_return.3 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.3
+ title = YGU_refugee_return.3.t
+ desc = YGU_refugee_return.3.d
+ picture = GFX_YGU_war_arctic_convoy
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.3.a
+  add_political_power = -20
+  add_stability = 0.01
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  set_country_flag = YGU_refugees_russian_civilian_transit
+  country_event = { id = YGU_refugee_return.4 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.3.b
+  add_political_power = 15
+  add_to_variable = { var = yug_formal_power value = 3 }
+  add_to_variable = { var = yug_legitimacy value = -1 }
+  set_country_flag = YGU_refugees_russian_transit_delayed
+  country_event = { id = YGU_refugee_return.4 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.4
+ title = YGU_refugee_return.4.t
+ desc = YGU_refugee_return.4.d
+ picture = GFX_YGU_war_snow_camouflage
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.4.a
+  add_political_power = -15
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_veterans_influence value = -2 }
+  set_country_flag = YGU_refugees_individual_review
+  country_event = { id = YGU_refugee_return.5 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.4.b
+  add_stability = 0.01
+  add_to_variable = { var = yug_veterans_influence value = 4 }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  set_country_flag = YGU_refugees_temporary_protection
+  country_event = { id = YGU_refugee_return.5 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.5
+ title = YGU_refugee_return.5.t
+ desc = YGU_refugee_return.5.d
+ picture = GFX_YGU_war_winter_patrol
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.5.a
+  add_political_power = -10
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+  set_country_flag = YGU_refugees_moscow_files_reviewed
+  country_event = { id = YGU_refugee_return.6 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.5.b
+  add_political_power = 20
+  add_to_variable = { var = yug_formal_power value = 4 }
+  add_to_variable = { var = yug_legitimacy value = -3 }
+  set_country_flag = YGU_refugees_moscow_files_accepted
+  country_event = { id = YGU_refugee_return.6 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.5.c
+  add_to_variable = { var = yug_veterans_influence value = 5 }
+  add_to_variable = { var = yug_shadow_power value = 3 }
+  add_to_variable = { var = yug_legitimacy value = -5 }
+  set_country_flag = YGU_refugees_blanket_amnesty
+  country_event = { id = YGU_refugee_return.6 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.6
+ title = YGU_refugee_return.6.t
+ desc = YGU_refugee_return.6.d
+ picture = GFX_YGU_war_military_transport
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.6.a
+  add_political_power = -15
+  add_stability = 0.02
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_refugees_host_community_support
+  country_event = { id = YGU_refugee_return.7 days = 3 }
+ }
+ option = {
+  name = YGU_refugee_return.6.b
+  add_political_power = 15
+  add_to_variable = { var = yug_formal_power value = 3 }
+  add_stability = -0.01
+  set_country_flag = YGU_refugees_host_community_restrictions
+  country_event = { id = YGU_refugee_return.7 days = 3 }
+ }
+}
+
+country_event = {
+ id = YGU_refugee_return.7
+ title = YGU_refugee_return.7.t
+ desc = YGU_refugee_return.7.d
+ picture = GFX_YGU_war_northern_city_night
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_refugee_return.7.a
+  add_political_power = -20
+  add_stability = 0.02
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_war_memory value = -2 }
+  set_country_flag = YGU_refugee_policy_humanitarian_transit
+  set_country_flag = YGU_refugee_story_complete
+ }
+ option = {
+  name = YGU_refugee_return.7.b
+  add_political_power = -10
+  add_to_variable = { var = yug_veterans_influence value = 2 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_refugee_policy_conditional_protection
+  set_country_flag = YGU_refugee_story_complete
+ }
+ option = {
+  name = YGU_refugee_return.7.c
+  add_political_power = 25
+  add_stability = -0.02
+  add_to_variable = { var = yug_formal_power value = 5 }
+  add_to_variable = { var = yug_legitimacy value = -4 }
+  set_country_flag = YGU_refugee_policy_closed_program
+  set_country_flag = YGU_refugee_story_complete
+ }
+}

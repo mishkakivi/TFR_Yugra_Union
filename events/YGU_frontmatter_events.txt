@@ -1,0 +1,31 @@
+# 0.0.6.3.7.9.7 — original Yugra Union welcome and campaign epilogue.
+# Inspired by the general concept of an introductory country event; no TGSR code or artwork is included.
+add_namespace = YGU_frontmatter
+
+country_event = {
+    id = YGU_frontmatter.1
+    title = YGU_frontmatter.1.t
+    desc = YGU_frontmatter.1.d
+    picture = GFX_YGU_intro_cityscape
+    is_triggered_only = yes
+
+    option = {
+        name = YGU_frontmatter.1.a
+        set_country_flag = YGU_frontmatter_intro_seen
+    }
+}
+
+# This is a campaign epilogue after the decisive European victory/settlement chain,
+# not a claim that a mod can intercept every possible engine-level game-over screen.
+country_event = {
+    id = YGU_frontmatter.2
+    title = YGU_frontmatter.2.t
+    desc = YGU_frontmatter.2.d
+    picture = GFX_YGU_credits_landscape
+    is_triggered_only = yes
+
+    option = {
+        name = YGU_frontmatter.2.a
+        set_country_flag = YGU_frontmatter_credits_seen
+    }
+}

@@ -1,0 +1,27 @@
+add_namespace = YGU_scripted_peace
+
+country_event = {
+    id = YGU_scripted_peace.59
+    title = YGU_scripted_peace.59.t
+    desc = YGU_scripted_peace.59.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = YGU_scripted_peace.59.a
+        add_stability = 0.03
+        add_political_power = 75
+    }
+}
+
+country_event = {
+    id = YGU_scripted_peace.60
+    title = YGU_scripted_peace.60.t
+    desc = YGU_scripted_peace.60.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = YGU_scripted_peace.60.a
+        add_political_power = 100
+        add_war_support = 0.05
+    }
+}

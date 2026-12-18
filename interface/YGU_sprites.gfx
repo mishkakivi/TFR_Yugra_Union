@@ -1,0 +1,46 @@
+spriteTypes = {
+
+ # Manual photo-montage portraits added in 0.0.6.3.7.8.2: Zolotov (user-supplied photo) and Navalny (user-supplied collage cut-out).
+ # The formal Zolotov image is a separately registered sprite; it is not automatically assigned as a stage.
+ # Other unverified concept portraits remain pending real photo sources. Mikhalkov and Polaris assets are intentionally untouched.
+ spriteType = { name = GFX_YGU_viktor_zolotov texturefile = "gfx/leaders/YGU/YGU_viktor_zolotov.png" }
+ spriteType = { name = GFX_YGU_viktor_zolotov_formal texturefile = "gfx/leaders/YGU/YGU_viktor_zolotov_formal.png" }
+ spriteType = { name = GFX_YGU_sever texturefile = "gfx/leaders/YGU/YGU_sever.png" }
+ spriteType = { name = GFX_YGU_sever_masked texturefile = "gfx/leaders/YGU/YGU_sever_masked.png" }
+ spriteType = { name = GFX_YGU_sever_nvg texturefile = "gfx/leaders/YGU/YGU_sever_nvg.png" }
+ spriteType = { name = GFX_YGU_dmitry_aksyonov texturefile = "gfx/leaders/YGU/YGU_dmitry_aksyonov.png" }
+ spriteType = { name = GFX_YGU_mikhalkov texturefile = "gfx/leaders/YGU/YGU_mikhalkov_stage_1.png" }
+ spriteType = { name = GFX_YGU_vladimir_putin texturefile = "gfx/leaders/YGU/YGU_vladimir_putin.png" }
+ spriteType = { name = GFX_YGU_dmitry_medvedev texturefile = "gfx/leaders/YGU/YGU_dmitry_medvedev.png" }
+ spriteType = { name = GFX_YGU_alexei_navalny texturefile = "gfx/leaders/YGU/YGU_alexei_navalny.png" }
+
+ spriteType = { name = GFX_YGU_administration texturefile = "gfx/interface/goals/YGU_administration.png" }
+ spriteType = { name = GFX_YGU_unity texturefile = "gfx/interface/goals/YGU_unity.png" }
+ spriteType = { name = GFX_YGU_memory texturefile = "gfx/interface/goals/YGU_memory.png" }
+ spriteType = { name = GFX_YGU_legitimacy texturefile = "gfx/interface/goals/YGU_legitimacy.png" }
+ spriteType = { name = GFX_YGU_snow texturefile = "gfx/interface/goals/YGU_snow.png" }
+ spriteType = { name = GFX_YGU_oil texturefile = "gfx/interface/goals/YGU_oil.png" }
+ spriteType = { name = GFX_YGU_nuclear texturefile = "gfx/interface/goals/YGU_nuclear.png" }
+ spriteType = { name = GFX_YGU_radio texturefile = "gfx/interface/goals/YGU_radio.png" }
+ spriteType = { name = GFX_YGU_veterans texturefile = "gfx/interface/goals/YGU_veterans.png" }
+
+ # Namespaced sprites used by idea pictures (picture = YGU_*) and custom focus goals.
+ spriteType = { name = GFX_idea_YGU_administration texturefile = "gfx/interface/ideas/YGU_administration.png" }
+ spriteType = { name = GFX_goal_YGU_administration texturefile = "gfx/interface/goals/YGU_administration.png" }
+ spriteType = { name = GFX_idea_YGU_unity texturefile = "gfx/interface/ideas/YGU_unity.png" }
+ spriteType = { name = GFX_goal_YGU_unity texturefile = "gfx/interface/goals/YGU_unity.png" }
+ spriteType = { name = GFX_idea_YGU_memory texturefile = "gfx/interface/ideas/YGU_memory.png" }
+ spriteType = { name = GFX_goal_YGU_memory texturefile = "gfx/interface/goals/YGU_memory.png" }
+ spriteType = { name = GFX_idea_YGU_legitimacy texturefile = "gfx/interface/ideas/YGU_legitimacy.png" }
+ spriteType = { name = GFX_goal_YGU_legitimacy texturefile = "gfx/interface/goals/YGU_legitimacy.png" }
+ spriteType = { name = GFX_idea_YGU_snow texturefile = "gfx/interface/ideas/YGU_snow.png" }
+ spriteType = { name = GFX_goal_YGU_snow texturefile = "gfx/interface/goals/YGU_snow.png" }
+ spriteType = { name = GFX_idea_YGU_oil texturefile = "gfx/interface/ideas/YGU_oil.png" }
+ spriteType = { name = GFX_goal_YGU_oil texturefile = "gfx/interface/goals/YGU_oil.png" }
+ spriteType = { name = GFX_idea_YGU_nuclear texturefile = "gfx/interface/ideas/YGU_nuclear.png" }
+ spriteType = { name = GFX_goal_YGU_nuclear texturefile = "gfx/interface/goals/YGU_nuclear.png" }
+ spriteType = { name = GFX_idea_YGU_radio texturefile = "gfx/interface/ideas/YGU_radio.png" }
+ spriteType = { name = GFX_goal_YGU_radio texturefile = "gfx/interface/goals/YGU_radio.png" }
+ spriteType = { name = GFX_idea_YGU_veterans texturefile = "gfx/interface/ideas/YGU_veterans.png" }
+ spriteType = { name = GFX_goal_YGU_veterans texturefile = "gfx/interface/goals/YGU_veterans.png" }
+}

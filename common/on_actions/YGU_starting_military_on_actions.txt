@@ -1,0 +1,15 @@
+# Save-compatibility bridge: give the initial army/industry package to a YGU formed by an earlier build.
+on_actions = {
+    on_monthly = {
+        effect = {
+            if = {
+                limit = {
+                    tag = YGU
+                    has_country_flag = YGU_post_defeat_spawned
+                    NOT = { has_country_flag = YGU_starting_military_package_granted }
+                }
+                YGU_apply_starting_military_package = yes
+            }
+        }
+    }
+}

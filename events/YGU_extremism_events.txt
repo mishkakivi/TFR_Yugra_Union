@@ -1,0 +1,96 @@
+# 0.0.6.3.7.6.2 — fictional extremist violence in post-collapse Yugra.
+# These groups are fictional splinter cells; the events condemn attacks on civilians
+# and do not describe methods, targets' vulnerabilities, or operational instructions.
+add_namespace = YGU_extremism
+
+country_event = {
+    id = YGU_extremism.1
+    title = YGU_extremism.1.t
+    desc = YGU_extremism.1.d
+    picture = GFX_report_event_generic
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = YGU_extremism.1.a
+        # Open criminal investigation, protection for witnesses, aid for victims.
+        add_political_power = -25
+        add_stability = 0.02
+        add_to_variable = { var = yug_legitimacy value = 4 }
+        add_to_variable = { var = yug_resistance value = -3 }
+        set_country_flag = YGU_extremism_open_investigation
+        country_event = { id = YGU_extremism.2 days = 75 }
+    }
+    option = {
+        name = YGU_extremism.1.b
+        # A fast, opaque sweep brings short-term control at the expense of trust.
+        add_political_power = 15
+        add_stability = -0.02
+        add_to_variable = { var = yug_legitimacy value = -3 }
+        add_to_variable = { var = yug_shadow_power value = 5 }
+        set_country_flag = YGU_extremism_security_sweep
+        country_event = { id = YGU_extremism.2 days = 75 }
+    }
+}
+
+country_event = {
+    id = YGU_extremism.2
+    title = YGU_extremism.2.t
+    desc = YGU_extremism.2.d
+    picture = GFX_report_event_generic
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = YGU_extremism.2.a
+        # Transparent inquiry into a national-Bolshevik-inspired terrorist cell.
+        add_political_power = -20
+        add_stability = 0.01
+        add_to_variable = { var = yug_legitimacy value = 4 }
+        add_to_variable = { var = yug_shadow_power value = -2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        set_country_flag = YGU_extremism_independent_inquiry
+        country_event = { id = YGU_extremism.3 days = 60 }
+    }
+    option = {
+        name = YGU_extremism.2.b
+        # Emergency powers may help the apparatus move quickly, but deepen mistrust.
+        add_stability = -0.02
+        add_war_support = 0.02
+        add_to_variable = { var = yug_formal_power value = 4 }
+        add_to_variable = { var = yug_shadow_power value = 3 }
+        add_to_variable = { var = yug_legitimacy value = -4 }
+        set_country_flag = YGU_extremism_emergency_measures
+        country_event = { id = YGU_extremism.3 days = 60 }
+    }
+}
+
+country_event = {
+    id = YGU_extremism.3
+    title = YGU_extremism.3.t
+    desc = YGU_extremism.3.d
+    picture = GFX_report_event_generic
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = YGU_extremism.3.a
+        # Public findings, support for affected families, and prosecution under law.
+        add_political_power = -20
+        add_stability = 0.03
+        add_to_variable = { var = yug_legitimacy value = 5 }
+        add_to_variable = { var = yug_resistance value = -5 }
+        add_to_variable = { var = yug_shadow_power value = -4 }
+        set_country_flag = YGU_extremism_accountable_response
+    }
+    option = {
+        name = YGU_extremism.3.b
+        # Censorship and blanket restrictions suppress open dissent but empower the security state.
+        add_political_power = 35
+        add_stability = -0.02
+        add_to_variable = { var = yug_legitimacy value = -6 }
+        add_to_variable = { var = yug_shadow_power value = 7 }
+        add_to_variable = { var = yug_resistance value = 3 }
+        set_country_flag = YGU_extremism_emergency_powers
+    }
+}

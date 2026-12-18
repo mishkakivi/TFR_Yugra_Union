@@ -1,0 +1,46 @@
+# 0.0.6.3.7.6.8 — программа восстановления после Второй Европейской войны.
+# Открывается фокусом YGU_secure_the_enclave. Эффекты — внутриигровые абстракции.
+YGU_postwar_reconstruction_decisions = {
+ YGU_repair_critical_heating = {
+  cost = 35
+  days_re_enable = 120
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked check_variable = { var = yug_living_standards value < 95 } }
+  complete_effect = { add_to_variable = { var = yug_living_standards value = 4 } add_to_variable = { var = yug_legitimacy value = 2 } add_stability = 0.01 country_event = { id = YGU_reconstruction.2 } }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_reopen_supply_routes = {
+  cost = 40
+  days_re_enable = 150
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = { add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_integration_progress value = 2 } add_to_variable = { var = yug_legitimacy value = 1 } country_event = { id = YGU_reconstruction.3 } }
+  ai_will_do = { factor = 0.8 }
+ }
+ YGU_temporary_housing_program = {
+  cost = 45
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked check_variable = { var = yug_living_standards value < 98 } }
+  complete_effect = { add_to_variable = { var = yug_living_standards value = 5 } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_unification_fatigue value = -1 } }
+  ai_will_do = { factor = 0.8 }
+ }
+ YGU_restore_local_power_grid = {
+  cost = 40
+  days_re_enable = 150
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = { add_to_variable = { var = yug_living_standards value = 3 } add_to_variable = { var = yug_oil_dependency value = -1 } add_stability = 0.01 }
+  ai_will_do = { factor = 0.8 }
+ }
+ YGU_retrain_displaced_workers = {
+  cost = 30
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = { add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_elite_loyalty value = 1 } add_political_power = 15 }
+  ai_will_do = { factor = 0.7 }
+ }
+ YGU_publish_reconstruction_accounts = {
+  cost = 25
+  days_re_enable = 120
+  visible = { has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = { add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_shadow_power value = -1 } add_political_power = 5 country_event = { id = YGU_reconstruction.4 } }
+  ai_will_do = { factor = 0.7 }
+ }
+}

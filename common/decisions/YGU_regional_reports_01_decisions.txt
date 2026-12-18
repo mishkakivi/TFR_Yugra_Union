@@ -1,0 +1,54 @@
+# 0.0.5.9.7 — полевые сводки о снабжении и работе северного анклава.
+# Одноразовые решения запускают документальные события; эффекты используют существующие переменные YGU.
+YGU_regional_reports_01 = {
+
+    YGU_report_winter_road = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_winter_road_seen } }
+        complete_effect = { set_country_flag = YGU_report_winter_road_seen country_event = { id = YGU_regional.1 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_compressor_failure = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_compressor_failure_seen } }
+        complete_effect = { set_country_flag = YGU_report_compressor_failure_seen country_event = { id = YGU_regional.2 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_shift_roster = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_shift_roster_seen } }
+        complete_effect = { set_country_flag = YGU_report_shift_roster_seen country_event = { id = YGU_regional.3 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_flare_waste = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_flare_waste_seen } }
+        complete_effect = { set_country_flag = YGU_report_flare_waste_seen country_event = { id = YGU_regional.4 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_clinic_supply = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_clinic_supply_seen } }
+        complete_effect = { set_country_flag = YGU_report_clinic_supply_seen country_event = { id = YGU_regional.5 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_heat_station = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_heat_station_seen } }
+        complete_effect = { set_country_flag = YGU_report_heat_station_seen country_event = { id = YGU_regional.6 } }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_report_rail_backlog = {
+        cost = 0
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_report_rail_backlog_seen } }
+        complete_effect = { set_country_flag = YGU_report_rail_backlog_seen country_event = { id = YGU_regional.7 } }
+        ai_will_do = { factor = 0 }
+    }
+}

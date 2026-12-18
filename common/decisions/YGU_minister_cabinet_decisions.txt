@@ -1,0 +1,114 @@
+﻿# Appointment and cabinet-review decisions adapted from the TGSR dismiss/replace pattern.
+
+YGU_ministerial_cabinet = {
+
+    YGU_cabinet_review = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized }
+        available = { NOT = { has_country_flag = YGU_cabinet_review_pending } }
+        complete_effect = {
+            set_country_flag = YGU_cabinet_review_pending
+            country_event = { id = YGU_minister_cabinet.20 days = 3 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_head = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_head } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_head YGU_min_sever_head YGU_min_mikhalkov_head YGU_min_putin_head YGU_min_medvedev_head YGU_min_navalny_head YGU_min_assets_head YGU_min_enterprise_head YGU_min_directorate_head YGU_min_polaris_head YGU_min_reserve_head }
+            set_country_flag = YGU_cabinet_reserve_head_unlocked
+            add_ideas = YGU_min_reserve_head
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_foreign = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 30
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_foreign } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_foreign YGU_min_sever_foreign YGU_min_mikhalkov_foreign YGU_min_putin_foreign YGU_min_medvedev_foreign YGU_min_navalny_foreign YGU_min_assets_foreign YGU_min_enterprise_foreign YGU_min_directorate_foreign YGU_min_polaris_foreign YGU_min_reserve_foreign }
+            set_country_flag = YGU_cabinet_reserve_foreign_unlocked
+            add_ideas = YGU_min_reserve_foreign
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_economy = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_economy } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_economy YGU_min_sever_economy YGU_min_mikhalkov_economy YGU_min_putin_economy YGU_min_medvedev_economy YGU_min_navalny_economy YGU_min_assets_economy YGU_min_enterprise_economy YGU_min_directorate_economy YGU_min_polaris_economy YGU_min_reserve_economy }
+            set_country_flag = YGU_cabinet_reserve_economy_unlocked
+            add_ideas = YGU_min_reserve_economy
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_interior = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 30
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_interior } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_interior YGU_min_sever_interior YGU_min_mikhalkov_interior YGU_min_putin_interior YGU_min_medvedev_interior YGU_min_navalny_interior YGU_min_assets_interior YGU_min_enterprise_interior YGU_min_directorate_interior YGU_min_polaris_interior YGU_min_reserve_interior }
+            set_country_flag = YGU_cabinet_reserve_interior_unlocked
+            add_ideas = YGU_min_reserve_interior
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_intelligence = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_intelligence } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_intelligence YGU_min_sever_intelligence YGU_min_mikhalkov_intelligence YGU_min_putin_intelligence YGU_min_medvedev_intelligence YGU_min_navalny_intelligence YGU_min_assets_intelligence YGU_min_enterprise_intelligence YGU_min_directorate_intelligence YGU_min_polaris_intelligence YGU_min_reserve_intelligence }
+            set_country_flag = YGU_cabinet_reserve_intelligence_unlocked
+            add_ideas = YGU_min_reserve_intelligence
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_replace_minister_theorist = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 30
+        days_re_enable = 180
+        visible = { has_country_flag = YGU_cabinet_initialized NOT = { has_idea = YGU_min_reserve_theorist } }
+        complete_effect = {
+            remove_ideas = { YGU_min_zolotov_theorist YGU_min_sever_theorist YGU_min_mikhalkov_theorist YGU_min_putin_theorist YGU_min_medvedev_theorist YGU_min_navalny_theorist YGU_min_assets_theorist YGU_min_enterprise_theorist YGU_min_directorate_theorist YGU_min_polaris_theorist YGU_min_reserve_theorist }
+            set_country_flag = YGU_cabinet_reserve_theorist_unlocked
+            add_ideas = YGU_min_reserve_theorist
+            add_to_variable = { var = yug_legitimacy value = -1 }
+            add_stability = -0.01
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+}

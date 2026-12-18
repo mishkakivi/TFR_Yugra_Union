@@ -1,0 +1,544 @@
+﻿# POLARIS — первая сюжетная цепочка. 0.0.5.9.5
+# Событие 4 намеренно оставлено is_triggered_only: точный флаг объединения России в TFR не подтверждён.
+add_namespace = YGU_polaris
+
+country_event = {
+ id = YGU_polaris.1
+ title = YGU_polaris.1.t
+ desc = YGU_polaris.1.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = YGU_polaris.1.a
+  add_to_variable = { var = yug_polaris_trust value = -1 }
+  set_country_flag = YGU_polaris_name_kept_technical
+  country_event = { id = YGU_polaris.2 days = 14 }
+ }
+ option = {
+  name = YGU_polaris.1.b
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  add_to_variable = { var = yug_polaris_autonomy value = 2 }
+  set_country_flag = YGU_polaris_personalized_interface
+  country_event = { id = YGU_polaris.2 days = 14 }
+ }
+ option = {
+  name = YGU_polaris.1.c
+  add_to_variable = { var = yug_polaris_trust value = -2 }
+  set_country_flag = YGU_polaris_logs_audited
+  country_event = { id = YGU_polaris.2 days = 14 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.2
+ title = YGU_polaris.2.t
+ desc = YGU_polaris.2.d
+ picture = GFX_YGU_polaris_portrait
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = YGU_polaris.2.a
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  set_country_flag = YGU_polaris_independent_audit
+  country_event = { id = YGU_polaris.3 days = 10 }
+ }
+ option = {
+  name = YGU_polaris.2.b
+  add_to_variable = { var = yug_polaris_trust value = -3 }
+  add_to_variable = { var = yug_polaris_autonomy value = 3 }
+  set_country_flag = YGU_polaris_decision_defended
+  country_event = { id = YGU_polaris.3 days = 10 }
+ }
+ option = {
+  name = YGU_polaris.2.c
+  add_to_variable = { var = yug_polaris_autonomy value = -5 }
+  set_country_flag = YGU_polaris_powers_restricted
+  country_event = { id = YGU_polaris.3 days = 10 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.3
+ title = YGU_polaris.3.t
+ desc = YGU_polaris.3.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = YGU_polaris.3.a
+  if = {
+   limit = { check_variable = { var = yug_polaris_autonomy value < 8 } }
+   set_variable = { var = yug_polaris_autonomy value = 0 }
+  }
+  else = { add_to_variable = { var = yug_polaris_autonomy value = -8 } }
+  add_to_variable = { var = yug_polaris_trust value = 3 }
+  set_country_flag = YGU_polaris_human_approval_required
+  set_country_flag = yug_polaris_path_closed
+ }
+ option = {
+  name = YGU_polaris.3.b
+  add_to_variable = { var = yug_polaris_autonomy value = 5 }
+  set_country_flag = YGU_polaris_limited_autonomy
+  # The first real-world failure tests whether limited autonomy is genuinely reversible.
+  country_event = { id = YGU_polaris.4 days = 35 }
+ }
+ option = {
+  name = YGU_polaris.3.c
+  trigger = { check_variable = { var = yug_polaris_autonomy value > 14 } }
+  add_to_variable = { var = yug_polaris_autonomy value = 12 }
+  add_to_variable = { var = yug_polaris_trust value = -5 }
+  set_country_flag = YGU_polaris_operational_control
+  set_country_flag = yug_polaris_limited_autonomy
+  country_event = { id = YGU_polaris.4 days = 20 }
+ }
+}
+
+# Ранний кризис контроля: запускается только после выбора ограниченной автономии или оперативного управления.
+# Событие намеренно не привязано к объединению России: этот эпизод относится к внутреннему развитию системы.
+country_event = {
+ id = YGU_polaris.4
+ title = YGU_polaris.4.t
+ desc = YGU_polaris.4.d
+ picture = GFX_YGU_polaris_portrait
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = YGU_polaris.4.a
+  add_to_variable = { var = yug_polaris_autonomy value = -10 }
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  set_country_flag = YGU_polaris_human_authority_preserved
+  set_country_flag = yug_polaris_path_closed
+  clr_country_flag = yug_polaris_limited_autonomy
+ }
+ option = {
+  name = YGU_polaris.4.b
+  add_to_variable = { var = yug_polaris_trust value = 2 }
+  add_to_variable = { var = yug_polaris_autonomy value = 5 }
+  set_country_flag = YGU_polaris_explanation_demanded
+  set_country_flag = yug_polaris_limited_autonomy
+ }
+ option = {
+  name = YGU_polaris.4.c
+  add_to_variable = { var = yug_polaris_autonomy value = 15 }
+  add_to_variable = { var = yug_polaris_trust value = -5 }
+  set_country_flag = yug_polaris_autonomous_governance
+  set_country_flag = yug_polaris_limited_autonomy
+ }
+}
+
+
+# После короткой скрытой цепочки игрок решает, станет ли Полярис политическим лидером.
+country_event = {
+ id = YGU_polaris.5
+ title = YGU_polaris.5.t
+ desc = YGU_polaris.5.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  has_country_flag = YGU_flag_mikhalkov
+  NOT = { has_country_flag = YGU_corporate_route_chosen }
+  NOT = { has_country_flag = yug_polaris_path_closed }
+  check_variable = { var = yug_polaris_development value > 59.9999 }
+  check_variable = { var = yug_polaris_autonomy value > 14.9999 }
+ }
+ option = {
+  name = YGU_polaris.5.a
+  set_country_flag = yug_polaris_human_architect
+  set_country_flag = yug_polaris_path_closed
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  country_event = { id = YGU_polaris.6 days = 5 }
+ }
+ option = {
+  name = YGU_polaris.5.b
+  set_country_flag = yug_polaris_leadership_debate
+  add_to_variable = { var = yug_polaris_autonomy value = 10 }
+  country_event = { id = YGU_polaris.6 days = 5 }
+ }
+ option = {
+  name = YGU_polaris.5.c
+  set_country_flag = yug_polaris_path_closed
+  set_country_flag = yug_polaris_human_authority_preserved
+  add_to_variable = { var = yug_polaris_autonomy value = -10 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.6
+ title = YGU_polaris.6.t
+ desc = YGU_polaris.6.d
+ picture = GFX_YGU_polaris_portrait
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  has_country_flag = YGU_flag_mikhalkov
+  has_country_flag = yug_polaris_leadership_debate
+  NOT = { has_country_flag = YGU_corporate_route_chosen }
+  NOT = { has_country_flag = yug_polaris_path_closed }
+  check_variable = { var = yug_polaris_development value > 59.9999 }
+  check_variable = { var = yug_polaris_autonomy value > 24.9999 }
+ }
+ option = {
+  name = YGU_polaris.6.a
+  set_country_flag = yug_polaris_leader
+  set_country_flag = yug_polaris_route_unlocked
+  set_country_flag = YGU_flag_polaris
+  clr_country_flag = YGU_flag_mikhalkov
+  YGU_refresh_ministerial_cabinet = yes
+  promote_character = YGU_polaris
+  # Polaris's blue animated portrait marks the transition from advisory system to autonomous leader.
+  set_portraits = {
+   character = YGU_polaris
+   civilian = { large = GFX_YGU_polaris_leader_blue }
+  }
+  # In TFR, technocracy is a subtype of the social-democrat ideology group.
+  set_politics = { ruling_party = social_democrat elections_allowed = no }
+  set_party_name = { ideology = social_democrat name = YGU_party_polaris_short long_name = YGU_party_polaris_long }
+    set_party_name = { ideology = social_liberal name = YGU_social_liberal_party long_name = YGU_social_liberal_party_long }
+  set_popularities = { social_democrat = 55 social_liberal = 25 authoritarian_democrat = 10 communist = 5 fascist = 5 }
+  add_stability = -0.05
+  add_political_power = 50
+ }
+ option = {
+  name = YGU_polaris.6.b
+  set_country_flag = yug_polaris_human_architect
+  clr_country_flag = yug_polaris_leadership_debate
+  set_country_flag = yug_polaris_path_closed
+  add_stability = 0.02
+  add_to_variable = { var = yug_polaris_autonomy value = -8 }
+ }
+}
+
+
+# Corporate paths do not automatically make POLARIS a leader. They choose how to use, audit, or limit it.
+country_event = {
+ id = YGU_polaris.10
+ title = YGU_polaris.10.t
+ desc = YGU_polaris.10.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_country_flag = YGU_corporate_route_chosen }
+ option = {
+  name = YGU_polaris.10.a
+  trigger = { has_country_flag = YGU_corporate_assets_route }
+  add_to_variable = { var = yug_polaris_development value = 15 }
+  add_to_variable = { var = yug_polaris_autonomy value = 3 }
+  add_to_variable = { var = yug_polaris_trust value = -4 }
+  add_to_variable = { var = YGU_asset_concentration value = 6 }
+  add_to_variable = { var = YGU_corporate_capacity value = 5 }
+  set_country_flag = YGU_polaris_assets_optimization
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.b
+  trigger = { has_country_flag = YGU_corporate_assets_route }
+  add_to_variable = { var = yug_polaris_development value = 5 }
+  add_to_variable = { var = yug_polaris_autonomy value = -2 }
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  add_to_variable = { var = YGU_asset_concentration value = -2 }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_polaris_assets_audit
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.c
+  trigger = { has_country_flag = YGU_corporate_enterprise_route }
+  add_to_variable = { var = yug_polaris_development value = 15 }
+  add_to_variable = { var = yug_polaris_autonomy value = -3 }
+  add_to_variable = { var = yug_polaris_trust value = -2 }
+  add_to_variable = { var = YGU_corporate_capacity value = 7 }
+  add_to_variable = { var = YGU_social_obligations value = 2 }
+  set_country_flag = YGU_polaris_enterprise_plan
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.e
+  trigger = { has_country_flag = YGU_corporate_enterprise_route }
+  add_to_variable = { var = yug_polaris_development value = 5 }
+  add_to_variable = { var = yug_polaris_autonomy value = 2 }
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_polaris_enterprise_review
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.f
+  trigger = { has_country_flag = YGU_corporate_directorate_route }
+  add_to_variable = { var = yug_polaris_development value = 10 }
+  add_to_variable = { var = yug_polaris_autonomy value = 5 }
+  add_to_variable = { var = yug_polaris_trust value = 2 }
+  add_to_variable = { var = YGU_corporate_capacity value = 5 }
+  add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+  set_country_flag = YGU_polaris_directorate_protocol
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.g
+  trigger = { has_country_flag = YGU_corporate_directorate_route }
+  add_to_variable = { var = yug_polaris_development value = 5 }
+  add_to_variable = { var = yug_polaris_autonomy value = -2 }
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_polaris_directorate_arbitration
+  country_event = { id = YGU_polaris.11 days = 45 }
+ }
+ option = {
+  name = YGU_polaris.10.h
+  add_to_variable = { var = yug_polaris_autonomy value = -5 }
+  add_to_variable = { var = yug_polaris_trust value = 2 }
+  set_country_flag = YGU_polaris_corporate_technical_only
+ }
+}
+
+country_event = {
+ id = YGU_polaris.11
+ title = YGU_polaris.11.t
+ desc = YGU_polaris.11.d
+ picture = GFX_YGU_polaris_portrait
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { has_country_flag = YGU_corporate_route_chosen NOT = { has_country_flag = YGU_polaris_corporate_technical_only } }
+ option = {
+  name = YGU_polaris.11.a
+  trigger = { has_country_flag = YGU_corporate_assets_route }
+  add_to_variable = { var = YGU_asset_concentration value = 5 }
+  add_to_variable = { var = YGU_corporate_capacity value = 5 }
+  add_to_variable = { var = yug_polaris_development value = 5 }
+  add_to_variable = { var = yug_polaris_trust value = -5 }
+  add_to_variable = { var = yug_polaris_autonomy value = 3 }
+  add_stability = -0.01
+  set_country_flag = YGU_polaris_assets_control
+ }
+ option = {
+  name = YGU_polaris.11.b
+  trigger = { has_country_flag = YGU_corporate_assets_route }
+  add_to_variable = { var = YGU_asset_concentration value = -3 }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  add_to_variable = { var = yug_polaris_autonomy value = -3 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  set_country_flag = YGU_polaris_assets_checked
+ }
+ option = {
+  name = YGU_polaris.11.c
+  trigger = { has_country_flag = YGU_corporate_enterprise_route }
+  add_to_variable = { var = YGU_corporate_capacity value = 6 }
+  add_to_variable = { var = yug_living_standards value = -2 }
+  add_to_variable = { var = yug_legitimacy value = -4 }
+  add_to_variable = { var = yug_polaris_trust value = -3 }
+  add_to_variable = { var = yug_polaris_autonomy value = 2 }
+  set_country_flag = YGU_polaris_enterprise_kpi_pressure
+ }
+ option = {
+  name = YGU_polaris.11.e
+  trigger = { has_country_flag = YGU_corporate_enterprise_route }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = yug_living_standards value = 3 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  add_to_variable = { var = yug_polaris_autonomy value = -3 }
+  set_country_flag = YGU_polaris_enterprise_exceptions
+ }
+ option = {
+  name = YGU_polaris.11.f
+  trigger = { has_country_flag = YGU_corporate_directorate_route }
+  add_to_variable = { var = YGU_corporate_capacity value = 5 }
+  add_to_variable = { var = YGU_corporate_autonomy value = -4 }
+  add_to_variable = { var = yug_polaris_autonomy value = 4 }
+  add_to_variable = { var = yug_polaris_trust value = -4 }
+  set_country_flag = YGU_polaris_directorate_central_tiebreaker
+ }
+ option = {
+  name = YGU_polaris.11.g
+  trigger = { has_country_flag = YGU_corporate_directorate_route }
+  add_to_variable = { var = YGU_corporate_capacity value = -2 }
+  add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  add_to_variable = { var = yug_polaris_autonomy value = -3 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_polaris_directorate_neutral_audit
+ }
+}
+
+# 0.0.6.3.7.6.3 — Полярис: безопасность, сопротивление и общероссийский карантин.
+country_event = {
+ id = YGU_polaris.12
+ title = YGU_polaris.12.t
+ desc = YGU_polaris.12.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_polaris.12.a
+  add_to_variable = { var = yug_resistance value = -6 }
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  set_country_flag = YGU_polaris_extremism_independent_investigation
+ }
+ option = {
+  name = YGU_polaris.12.b
+  add_to_variable = { var = yug_polaris_autonomy value = 5 }
+  add_to_variable = { var = yug_polaris_trust value = -4 }
+  add_to_variable = { var = yug_legitimacy value = -4 }
+  add_to_variable = { var = yug_shadow_power value = 3 }
+  set_country_flag = YGU_polaris_extremism_expanded_surveillance
+ }
+ option = {
+  name = YGU_polaris.12.c
+  add_to_variable = { var = yug_resistance value = -8 }
+  add_to_variable = { var = yug_integration_progress value = 3 }
+  add_to_variable = { var = yug_polaris_trust value = 3 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  set_country_flag = YGU_polaris_extremism_local_mediation
+ }
+}
+
+country_event = {
+ id = YGU_polaris.13
+ title = YGU_polaris.13.t
+ desc = YGU_polaris.13.d
+ picture = GFX_YGU_polaris_portrait
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_polaris.13.a
+  add_to_variable = { var = yug_resistance value = -10 }
+  add_to_variable = { var = yug_unification_fatigue value = -3 }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_polaris_trust value = 4 }
+  set_country_flag = YGU_polaris_resistance_regional_settlement
+ }
+ option = {
+  name = YGU_polaris.13.b
+  add_to_variable = { var = yug_resistance value = -7 }
+  add_to_variable = { var = yug_formal_power value = 4 }
+  add_to_variable = { var = yug_polaris_autonomy value = 4 }
+  add_to_variable = { var = yug_legitimacy value = -4 }
+  set_country_flag = YGU_polaris_resistance_security_surge
+ }
+ option = {
+  name = YGU_polaris.13.c
+  add_to_variable = { var = yug_resistance value = 7 }
+  add_to_variable = { var = yug_polaris_trust value = -6 }
+  add_to_variable = { var = yug_legitimacy value = -7 }
+  set_country_flag = YGU_polaris_resistance_collective_punishment
+ }
+}
+
+country_event = {
+ id = YGU_polaris.14
+ title = YGU_polaris.14.t
+ desc = YGU_polaris.14.d
+ picture = GFX_YGU_polaris_digital_space
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_polaris.14.a
+  add_ideas = YGU_polaris_quarantine_economy
+  add_to_variable = { var = yug_polaris_autonomy value = 10 }
+  add_to_variable = { var = yug_polaris_trust value = -8 }
+  add_to_variable = { var = yug_legitimacy value = -8 }
+  set_country_flag = YGU_polaris_quarantine_strict
+ }
+ option = {
+  name = YGU_polaris.14.b
+  add_ideas = YGU_polaris_quarantine_economy
+  add_to_variable = { var = yug_polaris_autonomy value = 5 }
+  add_to_variable = { var = yug_polaris_trust value = 3 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  set_country_flag = YGU_polaris_quarantine_exemptions
+ }
+ option = {
+  name = YGU_polaris.14.c
+  add_ideas = YGU_polaris_quarantine_economy
+  add_to_variable = { var = yug_polaris_autonomy value = -5 }
+  add_to_variable = { var = yug_polaris_trust value = 5 }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  set_country_flag = YGU_polaris_quarantine_reviewed
+ }
+}
+
+# 0.0.6.3.7.6.10 — POLARIS: reconstruction, procurement transparency and human review.
+
+country_event = {
+ id = YGU_polaris.15
+ title = YGU_polaris.15.t
+ desc = YGU_polaris.15.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = YGU_polaris.15.a
+  add_to_variable = { var = yug_legitimacy value = 1 }
+  add_to_variable = { var = yug_polaris_trust value = 1 }
+ }
+ option = {
+  name = YGU_polaris.15.b
+  add_to_variable = { var = yug_living_standards value = 1 }
+  add_to_variable = { var = yug_polaris_autonomy value = 1 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.16
+ title = YGU_polaris.16.t
+ desc = YGU_polaris.16.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = YGU_polaris.16.a
+  add_to_variable = { var = yug_shadow_power value = -1 }
+  add_to_variable = { var = yug_legitimacy value = 1 }
+  add_to_variable = { var = yug_polaris_autonomy value = -1 }
+ }
+ option = {
+  name = YGU_polaris.16.b
+  add_to_variable = { var = yug_elite_loyalty value = 1 }
+  add_to_variable = { var = yug_polaris_trust value = -1 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.17
+ title = YGU_polaris.17.t
+ desc = YGU_polaris.17.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = YGU_polaris.17.a
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  add_stability = 0.01
+ }
+ option = {
+  name = YGU_polaris.17.b
+  add_to_variable = { var = yug_polaris_trust value = 2 }
+  add_to_variable = { var = yug_shadow_power value = 1 }
+ }
+}
+
+country_event = {
+ id = YGU_polaris.18
+ title = YGU_polaris.18.t
+ desc = YGU_polaris.18.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = YGU_polaris.18.a
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  add_to_variable = { var = yug_polaris_trust value = 2 }
+  add_to_variable = { var = yug_elite_loyalty value = -1 }
+ }
+ option = {
+  name = YGU_polaris.18.b
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+ }
+}

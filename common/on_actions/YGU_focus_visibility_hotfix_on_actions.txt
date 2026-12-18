@@ -1,0 +1,16 @@
+# 0.0.6.3.7.9.3 — one-time focus layout refresh for existing saves after political route selection.
+on_actions = {
+    on_monthly = {
+        effect = {
+            if = {
+                limit = {
+                    tag = YGU
+                    has_country_flag = YGU_leader_route_locked
+                    NOT = { has_country_flag = YGU_793_focus_layout_refreshed }
+                }
+                set_country_flag = YGU_793_focus_layout_refreshed
+                mark_focus_tree_layout_dirty = yes
+            }
+        }
+    }
+}

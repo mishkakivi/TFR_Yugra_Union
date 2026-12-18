@@ -1,0 +1,15 @@
+ideas = {
+ country = {
+  # Added for 0.0.6.3.7.7.8: mechanics for imperfect information, northern reliability and strategic commitments.
+  YGU_truth_reporting_state = { picture = YGU_asset_26_document_05 modifier = { political_power_gain = 0.03 stability_factor = 0.01 research_speed_factor = -0.02 } }
+  YGU_northern_overdrive = { picture = YGU_asset_01_oil_rig_02 modifier = { production_speed_buildings_factor = 0.06 industrial_capacity_factory = 0.03 consumer_goods_factor = 0.02 stability_factor = -0.01 } }
+  YGU_assets_growth_compact = { picture = YGU_asset_37_handshake_03 modifier = { industrial_capacity_factory = 0.04 production_speed_buildings_factor = 0.04 political_power_gain = -0.02 stability_factor = -0.01 } }
+  YGU_enterprise_targets_idea = { picture = YGU_asset_18_factory_04 modifier = { production_speed_buildings_factor = 0.05 construction_speed = 0.03 political_power_gain = 0.02 stability_factor = -0.02 } }
+  YGU_directorate_procurement_idea = { picture = YGU_asset_26_document_05 modifier = { construction_speed = 0.04 political_power_gain = 0.03 industrial_capacity_factory = 0.02 stability_factor = 0.01 } }
+  YGU_polaris_people_first = { picture = YGU_asset_35_parliament_03 modifier = { stability_factor = 0.03 political_power_gain = 0.02 consumer_goods_factor = 0.02 } }
+  YGU_polaris_output_priority = { picture = YGU_asset_05_refinery_02 modifier = { industrial_capacity_factory = 0.04 production_speed_buildings_factor = 0.05 consumer_goods_factor = 0.02 stability_factor = -0.01 } }
+  YGU_polaris_security_priority = { picture = YGU_asset_32_shield_05 modifier = { war_support_factor = 0.04 political_power_gain = 0.03 stability_factor = -0.02 consumer_goods_factor = 0.02 } }
+  YGU_great_march_logistics = { picture = YGU_asset_08_arctic_snow_02 modifier = { construction_speed = 0.04 army_org_factor = 0.03 planning_speed = 0.04 stability_factor = 0.01 } }
+  YGU_great_march_rapid = { picture = YGU_asset_43_warning_02 modifier = { army_org_factor = 0.04 planning_speed = 0.06 war_support_factor = 0.04 stability_factor = -0.02 consumer_goods_factor = 0.03 } }
+ }
+}

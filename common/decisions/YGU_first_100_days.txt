@@ -1,0 +1,52 @@
+﻿# 0.0.6.3.8.0.5 — opening gameplay loop: one irreversible priority, followed by two timed crises.
+YGU_first_100_days = {
+    YGU_opening_priority_wages = {
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned NOT = { has_country_flag = YGU_opening_priority_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_opening_priority_chosen
+            set_country_flag = YGU_priority_wages
+            add_to_variable = { var = yug_living_standards value = 8 }
+            add_to_variable = { var = yug_legitimacy value = 4 }
+            add_to_variable = { var = yug_elite_loyalty value = -5 }
+            add_stability = 0.03
+            add_timed_idea = { idea = YGU_gameplay_wage_guarantee days = 180 }
+            country_event = { id = YGU_gameplay.1 days = 30 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_opening_priority_exports = {
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned NOT = { has_country_flag = YGU_opening_priority_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_opening_priority_chosen
+            set_country_flag = YGU_priority_exports
+            add_to_variable = { var = yug_oil_dependency value = 8 }
+            add_to_variable = { var = yug_elite_loyalty value = 5 }
+            add_to_variable = { var = yug_living_standards value = -2 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_timed_idea = { idea = YGU_gameplay_export_corridor days = 180 }
+            country_event = { id = YGU_gameplay.1 days = 30 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_opening_priority_regions = {
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned NOT = { has_country_flag = YGU_opening_priority_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_opening_priority_chosen
+            set_country_flag = YGU_priority_regions
+            add_to_variable = { var = yug_legitimacy value = 6 }
+            add_to_variable = { var = yug_resistance value = -6 }
+            add_to_variable = { var = yug_formal_power value = 4 }
+            add_to_variable = { var = yug_shadow_power value = -3 }
+            add_to_variable = { var = yug_elite_loyalty value = -3 }
+            add_timed_idea = { idea = YGU_gameplay_regional_compact days = 180 }
+            country_event = { id = YGU_gameplay.1 days = 30 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

@@ -1,0 +1,72 @@
+add_namespace = YGU_daily
+
+# Documentary narrative: no claim that the illustrative police interior is a Yugra facility.
+country_event = {
+ id = YGU_daily.1
+ title = YGU_daily.unfortunate_day.t
+ desc = YGU_daily.unfortunate_day.d
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_daily.unfortunate_day.a
+  add_stability = 0.01
+  add_political_power = -15
+  set_country_flag = YGU_daily_retraining_fund
+  country_event = { id = YGU_daily.2 days = 14 }
+ }
+ option = {
+  name = YGU_daily.unfortunate_day.b
+  add_stability = -0.02
+  add_political_power = 20
+  set_country_flag = YGU_daily_reform_without_compensation
+  country_event = { id = YGU_daily.2 days = 14 }
+ }
+}
+
+country_event = {
+ id = YGU_daily.2
+ title = YGU_daily.kitchen_talk.t
+ desc = YGU_daily.kitchen_talk.d
+ picture = GFX_YGU_user_surgut_station
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_daily.kitchen_talk.a
+  add_stability = 0.01
+  add_political_power = 5
+  set_country_flag = YGU_daily_kitchen_talk_heard
+ }
+}
+
+
+# Civic identity and contested statehood: citizenship does not erase existing identities.
+country_event = {
+ id = YGU_daily.3
+ title = YGU_daily.identity_dispute.t
+ desc = YGU_daily.identity_dispute.d
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_daily.identity_dispute.a
+  remove_ideas = YGU_contested_statehood
+  add_stability = 0.01
+  add_political_power = 15
+  set_country_flag = YGU_identity_citizenship_not_ethnicity
+ }
+ option = {
+  name = YGU_daily.identity_dispute.b
+  remove_ideas = YGU_contested_statehood
+  add_stability = 0.02
+  add_political_power = -10
+  set_country_flag = YGU_civic_identity_policy
+ }
+ option = {
+  name = YGU_daily.identity_dispute.c
+  add_stability = -0.02
+  add_political_power = 10
+  add_war_support = 0.02
+  set_country_flag = YGU_identity_enforced
+ }
+}

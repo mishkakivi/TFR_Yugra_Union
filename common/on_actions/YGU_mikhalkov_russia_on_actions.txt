@@ -1,0 +1,17 @@
+# 0.0.6.3.7 integration: after TFR closes the First European War, run Mikhalkov's two-event origin chain only if Russia lost.
+on_actions = {
+ on_monthly = {
+  effect = {
+   if = {
+    limit = {
+     tag = SOV
+     has_global_flag = SOV_nato_war_over_global
+     NOT = { has_global_flag = SOV_first_nato_war_victory }
+     NOT = { has_global_flag = YGU_MIKHALKOV_RUSSIA_STORY_STARTED }
+    }
+    set_global_flag = YGU_MIKHALKOV_RUSSIA_STORY_STARTED
+    country_event = { id = YGU_mikhalkov_russia.1 days = 2 }
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+﻿# 0.0.6.3.8.1.4 — delayed runtime military/industry package for the post-defeat YGU spawn.
+YGU_apply_starting_military_package = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = YGU_starting_military_package_granted }
+        }
+
+        # Laws are installed directly because YGU is created dynamically and its country history is not replayed.
+        # Remove any inherited/default law first so the political panel never shows two laws in one category.
+        if = { limit = { has_idea = mass_consumerism } remove_ideas = mass_consumerism }
+        if = { limit = { has_idea = business_as_usual_law } remove_ideas = business_as_usual_law }
+        if = { limit = { has_idea = lowest_conscription } remove_ideas = lowest_conscription }
+        if = { limit = { has_idea = lower_conscription } remove_ideas = lower_conscription }
+        if = { limit = { has_idea = low_conscription } remove_ideas = low_conscription }
+        add_ideas = {
+            YGU_emergency_economy
+            low_conscription
+        }
+
+        # Captured/leftover Russian stockpiles: enough to field the initial forces with a modest reserve.
+        # Personnel inherited from local security, infrastructure protection and demobilised federal units.
+        # The reserve is intentionally limited; a larger army still requires mobilisation and equipment.
+        add_manpower = 10000
+        add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2200 producer = SOV }
+        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 600 producer = SOV }
+        add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = SOV }
+        add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 48 producer = SOV }
+        add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = SOV }
+        add_equipment_to_stockpile = { type = modern_tank_equipment_2 amount = 15 producer = SOV }
+        add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 24 producer = SOV }
+
+        # Build the post-collapse industrial base only after YGU appears, so the 2020 TFR start is untouched.
+        # The three home states are landlocked; the economy focuses on repairs, logistics and basic arms.
+        # State 577 (Surgut): main service/logistics hub, 2 civilian + 1 military factory.
+        577 = {
+            add_extra_state_shared_building_slots = 3
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+        }
+        # State 580 (Khanty-Mansiysk/Yugra): administrative centre, 2 civilian + 1 military factory.
+        580 = {
+            add_extra_state_shared_building_slots = 3
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+        }
+        # State 579 (Yamalia): one modest civilian factory for gas-field maintenance and compressor repair.
+        579 = {
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+        }
+
+        # Load the OOB after the stockpile is created, so the units can draw equipment at spawn.
+        recruit_character = YGU_andrey_mordvichev
+        recruit_character = YGU_mikhail_teplinsky
+        recruit_character = YGU_aleksandr_lapin
+        load_oob = "YGU_post_defeat"
+        set_country_flag = YGU_starting_military_package_granted
+    }
+}

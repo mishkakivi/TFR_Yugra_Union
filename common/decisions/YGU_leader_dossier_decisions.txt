@@ -1,0 +1,37 @@
+# 0.0.6.3.7.8.9 — leader-specific narrative council, deliberately one-shot.
+YGU_leader_dossier_category = {
+ YGU_open_leader_council = {
+  cost = 0
+  fire_only_once = yes
+  visible = {
+   has_country_flag = YGU_leader_route_locked
+   NOT = { has_country_flag = YGU_leader_council_started }
+   OR = {
+    has_country_flag = YGU_flag_zolotov
+    has_country_flag = YGU_flag_sever
+    has_country_flag = YGU_flag_mikhalkov
+    has_country_flag = YGU_flag_putin
+    has_country_flag = YGU_flag_medvedev
+    has_country_flag = YGU_flag_navalny
+    has_country_flag = YGU_flag_polaris
+    has_country_flag = YGU_corporate_assets_route
+    has_country_flag = YGU_corporate_enterprise_route
+    has_country_flag = YGU_corporate_directorate_route
+   }
+  }
+  complete_effect = {
+   set_country_flag = YGU_leader_council_started
+   if = { limit = { has_country_flag = YGU_flag_zolotov } country_event = { id = YGU_leader_council.1 } }
+   if = { limit = { has_country_flag = YGU_flag_sever } country_event = { id = YGU_leader_council.2 } }
+   if = { limit = { has_country_flag = YGU_flag_mikhalkov } country_event = { id = YGU_leader_council.3 } }
+   if = { limit = { has_country_flag = YGU_flag_putin } country_event = { id = YGU_leader_council.4 } }
+   if = { limit = { has_country_flag = YGU_flag_medvedev } country_event = { id = YGU_leader_council.5 } }
+   if = { limit = { has_country_flag = YGU_flag_navalny } country_event = { id = YGU_leader_council.6 } }
+   if = { limit = { has_country_flag = YGU_flag_polaris NOT = { has_country_flag = YGU_corporate_route_chosen } } country_event = { id = YGU_leader_council.7 } }
+   if = { limit = { has_country_flag = YGU_corporate_assets_route } country_event = { id = YGU_leader_council.8 } }
+   if = { limit = { has_country_flag = YGU_corporate_enterprise_route } country_event = { id = YGU_leader_council.9 } }
+   if = { limit = { has_country_flag = YGU_corporate_directorate_route } country_event = { id = YGU_leader_council.10 } }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

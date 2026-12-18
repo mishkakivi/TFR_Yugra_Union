@@ -1,0 +1,196 @@
+﻿# 0.0.6.3.8.1.7 — staged founding recovery with a real policy choice at the end of each track.
+# Stage one removes the founding penalty and opens a 180-day transition. Stage two then offers
+# a balanced route or a higher-yield route whose costs feed the state-capacity system.
+YGU_founding_recovery = {
+    YGU_repair_economy_stage_one = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned has_idea = YGU_founding_economic_collapse NOT = { has_country_flag = YGU_economy_recovery_started } }
+        complete_effect = {
+            remove_ideas = YGU_founding_economic_collapse
+            add_timed_idea = { idea = YGU_recovery_economy_transition days = 180 }
+            set_country_flag = YGU_economy_recovery_started
+            add_to_variable = { var = yug_living_standards value = 3 }
+            add_to_variable = { var = yug_oil_dependency value = -2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_repair_economy_stage_two = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_economy_recovery_started NOT = { has_idea = YGU_recovery_economy_transition } NOT = { has_country_flag = YGU_economy_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_economy
+            set_country_flag = YGU_economy_recovered
+            set_country_flag = YGU_economy_recovery_balanced_path
+            add_to_variable = { var = yug_living_standards value = 7 }
+            add_to_variable = { var = yug_elite_loyalty value = 2 }
+            add_to_variable = { var = ygu_northern_reliability value = 5 }
+            add_to_variable = { var = ygu_extraction_pressure value = -8 }
+            add_to_variable = { var = ygu_data_quality value = 4 }
+            add_to_variable = { var = ygu_truth_gap value = -4 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_repair_economy_export_stage_two = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_economy_recovery_started NOT = { has_idea = YGU_recovery_economy_transition } NOT = { has_country_flag = YGU_economy_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_economy_export
+            set_country_flag = YGU_economy_recovered
+            set_country_flag = YGU_economy_recovery_export_path
+            add_to_variable = { var = yug_living_standards value = 4 }
+            add_to_variable = { var = yug_oil_dependency value = 8 }
+            add_to_variable = { var = yug_elite_loyalty value = 4 }
+            add_to_variable = { var = ygu_extraction_pressure value = 14 }
+            add_to_variable = { var = ygu_northern_reliability value = -7 }
+            add_to_variable = { var = ygu_truth_gap value = 4 }
+            if = {
+                limit = { OR = { has_country_flag = YGU_corporate_assets_route has_country_flag = YGU_corporate_enterprise_route has_country_flag = YGU_corporate_directorate_route } }
+                add_to_variable = { var = YGU_asset_concentration value = 4 }
+                add_to_variable = { var = YGU_corporate_capacity value = 3 }
+            }
+            if = {
+                limit = { has_country_flag = YGU_flag_polaris }
+                add_to_variable = { var = yug_polaris_autonomy value = 2 }
+                add_to_variable = { var = yug_polaris_trust value = -2 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_reorganise_army_stage_one = {
+        icon = GFX_decision_category_military_operation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned has_idea = YGU_founding_army_disarray NOT = { has_country_flag = YGU_army_recovery_started } }
+        complete_effect = {
+            remove_ideas = YGU_founding_army_disarray
+            add_timed_idea = { idea = YGU_recovery_army_transition days = 180 }
+            set_country_flag = YGU_army_recovery_started
+            army_experience = 10
+            add_to_variable = { var = yug_veterans_influence value = -2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_reorganise_army_stage_two = {
+        icon = GFX_decision_category_military_operation
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_army_recovery_started NOT = { has_idea = YGU_recovery_army_transition } NOT = { has_country_flag = YGU_army_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_army
+            set_country_flag = YGU_army_recovered
+            set_country_flag = YGU_army_recovery_professional_path
+            army_experience = 15
+            add_to_variable = { var = yug_veterans_influence value = 3 }
+            add_to_variable = { var = yug_formal_power value = 3 }
+            add_to_variable = { var = yug_shadow_power value = -2 }
+            add_to_variable = { var = ygu_northern_reliability value = 4 }
+            add_to_variable = { var = ygu_integration_debt value = -2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_reorganise_army_veterans_stage_two = {
+        icon = GFX_decision_category_military_operation
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_army_recovery_started NOT = { has_idea = YGU_recovery_army_transition } NOT = { has_country_flag = YGU_army_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_army_veterans
+            set_country_flag = YGU_army_recovered
+            set_country_flag = YGU_army_recovery_veterans_path
+            army_experience = 20
+            add_to_variable = { var = yug_veterans_influence value = 8 }
+            add_to_variable = { var = yug_shadow_power value = 5 }
+            add_to_variable = { var = yug_elite_loyalty value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_to_variable = { var = yug_unification_fatigue value = 4 }
+            add_to_variable = { var = ygu_regional_trust value = -3 }
+            if = {
+                limit = { has_country_flag = YGU_flag_sever }
+                add_to_variable = { var = yug_legitimacy value = 2 }
+                add_war_support = 0.02
+            }
+            if = {
+                limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+                add_to_variable = { var = yug_legitimacy value = -2 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_rebuild_political_authority_stage_one = {
+        icon = GFX_decision_category_power_struggle
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned has_idea = YGU_founding_political_crisis NOT = { has_country_flag = YGU_politics_recovery_started } }
+        complete_effect = {
+            remove_ideas = YGU_founding_political_crisis
+            add_timed_idea = { idea = YGU_recovery_politics_transition days = 180 }
+            set_country_flag = YGU_politics_recovery_started
+            add_to_variable = { var = yug_legitimacy value = 4 }
+            add_to_variable = { var = yug_formal_power value = 2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_rebuild_political_authority_stage_two = {
+        icon = GFX_decision_category_power_struggle
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_politics_recovery_started NOT = { has_idea = YGU_recovery_politics_transition } NOT = { has_country_flag = YGU_politics_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_politics
+            set_country_flag = YGU_politics_recovered
+            set_country_flag = YGU_politics_recovery_civic_path
+            add_to_variable = { var = yug_legitimacy value = 7 }
+            add_to_variable = { var = yug_elite_loyalty value = 3 }
+            add_to_variable = { var = yug_shadow_power value = -2 }
+            add_to_variable = { var = ygu_data_quality value = 4 }
+            add_to_variable = { var = ygu_truth_gap value = -6 }
+            add_to_variable = { var = ygu_regional_trust value = 4 }
+            add_to_variable = { var = ygu_integration_debt value = -2 }
+            add_stability = 0.03
+            if = {
+                limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+                add_to_variable = { var = ygu_data_quality value = 2 }
+                add_to_variable = { var = ygu_regional_trust value = 2 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_rebuild_political_authority_security_stage_two = {
+        icon = GFX_decision_category_power_struggle
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_politics_recovery_started NOT = { has_idea = YGU_recovery_politics_transition } NOT = { has_country_flag = YGU_politics_recovered } }
+        complete_effect = {
+            add_ideas = YGU_recovered_politics_security
+            set_country_flag = YGU_politics_recovered
+            set_country_flag = YGU_politics_recovery_security_path
+            add_to_variable = { var = yug_formal_power value = 5 }
+            add_to_variable = { var = yug_shadow_power value = 6 }
+            add_to_variable = { var = yug_elite_loyalty value = 6 }
+            add_to_variable = { var = yug_legitimacy value = -6 }
+            add_to_variable = { var = ygu_data_quality value = -5 }
+            add_to_variable = { var = ygu_truth_gap value = 8 }
+            add_to_variable = { var = ygu_regional_trust value = -5 }
+            add_stability = 0.02
+            if = {
+                limit = { OR = { has_country_flag = YGU_flag_zolotov has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_putin has_country_flag = YGU_flag_medvedev } }
+                add_to_variable = { var = yug_elite_loyalty value = 2 }
+                add_to_variable = { var = yug_shadow_power value = 2 }
+            }
+            if = {
+                limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+                add_to_variable = { var = yug_legitimacy value = -3 }
+                add_to_variable = { var = ygu_truth_gap value = 3 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

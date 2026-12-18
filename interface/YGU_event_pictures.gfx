@@ -1,0 +1,51 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_YGU_polaris_digital_space"
+        texturefile = "gfx/event_pictures/YGU/YGU_polaris_digital_space.png"
+    }
+    spriteType = {
+        name = "GFX_YGU_polaris_portrait"
+        texturefile = "gfx/event_pictures/YGU/YGU_polaris_portrait.png"
+    }
+    spriteType = {
+        name = "GFX_YGU_sever_identity_event"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_snow_camouflage.dds"
+    }
+
+    spriteType = {
+        name = "GFX_YGU_war_arctic_convoy"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_arctic_convoy.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_gas_industry"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_gas_industry.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_military_parade"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_military_parade.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_winter_patrol"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_winter_patrol.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_oil_pumps"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_oil_pumps.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_snow_camouflage"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_snow_camouflage.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_military_transport"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_military_transport.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_northern_city_night"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_northern_city_night.dds"
+    }
+    spriteType = {
+        name = "GFX_YGU_war_snowbound_street"
+        texturefile = "gfx/event_pictures/YGU/war_archive/YGU_war_snowbound_street.dds"
+    }
+}

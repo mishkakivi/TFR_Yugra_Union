@@ -1,0 +1,410 @@
+﻿add_namespace = YGU_power_struggle
+
+# 0.0.6.3.8.0.7 — Zolotov's provisional administration, Sever's coup, and the Mikhalkov pact.
+country_event = {
+    id = YGU_power_struggle.1
+    title = YGU_power_struggle.1.t
+    desc = YGU_power_struggle.1.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        set_country_flag = YGU_political_contest_active
+        clr_country_flag = YGU_political_contest_resolved
+        clr_country_flag = YGU_coup_attempt_over
+        clr_country_flag = YGU_sever_coup_successful
+        clr_country_flag = YGU_mikhalkov_sever_pact_signed
+        clr_country_flag = YGU_mikhalkov_interim_president
+        clr_country_flag = YGU_sever_coup_contested
+        clr_country_flag = YGU_zolotov_apparatus_purged
+        clr_country_flag = YGU_zolotov_apparatus_integrated
+        clr_country_flag = YGU_early_elections_active
+        clr_country_flag = YGU_early_elections_resolved
+        set_country_flag = YGU_zolotov_provisional_cabinet
+        set_country_flag = YGU_flag_zolotov
+        clr_country_flag = YGU_flag_sever
+        clr_country_flag = YGU_flag_mikhalkov
+        clr_country_flag = YGU_flag_navalny
+        promote_character = YGU_viktor_zolotov
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        set_party_name = { ideology = authoritarian_democrat name = YGU_party_zolotov_short long_name = YGU_party_zolotov_long }
+        set_variable = { YGU_campaign_actions_used = 0 }
+        # Sever's takeover is the fixed political outcome; the player shapes how costly it is and who governs afterward.
+        set_variable = { YGU_candidate_zolotov = 12.1 }
+        set_variable = { YGU_candidate_sever = 12.2 }
+        set_variable = { YGU_candidate_mikhalkov = 10.3 }
+        set_variable = { YGU_candidate_navalny = 10.4 }
+        set_variable = { YGU_old_apparatus_influence = 5.1 }
+        if = { limit = { has_country_flag = YGU_opening_security_council } add_to_variable = { var = YGU_candidate_zolotov value = 2 } add_to_variable = { var = YGU_candidate_sever value = 2 } }
+        if = { limit = { has_country_flag = YGU_opening_cabinet } add_to_variable = { var = YGU_candidate_mikhalkov value = 2 } add_to_variable = { var = YGU_candidate_navalny value = 2 } }
+        if = { limit = { has_country_flag = YGU_silence_censorship } add_to_variable = { var = YGU_candidate_zolotov value = 2 } }
+        if = { limit = { has_country_flag = YGU_silence_prayer } add_to_variable = { var = YGU_candidate_sever value = 1 } }
+        if = { limit = { has_country_flag = YGU_radio_truth } add_to_variable = { var = YGU_candidate_mikhalkov value = 2 } add_to_variable = { var = YGU_candidate_navalny value = 1 } }
+        if = { limit = { has_country_flag = YGU_radio_mobilisation } add_to_variable = { var = YGU_candidate_sever value = 2 } add_to_variable = { var = YGU_candidate_zolotov value = 1 } }
+        if = { limit = { has_country_flag = YGU_veterans_honoured } add_to_variable = { var = YGU_candidate_sever value = 2 } add_to_variable = { var = YGU_candidate_zolotov value = 1 } }
+        if = { limit = { has_country_flag = YGU_veterans_audited } add_to_variable = { var = YGU_candidate_mikhalkov value = 1 } add_to_variable = { var = YGU_candidate_navalny value = 1 } }
+        country_event = { id = YGU_power_struggle.2 days = 12 }
+        country_event = { id = YGU_power_struggle.3 days = 35 }
+        country_event = { id = YGU_power_struggle.4 days = 70 }
+    }
+    option = { name = YGU_power_struggle.1.a add_political_power = 10 }
+}
+
+# The first crisis decides who controls the security apparatus, not the next president.
+country_event = {
+    id = YGU_power_struggle.2
+    title = YGU_power_struggle.2.t
+    desc = YGU_power_struggle.2.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = YGU_power_struggle.2.a add_to_variable = { var = YGU_candidate_zolotov value = 3 } add_to_variable = { var = YGU_candidate_sever value = 1 } add_to_variable = { var = yug_shadow_power value = 3 } add_to_variable = { var = yug_legitimacy value = -2 } add_to_variable = { var = yug_elite_loyalty value = 2 } }
+    option = { name = YGU_power_struggle.2.b add_to_variable = { var = YGU_candidate_sever value = 3 } add_to_variable = { var = YGU_candidate_zolotov value = 1 } add_to_variable = { var = yug_veterans_influence value = 3 } add_to_variable = { var = yug_unification_fatigue value = 1 } add_war_support = 0.02 }
+    option = { name = YGU_power_struggle.2.c add_to_variable = { var = YGU_candidate_mikhalkov value = 2 } add_to_variable = { var = YGU_candidate_navalny value = 1 } add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_elite_loyalty value = -2 } }
+    option = { name = YGU_power_struggle.2.e add_to_variable = { var = YGU_candidate_navalny value = 2 } add_to_variable = { var = YGU_candidate_mikhalkov value = 1 } add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_elite_loyalty value = -3 } add_political_power = -10 }
+}
+
+# A logistics failure gives Sever a public argument for taking command.
+country_event = {
+    id = YGU_power_struggle.3
+    title = YGU_power_struggle.3.t
+    desc = YGU_power_struggle.3.d
+    picture = GFX_YGU_user_winter_road
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = YGU_power_struggle.3.a add_to_variable = { var = YGU_candidate_zolotov value = 2 } add_to_variable = { var = YGU_candidate_sever value = 1 } add_to_variable = { var = yug_shadow_power value = 2 } add_to_variable = { var = yug_resistance value = -3 } add_to_variable = { var = yug_legitimacy value = -3 } }
+    option = { name = YGU_power_struggle.3.b add_to_variable = { var = YGU_candidate_sever value = 3 } add_to_variable = { var = yug_veterans_influence value = 2 } add_to_variable = { var = yug_unification_fatigue value = 2 } add_war_support = 0.02 }
+    option = { name = YGU_power_struggle.3.c add_to_variable = { var = YGU_candidate_mikhalkov value = 2 } add_to_variable = { var = YGU_candidate_navalny value = 1 } add_to_variable = { var = yug_living_standards value = 1 } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_formal_power value = 2 } add_to_variable = { var = yug_resistance value = -3 } }
+    option = { name = YGU_power_struggle.3.e add_to_variable = { var = YGU_candidate_navalny value = 2 } add_to_variable = { var = YGU_candidate_mikhalkov value = 2 } add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_elite_loyalty value = -3 } add_political_power = -10 }
+}
+
+# Day 70: Sever's coup succeeds. The scores decide whether the security apparatus accepts the takeover or resists it at a high cost.
+country_event = {
+    id = YGU_power_struggle.4
+    title = YGU_power_struggle.4.t
+    desc = YGU_power_struggle.4.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = {
+        name = YGU_power_struggle.4.s
+        trigger = { NOT = { check_variable = { YGU_candidate_zolotov > YGU_candidate_sever } } }
+        clr_country_flag = YGU_political_contest_active
+        set_country_flag = YGU_political_contest_resolved
+        set_country_flag = YGU_coup_attempt_over
+        set_country_flag = YGU_sever_coup_successful
+        clr_country_flag = YGU_zolotov_provisional_cabinet
+        add_to_variable = { var = yug_legitimacy value = -4 }
+        add_stability = -0.03
+        if = { limit = { check_variable = { YGU_campaign_actions_used < 2 } } add_to_variable = { var = yug_legitimacy value = -3 } add_stability = -0.02 }
+        if = {
+            limit = { has_country_flag = YGU_mikhalkov_sever_pact_signed }
+            set_country_flag = YGU_early_elections_active
+            country_event = { id = YGU_power_struggle.30 days = 1 }
+        }
+        else = { country_event = { id = YGU_power_struggle.40 days = 1 } }
+    }
+    option = {
+        name = YGU_power_struggle.4.z
+        trigger = { check_variable = { YGU_candidate_zolotov > YGU_candidate_sever } }
+        clr_country_flag = YGU_political_contest_active
+        set_country_flag = YGU_political_contest_resolved
+        set_country_flag = YGU_coup_attempt_over
+        set_country_flag = YGU_sever_coup_successful
+        set_country_flag = YGU_sever_coup_contested
+        clr_country_flag = YGU_zolotov_provisional_cabinet
+        add_to_variable = { var = yug_legitimacy value = -8 }
+        add_to_variable = { var = yug_shadow_power value = 5 }
+        add_to_variable = { var = yug_elite_loyalty value = -3 }
+        add_stability = -0.07
+        country_event = { id = YGU_power_struggle.35 days = 1 }
+    }
+}
+
+# When Zolotov's loyalists resist the coup, the player decides whether to purge or absorb the old security apparatus.
+country_event = {
+    id = YGU_power_struggle.35
+    title = YGU_power_struggle.35.t
+    desc = YGU_power_struggle.35.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = YGU_power_struggle.35.a
+        set_country_flag = YGU_zolotov_apparatus_purged
+        add_to_variable = { var = yug_shadow_power value = 4 }
+        add_to_variable = { var = yug_legitimacy value = -3 }
+        add_to_variable = { var = yug_elite_loyalty value = -3 }
+        add_stability = -0.02
+        if = { limit = { has_country_flag = YGU_mikhalkov_sever_pact_signed } country_event = { id = YGU_power_struggle.30 days = 1 } }
+        else = { country_event = { id = YGU_power_struggle.40 days = 1 } }
+    }
+    option = {
+        name = YGU_power_struggle.35.b
+        set_country_flag = YGU_zolotov_apparatus_integrated
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = yug_shadow_power value = 1 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_to_variable = { var = yug_elite_loyalty value = 2 }
+        if = { limit = { has_country_flag = YGU_mikhalkov_sever_pact_signed } country_event = { id = YGU_power_struggle.30 days = 1 } }
+        else = { country_event = { id = YGU_power_struggle.40 days = 1 } }
+    }
+}
+
+# A successful coup without a pact gives Sever the final word: choose the form of military government.
+country_event = {
+    id = YGU_power_struggle.40
+    title = YGU_power_struggle.40.t
+    desc = YGU_power_struggle.40.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = {
+        name = YGU_power_struggle.40.a
+        set_country_flag = YGU_sever_emergency_regime
+        set_country_flag = YGU_winner_sever
+        add_to_variable = { var = yug_shadow_power value = 6 }
+        add_to_variable = { var = yug_veterans_influence value = 5 }
+        add_to_variable = { var = yug_legitimacy value = -5 }
+        add_war_support = 0.04
+        country_event = { id = YGU_union.25 days = 1 }
+    }
+    option = {
+        name = YGU_power_struggle.40.b
+        set_country_flag = YGU_sever_civilian_council
+        set_country_flag = YGU_winner_sever
+        add_to_variable = { var = yug_formal_power value = 5 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_shadow_power value = -3 }
+        add_stability = 0.02
+        country_event = { id = YGU_union.25 days = 1 }
+    }
+    option = {
+        name = YGU_power_struggle.40.c
+        set_country_flag = YGU_sever_veterans_council
+        set_country_flag = YGU_winner_sever
+        add_to_variable = { var = yug_veterans_influence value = 4 }
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_to_variable = { var = yug_elite_loyalty value = -2 }
+        add_war_support = 0.02
+        country_event = { id = YGU_union.25 days = 1 }
+    }
+}
+
+# The pact route: Mikhalkov serves as acting president and calls an early election; it does not yet lock his long-term route.
+country_event = {
+    id = YGU_power_struggle.30
+    title = YGU_power_struggle.30.t
+    desc = YGU_power_struggle.30.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    immediate = {
+        set_country_flag = YGU_mikhalkov_interim_president
+        set_country_flag = YGU_early_elections_announced
+        set_country_flag = YGU_early_elections_active
+        clr_country_flag = YGU_flag_zolotov
+        clr_country_flag = YGU_flag_sever
+        clr_country_flag = YGU_flag_mikhalkov
+        clr_country_flag = YGU_flag_navalny
+        clr_country_flag = YGU_leader_route_locked
+        if = { limit = { has_global_flag = SOV_first_nato_war_victory } promote_character = YGU_mikhalkov_victory }
+        else = { promote_character = YGU_mikhalkov }
+        set_politics = { ruling_party = social_liberal elections_allowed = yes }
+        set_party_name = { ideology = social_liberal name = YGU_party_interim_short long_name = YGU_party_interim_long }
+        set_popularities = { social_liberal = 35 nationalist = 30 authoritarian_democrat = 20 fascist = 5 communist = 10 }
+        
+        set_variable = { YGU_election_support_sever = 8.2 }
+        set_variable = { YGU_election_support_mikhalkov = 10.3 }
+        set_variable = { YGU_election_support_navalny = 7.4 }
+        set_variable = { YGU_early_election_actions_used = 0 }
+        if = { limit = { has_country_flag = YGU_opening_cabinet } add_to_variable = { var = YGU_election_support_mikhalkov value = 2 } add_to_variable = { var = YGU_election_support_navalny value = 1 } }
+        if = { limit = { has_country_flag = YGU_radio_truth } add_to_variable = { var = YGU_election_support_mikhalkov value = 2 } add_to_variable = { var = YGU_election_support_navalny value = 1 } }
+        if = { limit = { has_country_flag = YGU_radio_mobilisation } add_to_variable = { var = YGU_election_support_sever value = 2 } }
+        if = { limit = { has_country_flag = YGU_veterans_honoured } add_to_variable = { var = YGU_election_support_sever value = 2 } }
+        if = { limit = { has_country_flag = YGU_veterans_audited } add_to_variable = { var = YGU_election_support_mikhalkov value = 1 } add_to_variable = { var = YGU_election_support_navalny value = 2 } }
+        if = { limit = { has_country_flag = YGU_campaign_action_security } add_to_variable = { var = YGU_old_apparatus_influence value = 2 } }
+        if = { limit = { has_country_flag = YGU_campaign_action_veterans } add_to_variable = { var = YGU_election_support_sever value = 2 } }
+        if = { limit = { has_country_flag = YGU_campaign_action_regions } add_to_variable = { var = YGU_election_support_mikhalkov value = 2 } add_to_variable = { var = YGU_election_support_navalny value = 1 } }
+        if = { limit = { has_country_flag = YGU_campaign_action_audit } add_to_variable = { var = YGU_election_support_navalny value = 3 } add_to_variable = { var = YGU_election_support_mikhalkov value = 1 } }
+        if = { limit = { has_country_flag = YGU_mikhalkov_sever_pact_signed } add_to_variable = { var = YGU_election_support_mikhalkov value = 2 } add_to_variable = { var = YGU_election_support_sever value = 1 } }
+        if = { limit = { has_country_flag = YGU_zolotov_apparatus_purged } add_to_variable = { var = YGU_old_apparatus_influence value = -2 } add_to_variable = { var = YGU_election_support_sever value = 1 } }
+        if = { limit = { has_country_flag = YGU_zolotov_apparatus_integrated } add_to_variable = { var = YGU_old_apparatus_influence value = 3 } add_to_variable = { var = YGU_election_support_sever value = 1 } }
+        add_timed_idea = { idea = YGU_interim_government days = 75 }
+        add_political_power = 35
+        add_to_variable = { var = yug_formal_power value = 4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        country_event = { id = YGU_power_struggle.31 days = 10 }
+        country_event = { id = YGU_power_struggle.32 days = 25 }
+        country_event = { id = YGU_power_struggle.34 days = 75 }
+    }
+    option = {
+        name = YGU_power_struggle.30.a
+        set_country_flag = YGU_mikhalkov_party_created
+        set_country_flag = YGU_mikhalkov_party_program_social
+        set_party_name = { ideology = social_liberal name = YGU_party_mikhalkov_short long_name = YGU_party_mikhalkov_long }
+        add_to_variable = { var = YGU_election_support_mikhalkov value = 3 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_to_variable = { var = yug_elite_loyalty value = -1 }
+    }
+    option = {
+        name = YGU_power_struggle.30.b
+        set_country_flag = YGU_mikhalkov_party_created
+        set_country_flag = YGU_mikhalkov_party_program_technocratic
+        set_party_name = { ideology = social_liberal name = YGU_party_mikhalkov_short long_name = YGU_party_mikhalkov_long }
+        add_to_variable = { var = YGU_election_support_mikhalkov value = 2 }
+        add_to_variable = { var = YGU_election_support_sever value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = yug_elite_loyalty value = 3 }
+        add_to_variable = { var = yug_shadow_power value = 1 }
+    }
+    option = {
+        name = YGU_power_struggle.30.c
+        set_country_flag = YGU_mikhalkov_party_created
+        set_country_flag = YGU_mikhalkov_party_program_regional
+        set_party_name = { ideology = social_liberal name = YGU_party_mikhalkov_short long_name = YGU_party_mikhalkov_long }
+        add_to_variable = { var = YGU_election_support_mikhalkov value = 2 }
+        add_to_variable = { var = YGU_election_support_navalny value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_to_variable = { var = yug_elite_loyalty value = -2 }
+        add_to_variable = { var = yug_formal_power value = 2 }
+    }
+}
+
+# The hurried party has to build a candidate list; the player chooses which constituency receives places.
+country_event = {
+    id = YGU_power_struggle.31
+    title = YGU_power_struggle.31.t
+    desc = YGU_power_struggle.31.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.31.a add_to_variable = { var = YGU_election_support_mikhalkov value = 3 } add_to_variable = { var = yug_living_standards value = 1 } add_to_variable = { var = yug_legitimacy value = 1 } }
+    option = { name = YGU_power_struggle.31.b add_to_variable = { var = YGU_election_support_navalny value = 3 } add_to_variable = { var = YGU_election_support_mikhalkov value = 1 } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_elite_loyalty value = -3 } }
+    option = { name = YGU_power_struggle.31.c add_to_variable = { var = YGU_election_support_sever value = 3 } add_to_variable = { var = yug_veterans_influence value = 2 } add_to_variable = { var = yug_unification_fatigue value = 1 } }
+}
+
+# The election law itself favours different kinds of coalition.
+country_event = {
+    id = YGU_power_struggle.32
+    title = YGU_power_struggle.32.t
+    desc = YGU_power_struggle.32.d
+    picture = GFX_report_event_election_vote
+    is_triggered_only = yes
+    immediate = { set_country_flag = YGU_early_campaign_open }
+    option = { name = YGU_power_struggle.32.a add_to_variable = { var = YGU_election_support_mikhalkov value = 2 } add_to_variable = { var = yug_elite_loyalty value = 2 } add_to_variable = { var = yug_legitimacy value = 1 } }
+    option = { name = YGU_power_struggle.32.b add_to_variable = { var = YGU_election_support_navalny value = 2 } add_to_variable = { var = YGU_election_support_mikhalkov value = 1 } add_to_variable = { var = yug_formal_power value = 2 } add_to_variable = { var = yug_legitimacy value = 3 } }
+    option = { name = YGU_power_struggle.32.c add_to_variable = { var = YGU_election_support_sever value = 3 } add_to_variable = { var = YGU_old_apparatus_influence value = 1 } add_to_variable = { var = yug_shadow_power value = 2 } add_to_variable = { var = yug_legitimacy value = -4 } }
+}
+
+# Election result: the old Zolotov network is an influence bloc, not a ballot candidate.
+# Tie-breaking is deterministic: Mikhalkov wins only if strictly ahead of both; otherwise Sever wins a tie with either bloc; Navalny is the final fallback.
+country_event = {
+    id = YGU_power_struggle.34
+    title = YGU_power_struggle.34.t
+    desc = YGU_power_struggle.34.d
+    picture = GFX_report_event_election_vote
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        clr_country_flag = YGU_winner_zolotov
+        clr_country_flag = YGU_winner_sever
+        clr_country_flag = YGU_winner_mikhalkov
+        clr_country_flag = YGU_winner_navalny
+        if = {
+            limit = {
+                check_variable = { YGU_election_support_mikhalkov > YGU_election_support_sever }
+                check_variable = { YGU_election_support_mikhalkov > YGU_election_support_navalny }
+            }
+            set_country_flag = YGU_winner_mikhalkov
+        }
+        else_if = {
+            limit = {
+                NOT = { check_variable = { YGU_election_support_mikhalkov > YGU_election_support_sever } }
+                NOT = { check_variable = { YGU_election_support_navalny > YGU_election_support_sever } }
+            }
+            set_country_flag = YGU_winner_sever
+        }
+        else = { set_country_flag = YGU_winner_navalny }
+    }
+    option = {
+        name = YGU_power_struggle.34.m
+        trigger = { has_country_flag = YGU_winner_mikhalkov }
+        country_event = { id = YGU_power_struggle.36 days = 1 }
+    }
+    option = {
+        name = YGU_power_struggle.34.s
+        trigger = { has_country_flag = YGU_winner_sever }
+        country_event = { id = YGU_power_struggle.36 days = 1 }
+    }
+    option = {
+        name = YGU_power_struggle.34.n
+        trigger = { has_country_flag = YGU_winner_navalny }
+        country_event = { id = YGU_power_struggle.36 days = 1 }
+    }
+}
+
+# Shared cleanup after the early election, then use the existing appointment event to install the winner's full route.
+country_event = {
+    id = YGU_power_struggle.36
+    title = YGU_power_struggle.36.t
+    desc = YGU_power_struggle.36.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = YGU_early_elections_active
+        clr_country_flag = YGU_early_campaign_open
+        clr_country_flag = YGU_mikhalkov_interim_president
+        set_country_flag = YGU_early_elections_resolved
+        remove_ideas = YGU_interim_government
+        add_to_variable = { var = yug_legitimacy value = 3 }
+        add_stability = 0.02
+        country_event = { id = YGU_union.25 days = 1 }
+    }
+    option = { name = YGU_power_struggle.36.a add_political_power = 5 }
+}
+
+# Special Putin path, only after the Union has unified Russia.
+country_event = {
+    id = YGU_power_struggle.10
+    title = YGU_power_struggle.10.t
+    desc = YGU_power_struggle.10.d
+    picture = GFX_report_event_generic
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.10.a set_country_flag = YGU_putin_trail_security add_to_variable = { var = yug_shadow_power value = 3 } add_to_variable = { var = yug_legitimacy value = -2 } country_event = { id = YGU_power_struggle.11 days = 18 } }
+    option = { name = YGU_power_struggle.10.b set_country_flag = YGU_putin_trail_archives add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_elite_loyalty value = -3 } country_event = { id = YGU_power_struggle.11 days = 18 } }
+}
+country_event = {
+    id = YGU_power_struggle.11
+    title = YGU_power_struggle.11.t
+    desc = YGU_power_struggle.11.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.11.a trigger = { has_country_flag = YGU_putin_trail_security } set_country_flag = YGU_putin_contact_verified add_to_variable = { var = yug_shadow_power value = 2 } country_event = { id = YGU_power_struggle.12 days = 10 } }
+    option = { name = YGU_power_struggle.11.b trigger = { has_country_flag = YGU_putin_trail_archives } set_country_flag = YGU_putin_contact_verified add_to_variable = { var = yug_legitimacy value = 2 } country_event = { id = YGU_power_struggle.12 days = 10 } }
+    option = { name = YGU_power_struggle.11.c clr_country_flag = YGU_putin_special_path_started set_country_flag = YGU_putin_special_path_closed add_political_power = 25 }
+}
+country_event = {
+    id = YGU_power_struggle.12
+    title = YGU_power_struggle.12.t
+    desc = YGU_power_struggle.12.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.12.a trigger = { has_country_flag = YGU_putin_contact_verified } set_country_flag = YGU_special_putin_confirmed country_event = { id = YGU_union.25 days = 1 } }
+    option = { name = YGU_power_struggle.12.b clr_country_flag = YGU_putin_special_path_started set_country_flag = YGU_putin_special_path_closed add_to_variable = { var = yug_legitimacy value = 5 } add_political_power = 30 }
+}
+
+# Special Medvedev path: federal remnants seek an emergency cabinet rather than winning the founding contest.
+country_event = {
+    id = YGU_power_struggle.20
+    title = YGU_power_struggle.20.t
+    desc = YGU_power_struggle.20.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.20.a set_country_flag = YGU_medvedev_emergency_mandate add_to_variable = { var = yug_shadow_power value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } country_event = { id = YGU_power_struggle.21 days = 14 } }
+    option = { name = YGU_power_struggle.20.b clr_country_flag = YGU_medvedev_special_path_started set_country_flag = YGU_medvedev_special_path_closed add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_elite_loyalty value = 2 } }
+}
+country_event = {
+    id = YGU_power_struggle.21
+    title = YGU_power_struggle.21.t
+    desc = YGU_power_struggle.21.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = YGU_power_struggle.21.a trigger = { has_country_flag = YGU_medvedev_emergency_mandate } set_country_flag = YGU_special_medvedev_confirmed add_war_support = 0.04 add_to_variable = { var = yug_legitimacy value = -5 } country_event = { id = YGU_union.25 days = 1 } }
+    option = { name = YGU_power_struggle.21.b clr_country_flag = YGU_medvedev_special_path_started set_country_flag = YGU_medvedev_special_path_closed add_to_variable = { var = yug_living_standards value = 2 } add_political_power = 35 }
+}

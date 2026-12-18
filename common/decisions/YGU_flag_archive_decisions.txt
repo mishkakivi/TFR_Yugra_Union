@@ -1,0 +1,14 @@
+# Optional flavor-only easter egg. It does not change the country's flag or gameplay balance.
+YGU_flag_archive_category = {
+
+    YGU_check_old_flag_card = {
+        cost = 0
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_post_defeat_spawned NOT = { has_country_flag = YGU_flag_archive_easter_egg_seen } }
+        complete_effect = {
+            set_country_flag = YGU_flag_archive_easter_egg_seen
+            country_event = { id = YGU_flag_archive.1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
