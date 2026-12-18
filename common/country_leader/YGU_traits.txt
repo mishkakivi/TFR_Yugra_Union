@@ -1,0 +1,83 @@
+leader_traits = {
+ YGU_frontline_medic = {
+  random = no
+  stability_factor = 0.03
+  political_power_factor = 0.05
+  war_support_factor = -0.02
+ }
+ YGU_regional_reconstructor = {
+  random = no
+  construction_speed = 0.05
+  stability_factor = 0.02
+  political_power_factor = -0.02
+ }
+ YGU_zolotov_security_patron = {
+  random = no
+  political_power_factor = 0.04
+    stability_factor = 0.01
+    war_support_factor = 0.02
+ }
+
+ YGU_sever_logistics_commander = {
+  random = no
+  planning_speed = 0.04
+    army_org_factor = 0.03
+    stability_factor = -0.01
+ }
+
+ YGU_utkin_operational_commander = {
+  random = no
+  army_org_factor = 0.04
+    planning_speed = 0.03
+    stability_factor = -0.02
+ }
+
+ YGU_putin_restorer_of_centre = {
+  random = no
+  political_power_factor = 0.04
+    stability_factor = 0.02
+    consumer_goods_factor = 0.01
+ }
+
+ YGU_medvedev_retribution_doctrine = {
+  random = no
+  war_support_factor = 0.05
+    planning_speed = 0.03
+    stability_factor = -0.03
+ }
+
+ YGU_navalny_public_mandate = {
+  random = no
+  political_power_factor = 0.04
+    stability_factor = 0.02
+    war_support_factor = -0.02
+ }
+
+ YGU_bogdanov_resource_technocrat = {
+  random = no
+  industrial_capacity_factory = 0.04
+    construction_speed = 0.03
+    political_power_factor = -0.02
+ }
+
+ YGU_sobyanin_admin_pragmatist = {
+  random = no
+  construction_speed = 0.04
+    stability_factor = 0.03
+    political_power_factor = -0.01
+ }
+
+ YGU_directorate_consensus_broker = {
+  random = no
+  political_power_factor = 0.03
+    stability_factor = 0.02
+    industrial_capacity_factory = -0.01
+ }
+
+ YGU_polaris_algorithmic_governor = {
+  random = no
+  research_speed_factor = 0.04
+    production_speed_buildings_factor = 0.02
+    stability_factor = -0.01
+ }
+}

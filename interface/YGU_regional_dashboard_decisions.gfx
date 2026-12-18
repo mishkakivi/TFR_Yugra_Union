@@ -1,0 +1,20 @@
+spriteTypes = {
+    # Category icons: a distinct image is used for each new regional/leader category.
+    spriteType = { name = "GFX_YGU_category_regions" texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_category_regions_icon.png" }
+    spriteType = { name = "GFX_YGU_category_leader_program" texturefile = "gfx/interface/ideas/YGU_administration.png" }
+
+    # Decision-cell icons: the decision list will render these as illustrated cards.
+    spriteType = { name = "GFX_YGU_decision_surgut_storage" texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_oil_storage_tank_icon.png" }
+    spriteType = { name = "GFX_YGU_decision_khanty_radio" texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_arctic_radio_mast_icon.png" }
+    spriteType = { name = "GFX_YGU_decision_yamal_backup" texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_gas_compressor_station_icon.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_zolotov" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/security.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_sever" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/supply.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_mikhalkov" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/transparent_contracts.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_putin" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/integration.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_medvedev" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/security.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_navalny" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/transparent_contracts.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_bogdanov" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/resource_rent.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_sobyanin" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/local_services.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_directorate" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/paper_state.png" }
+    spriteType = { name = "GFX_YGU_decision_leader_polaris" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/integration.png" }
+}

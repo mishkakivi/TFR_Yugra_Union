@@ -1,0 +1,14 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_YGU_oil_storage_tank"
+        texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_oil_storage_tank_icon.png"
+    }
+    spriteType = {
+        name = "GFX_YGU_gas_compressor_station"
+        texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_gas_compressor_station_icon.png"
+    }
+    spriteType = {
+        name = "GFX_YGU_arctic_radio_mast"
+        texturefile = "gfx/interface/decisions/YGU_icon_repair/YGU_arctic_radio_mast_icon.png"
+    }
+}

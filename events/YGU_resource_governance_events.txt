@@ -1,0 +1,78 @@
+﻿# 0.0.6.3.8.1.3 — repeatable oil-rent governance review. Changing policy has immediate costs/benefits; retaining it does not repeat them.
+country_event = {
+ id = YGU_resource_governance.1
+ title = YGU_resource_governance.1.t
+ desc = YGU_resource_governance.1.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = YGU_resource_governance.1.a
+  if = {
+   limit = { NOT = { has_country_flag = YGU_rent_policy_civic } }
+   add_to_variable = { var = ygu_extraction_pressure value = -8 }
+   add_to_variable = { var = ygu_northern_reliability value = 3 }
+   add_to_variable = { var = ygu_regional_trust value = 6 }
+   add_to_variable = { var = yug_living_standards value = 4 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_to_variable = { var = yug_elite_loyalty value = -4 }
+   add_stability = 0.02
+  }
+  clr_country_flag = YGU_resource_review_pending
+  clr_country_flag = YGU_rent_policy_civic
+  clr_country_flag = YGU_rent_policy_reserve
+  clr_country_flag = YGU_rent_policy_concessions
+  remove_ideas = YGU_rent_civic_compact
+  remove_ideas = YGU_rent_stabilization_fund
+  remove_ideas = YGU_rent_concession_regime
+  set_country_flag = YGU_resource_rent_policy_chosen
+  set_country_flag = YGU_rent_policy_civic
+  add_ideas = YGU_rent_civic_compact
+ }
+ option = {
+  name = YGU_resource_governance.1.b
+  if = {
+   limit = { NOT = { has_country_flag = YGU_rent_policy_reserve } }
+   add_to_variable = { var = ygu_extraction_pressure value = -2 }
+   add_to_variable = { var = ygu_northern_reliability value = 10 }
+   add_to_variable = { var = ygu_data_quality value = 5 }
+   add_to_variable = { var = ygu_regional_trust value = 2 }
+   add_to_variable = { var = yug_living_standards value = 1 }
+   add_to_variable = { var = yug_elite_loyalty value = 1 }
+   add_political_power = -10
+   add_stability = 0.01
+  }
+  clr_country_flag = YGU_resource_review_pending
+  clr_country_flag = YGU_rent_policy_civic
+  clr_country_flag = YGU_rent_policy_reserve
+  clr_country_flag = YGU_rent_policy_concessions
+  remove_ideas = YGU_rent_civic_compact
+  remove_ideas = YGU_rent_stabilization_fund
+  remove_ideas = YGU_rent_concession_regime
+  set_country_flag = YGU_resource_rent_policy_chosen
+  set_country_flag = YGU_rent_policy_reserve
+  add_ideas = YGU_rent_stabilization_fund
+ }
+ option = {
+  name = YGU_resource_governance.1.c
+  if = {
+   limit = { NOT = { has_country_flag = YGU_rent_policy_concessions } }
+   add_to_variable = { var = ygu_extraction_pressure value = 12 }
+   add_to_variable = { var = ygu_northern_reliability value = -5 }
+   add_to_variable = { var = yug_elite_loyalty value = 6 }
+   add_to_variable = { var = yug_shadow_power value = 4 }
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = ygu_regional_trust value = -5 }
+   add_stability = -0.02
+  }
+  clr_country_flag = YGU_resource_review_pending
+  clr_country_flag = YGU_rent_policy_civic
+  clr_country_flag = YGU_rent_policy_reserve
+  clr_country_flag = YGU_rent_policy_concessions
+  remove_ideas = YGU_rent_civic_compact
+  remove_ideas = YGU_rent_stabilization_fund
+  remove_ideas = YGU_rent_concession_regime
+  set_country_flag = YGU_resource_rent_policy_chosen
+  set_country_flag = YGU_rent_policy_concessions
+  add_ideas = YGU_rent_concession_regime
+ }
+}

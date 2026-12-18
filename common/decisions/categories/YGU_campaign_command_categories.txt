@@ -1,0 +1,24 @@
+﻿# 0.0.6.3.8.1.0 — industrial model and operational command.
+YGU_national_supply_model = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 14
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+        has_country_flag = YGU_war_mandate_chosen
+        NOT = { has_country_flag = YGU_third_european_war_started }
+        NOT = { has_country_flag = YGU_supply_model_chosen }
+    }
+}
+
+YGU_campaign_command = {
+    icon = GFX_decision_category_military_operation
+    priority = 14
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+        has_country_flag = YGU_third_european_war_started
+        is_at_war = yes
+        NOT = { has_country_flag = YGU_campaign_opening_briefing_pending }
+    }
+}

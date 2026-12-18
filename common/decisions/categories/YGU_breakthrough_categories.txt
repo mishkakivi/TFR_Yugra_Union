@@ -1,0 +1,18 @@
+# 0.0.6.3.7.7.8 — integrated state-management systems. These categories become available after YGU's runtime variables initialize.
+YGU_breakthrough_governance = {
+    icon = GFX_decision_category_power_struggle
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_breakthrough_initialized }
+}
+
+YGU_war_cabinet = {
+    icon = GFX_decision_category_military_operation
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_breakthrough_initialized has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_third_european_war_started } }
+}
+
+YGU_union_chronicle = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_breakthrough_initialized }
+}

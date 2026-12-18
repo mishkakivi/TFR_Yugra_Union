@@ -1,0 +1,59 @@
+﻿# 0.0.6.3.8.0.8 — the first government may conclude no more than two binding political agreements.
+YGU_government_coalition = {
+    YGU_coalition_sign_military = {
+        cost = 15
+        visible = { has_country_flag = YGU_coalition_negotiations_open NOT = { has_country_flag = YGU_coalition_agreement_military } check_variable = { YGU_coalition_agreements_used < 2 } }
+        complete_effect = {
+            set_country_flag = YGU_coalition_agreement_military
+            set_country_flag = YGU_coalition_promise_military_due
+            add_to_variable = { var = YGU_coalition_agreements_used value = 1 }
+            add_to_variable = { var = YGU_political_debt value = 1 }
+            add_to_variable = { var = yug_veterans_influence value = 2 }
+            add_to_variable = { var = yug_unification_fatigue value = 1 }
+            country_event = { id = YGU_government_politics.10 days = 120 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_coalition_sign_regions = {
+        cost = 15
+        visible = { has_country_flag = YGU_coalition_negotiations_open NOT = { has_country_flag = YGU_coalition_agreement_regions } check_variable = { YGU_coalition_agreements_used < 2 } }
+        complete_effect = {
+            set_country_flag = YGU_coalition_agreement_regions
+            set_country_flag = YGU_coalition_promise_regions_due
+            add_to_variable = { var = YGU_coalition_agreements_used value = 1 }
+            add_to_variable = { var = YGU_political_debt value = 1 }
+            add_to_variable = { var = yug_formal_power value = 2 }
+            add_to_variable = { var = yug_living_standards value = 1 }
+            country_event = { id = YGU_government_politics.11 days = 120 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_coalition_sign_reformers = {
+        cost = 15
+        visible = { has_country_flag = YGU_coalition_negotiations_open NOT = { has_country_flag = YGU_coalition_agreement_reformers } check_variable = { YGU_coalition_agreements_used < 2 } }
+        complete_effect = {
+            set_country_flag = YGU_coalition_agreement_reformers
+            set_country_flag = YGU_coalition_promise_reformers_due
+            add_to_variable = { var = YGU_coalition_agreements_used value = 1 }
+            add_to_variable = { var = YGU_political_debt value = 1 }
+            add_to_variable = { var = yug_legitimacy value = 2 }
+            add_to_variable = { var = yug_shadow_power value = -2 }
+            country_event = { id = YGU_government_politics.12 days = 120 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    YGU_coalition_sign_industry = {
+        cost = 15
+        visible = { has_country_flag = YGU_coalition_negotiations_open NOT = { has_country_flag = YGU_coalition_agreement_industry } check_variable = { YGU_coalition_agreements_used < 2 } }
+        complete_effect = {
+            set_country_flag = YGU_coalition_agreement_industry
+            set_country_flag = YGU_coalition_promise_industry_due
+            add_to_variable = { var = YGU_coalition_agreements_used value = 1 }
+            add_to_variable = { var = YGU_political_debt value = 1 }
+            add_to_variable = { var = YGU_asset_concentration value = 2 }
+            add_to_variable = { var = yug_elite_loyalty value = 2 }
+            country_event = { id = YGU_government_politics.13 days = 120 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

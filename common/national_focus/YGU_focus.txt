@@ -1,0 +1,2902 @@
+﻿focus_tree = {
+ id = YGU_focus_tree
+ country = { factor = 0 modifier = { add = 100 tag = YGU } }
+ default = no
+  focus = {
+   id = YGU_legacy_of_losers
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 0
+   cost = 3
+   completion_reward = { add_political_power = 50 set_country_flag = YGU_opening_complete  country_event = { id = YGU_union.2 } }
+  }
+  focus = {
+   id = YGU_formal_authority
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 1
+   cost = 3
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 8 } add_stability = 0.02  country_event = { id = YGU_union.17 } }
+  }
+  focus = {
+   id = YGU_veterans_council
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 1
+   cost = 2
+   prerequisite = { focus = YGU_formal_authority }
+   completion_reward = { add_to_variable = { var = yug_veterans_influence value = 8 } add_ideas = YGU_veterans_compromise  country_event = { id = YGU_union.5 } }
+  }
+  focus = {
+   id = YGU_radio_of_the_north
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 2
+   cost = 2
+   prerequisite = { focus = YGU_formal_authority }
+   completion_reward = { add_to_variable = { var = yug_voices value = 1 } add_ideas = YGU_radio_state  country_event = { id = YGU_union.4 } }
+  }
+  focus = {
+   id = YGU_balance_of_power
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 2
+   cost = 3
+   prerequisite = { focus = YGU_veterans_council }
+   prerequisite = { focus = YGU_radio_of_the_north }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 5 } add_to_variable = { var = yug_shadow_power value = -5 } add_ideas = YGU_balanced_dual_power  country_event = { id = YGU_union.8 } }
+  }
+
+  focus = {
+   id = YGU_opening_registers
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 2
+   cost = 2
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   prerequisite = { focus = YGU_balance_of_power }
+   completion_reward = {
+    set_country_flag = YGU_opening_registers_complete
+    add_political_power = 25
+    add_to_variable = { var = yug_legitimacy value = 2 }
+    if = {
+     limit = { has_country_flag = YGU_veterans_honoured }
+     add_to_variable = { var = yug_veterans_influence value = 3 }
+     add_to_variable = { var = yug_shadow_power value = 2 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_veterans_audited }
+     add_to_variable = { var = yug_formal_power value = 3 }
+     add_to_variable = { var = yug_shadow_power value = -2 }
+    }
+   }
+  }
+  focus = {
+   id = YGU_opening_council
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 2
+   cost = 2
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   prerequisite = { focus = YGU_opening_registers }
+   completion_reward = {
+    set_country_flag = YGU_opening_council_complete
+    if = {
+     limit = { has_country_flag = YGU_opening_cabinet }
+     add_to_variable = { var = yug_formal_power value = 3 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_opening_security_council }
+     add_to_variable = { var = yug_shadow_power value = 3 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_silence_censorship }
+     add_to_variable = { var = yug_shadow_power value = 2 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_silence_prayer }
+     add_to_variable = { var = yug_legitimacy value = 2 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_radio_truth }
+     add_to_variable = { var = yug_voices value = 1 }
+     add_to_variable = { var = yug_legitimacy value = 2 }
+    }
+    if = {
+     limit = { has_country_flag = YGU_radio_mobilisation }
+     add_to_variable = { var = yug_veterans_influence value = 3 }
+     add_war_support = 0.02
+    }
+   }
+  }
+  focus = {
+   id = YGU_six_paths
+   allow_branch = { OR = { NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_completed_focus = YGU_six_paths } } }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 2
+   cost = 3
+   prerequisite = { focus = YGU_opening_council }
+   completion_reward = { set_country_flag = YGU_six_paths_unlocked add_political_power = 75 country_event = { id = YGU_power_struggle.1 } }
+  }
+  focus = {
+   id = YGU_secure_the_enclave
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 1
+   cost = 5
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 2 }
+      add_stability = 0.03
+      add_ideas = YGU_oil_dependency
+      set_country_flag = YGU_reconstruction_program_unlocked
+      country_event = { id = YGU_union.3 }
+      country_event = { id = YGU_reconstruction.1 }
+   }
+  }
+  focus = {
+   id = YGU_northern_corridors
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 2
+   cost = 4
+   prerequisite = { focus = YGU_secure_the_enclave }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 10 } add_ideas = YGU_northern_mobilisation set_country_flag = YGU_northern_infrastructure_unlocked }
+  }
+  focus = {
+   id = YGU_negotiate_regions
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_northern_corridors }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -10 } add_to_variable = { var = yug_legitimacy value = 5 }  country_event = { id = YGU_union.7 } }
+  }
+  focus = {
+   id = YGU_memory_of_war
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_negotiate_regions }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = -2 }
+ add_to_variable = { var = yug_war_memory value = -8 } add_stability = 0.02  country_event = { id = YGU_union.6 } }
+  }
+  focus = {
+   id = YGU_russia_reunification
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 4
+   cost = 5
+   prerequisite = { focus = YGU_memory_of_war }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 8 }
+      add_to_variable = { var = yug_living_standards value = -3 }
+ add_to_variable = { var = yug_integration_progress value = 25 } set_country_flag = YGU_unification_claim add_ideas = YGU_unification_drive  country_event = { id = YGU_union.19 } }
+  }
+  focus = {
+   id = YGU_local_compacts
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 1
+   cost = 4
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -8 } add_stability = 0.02  country_event = { id = YGU_union.11 } }
+  }
+  focus = {
+   id = YGU_administrative_network
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 2
+   cost = 4
+   prerequisite = { focus = YGU_local_compacts }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 8 } add_ideas = YGU_reconstruction  country_event = { id = YGU_union.16 } }
+  }
+  focus = {
+   id = YGU_integrate_the_regions
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_administrative_network }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 15 } set_country_flag = YGU_integration_program  country_event = { id = YGU_union.13 } }
+  }
+  focus = {
+   id = YGU_oil_rents
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 1
+   cost = 4
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 3 }
+      add_to_variable = { var = yug_oil_dependency value = 5 }
+ add_political_power = 50 add_ideas = YGU_oil_dependency country_event = { id = YGU_visual.1 } }
+  }
+  focus = {
+   id = YGU_diversify_first_steps
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 2
+   cost = 4
+   prerequisite = { focus = YGU_oil_rents }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -2 }
+      add_to_variable = { var = yug_elite_loyalty value = -2 }
+ add_to_variable = { var = yug_oil_dependency value = -12 } add_stability = -0.01  country_event = { id = YGU_union.18 } }
+  }
+  focus = {
+   id = YGU_northern_industry
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_diversify_first_steps }
+   completion_reward = { add_ideas = YGU_reconstruction }
+  }
+  focus = {
+   id = YGU_logistics_rebuild
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_northern_industry }
+   completion_reward = { add_ideas = YGU_northern_mobilisation }
+  }
+  focus = {
+   id = YGU_beyond_oil
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 4
+   cost = 4
+   prerequisite = { focus = YGU_logistics_rebuild }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 5 }
+      add_to_variable = { var = yug_elite_loyalty value = 3 }
+ add_to_variable = { var = yug_oil_dependency value = -15 } add_research_slot = 1  country_event = { id = YGU_union.10 } }
+  }
+  focus = {
+   id = YGU_lessons_of_defeat
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 1
+   cost = 4
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = { army_experience = 25 add_to_variable = { var = yug_war_memory value = 5 }  country_event = { id = YGU_union.15 } }
+  }
+  focus = {
+   id = YGU_winter_readiness
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 2
+   cost = 4
+   prerequisite = { focus = YGU_lessons_of_defeat }
+   completion_reward = { add_ideas = YGU_northern_mobilisation  country_event = { id = YGU_union.9 } }
+  }
+  focus = {
+   id = YGU_veteran_officers
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_winter_readiness }
+   completion_reward = { army_experience = 25 add_to_variable = { var = yug_veterans_influence value = 5 } }
+  }
+  focus = {
+   id = YGU_strategic_reserves
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 10
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_veteran_officers }
+   completion_reward = { add_to_variable = { var = yug_nuclear_readiness value = 5 } add_ideas = YGU_nuclear_ambiguity  country_event = { id = YGU_union.14 } }
+  }
+  focus = {
+   id = YGU_army_of_reunification
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 4
+   cost = 5
+   prerequisite = { focus = YGU_strategic_reserves }
+   completion_reward = { add_ideas = YGU_unification_drive add_war_support = 0.05 }
+  }
+  focus = {
+   id = YGU_look_west
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 11
+   y = 1
+   cost = 4
+   prerequisite = { focus = YGU_legacy_of_losers }
+   completion_reward = { add_political_power = 50 set_country_flag = YGU_european_campaign_planned }
+  }
+  focus = {
+   id = YGU_border_intelligence
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 11
+   y = 2
+   cost = 4
+   prerequisite = { focus = YGU_look_west }
+   completion_reward = { add_to_variable = { var = yug_voices value = 1 } add_command_power = 10 }
+  }
+  focus = {
+   id = YGU_mobilise_the_union
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 11
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_border_intelligence }
+   completion_reward = { add_ideas = YGU_northern_mobilisation add_war_support = 0.03 }
+  }
+  focus = {
+   id = YGU_last_chance
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 3
+   cost = 4
+   prerequisite = { focus = YGU_mobilise_the_union }
+   # Formal reunification must be confirmed before the Moscow campaign can advance.
+   available = { has_country_flag = YGU_unification_confirmed }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 10 } set_country_flag = YGU_last_chance }
+  }
+  focus = {
+   id = YGU_european_campaign
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 11
+   y = 4
+   cost = 5
+   prerequisite = { focus = YGU_last_chance }
+   available = { has_country_flag = YGU_unification_confirmed }
+   # This focus is the formal start of the campaign whose first strategic objective is Moscow.
+   completion_reward = { add_ideas = YGU_unification_drive add_political_power = 100 set_country_flag = YGU_european_campaign set_country_flag = YGU_march_on_moscow_started }
+  }
+  focus = {
+   id = YGU_the_double
+   allow_branch = { has_country_flag = YGU_leader_route_locked }
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 4
+   cost = 5
+   prerequisite = { focus = YGU_six_paths }
+   completion_reward = { add_to_variable = { var = yug_voices value = 1 } add_to_variable = { var = yug_legitimacy value = 5 } set_country_flag = YGU_double_unmasked }
+  }
+
+  # Leader-specific economy, army and integration branches added in 0.4.5.
+  focus = {
+   id = YGU_zolotov_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -2 }
+      add_to_variable = { var = yug_elite_loyalty value = 8 }
+
+      add_political_power = 45
+      add_to_variable = { var = yug_shadow_power value = 5 }
+      add_stability = 0.01
+   }
+  }
+  focus = {
+   id = YGU_zolotov_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_economy }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 4 }
+      add_to_variable = { var = yug_elite_loyalty value = 4 }
+
+      army_experience = 20
+      add_war_support = 0.02
+      add_to_variable = { var = yug_veterans_influence value = 3 }
+   }
+  }
+  focus = {
+   id = YGU_zolotov_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_army }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -3 }
+      add_to_variable = { var = yug_unification_fatigue value = 3 }
+
+      add_to_variable = { var = yug_resistance value = 4 }
+      add_to_variable = { var = yug_formal_power value = 8 }
+      add_political_power = 25
+   }
+  }
+  focus = {
+   id = YGU_zolotov_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_regions }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = {
+      add_to_variable = { var = yug_elite_loyalty value = 8 }
+      add_to_variable = { var = yug_unification_fatigue value = 2 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_zolotov_model_established
+   }
+  }
+  focus = {
+   id = YGU_zolotov_party_quarantine_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_model }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = {
+      set_country_flag = YGU_party_quarantine_completed
+      set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+      set_party_name = { ideology = authoritarian_democrat name = YGU_party_zolotov_short long_name = YGU_party_zolotov_long }
+      set_popularities = { authoritarian_democrat = 85 social_liberal = 7 fascist = 5 communist = 3 }
+      add_to_variable = { var = yug_legitimacy value = -3 }
+      add_to_variable = { var = yug_elite_loyalty value = 5 }
+      add_to_variable = { var = yug_resistance value = 3 }
+      add_ideas = YGU_party_quarantine
+   }
+  }
+
+  focus = {
+   id = YGU_sever_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -5 }
+      add_to_variable = { var = yug_unification_fatigue value = 5 }
+
+      add_political_power = 25
+      add_to_variable = { var = yug_oil_dependency value = 8 }
+      add_war_support = 0.03
+   }
+  }
+  focus = {
+   id = YGU_sever_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_economy }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 8 }
+      add_to_variable = { var = yug_elite_loyalty value = 5 }
+
+      army_experience = 35
+      add_war_support = 0.04
+      add_to_variable = { var = yug_war_memory value = 5 }
+   }
+  }
+  focus = {
+   id = YGU_sever_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_army }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -2 }
+      add_to_variable = { var = yug_elite_loyalty value = 4 }
+
+      add_to_variable = { var = yug_resistance value = -5 }
+      add_to_variable = { var = yug_shadow_power value = 8 }
+      add_stability = -0.02
+   }
+  }
+  focus = {
+   id = YGU_sever_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_regions }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 3 }
+      add_to_variable = { var = yug_elite_loyalty value = 6 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_sever_model_established
+   }
+  }
+  focus = {
+   id = YGU_sever_party_supervision_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_model }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = {
+      set_country_flag = YGU_party_military_supervision
+      set_politics = { ruling_party = nationalist elections_allowed = no }
+      set_party_name = { ideology = nationalist name = YGU_party_sever_short long_name = YGU_party_sever_long }
+      set_popularities = { nationalist = 88 authoritarian_democrat = 7 social_liberal = 3 communist = 2 }
+      add_to_variable = { var = yug_legitimacy value = -4 }
+      add_to_variable = { var = yug_elite_loyalty value = 3 }
+      add_to_variable = { var = yug_resistance value = 4 }
+      add_ideas = YGU_party_military_supervision
+   }
+  }
+
+  focus = {
+   id = YGU_mikhalkov_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 3 }
+      add_to_variable = { var = yug_elite_loyalty value = -5 }
+
+      add_to_variable = { var = yug_oil_dependency value = -15 }
+      add_research_slot = 1
+      add_stability = -0.01
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_economy }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = -3 }
+      add_to_variable = { var = yug_elite_loyalty value = -2 }
+
+      army_experience = 15
+      add_stability = 0.03
+      add_to_variable = { var = yug_formal_power value = 5 }
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_army }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 4 }
+      add_to_variable = { var = yug_unification_fatigue value = -5 }
+
+      add_to_variable = { var = yug_resistance value = -15 }
+      add_to_variable = { var = yug_legitimacy value = 8 }
+      add_stability = 0.02
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_regions }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 3 }
+      add_to_variable = { var = yug_elite_loyalty value = 3 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_mikhalkov_model_established
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_party_competition_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_model }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+      set_country_flag = YGU_party_pluralism_guaranteed
+      set_politics = { ruling_party = social_liberal elections_allowed = yes }
+      set_party_name = { ideology = social_liberal name = YGU_party_mikhalkov_short long_name = YGU_party_mikhalkov_long }
+      set_popularities = { social_liberal = 55 authoritarian_democrat = 20 fascist = 10 communist = 15 }
+      add_to_variable = { var = yug_legitimacy value = 6 }
+      add_to_variable = { var = yug_elite_loyalty value = -2 }
+      add_ideas = YGU_party_pluralism
+   }
+  }
+
+  focus = {
+   id = YGU_putin_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = {
+      add_to_variable = { var = yug_elite_loyalty value = 8 }
+      add_to_variable = { var = yug_living_standards value = 1 }
+
+      add_political_power = 55
+      add_to_variable = { var = yug_formal_power value = 8 }
+      add_to_variable = { var = yug_shadow_power value = -3 }
+   }
+  }
+  focus = {
+   id = YGU_putin_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_economy }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 3 }
+      add_to_variable = { var = yug_elite_loyalty value = 5 }
+
+      army_experience = 25
+      add_to_variable = { var = yug_formal_power value = 5 }
+      add_war_support = 0.02
+   }
+  }
+  focus = {
+   id = YGU_putin_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_army }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = {
+      add_to_variable = { var = yug_elite_loyalty value = 8 }
+      add_to_variable = { var = yug_unification_fatigue value = 2 }
+
+      add_to_variable = { var = yug_resistance value = -8 }
+      add_to_variable = { var = yug_integration_progress value = 8 }
+      add_to_variable = { var = yug_legitimacy value = 3 }
+   }
+  }
+  focus = {
+   id = YGU_putin_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_regions }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 2 }
+      add_to_variable = { var = yug_elite_loyalty value = 5 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_putin_model_established
+   }
+  }
+  focus = {
+   id = YGU_putin_controlled_parties_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_model }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = {
+      set_country_flag = YGU_party_controlled_system
+      set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+      set_party_name = { ideology = authoritarian_democrat name = YGU_party_putin_short long_name = YGU_party_putin_long }
+      set_popularities = { authoritarian_democrat = 82 social_liberal = 8 fascist = 6 communist = 4 }
+      add_to_variable = { var = yug_legitimacy value = -2 }
+      add_to_variable = { var = yug_elite_loyalty value = 4 }
+      add_ideas = YGU_party_controlled_competition
+   }
+  }
+
+  focus = {
+   id = YGU_medvedev_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -6 }
+      add_to_variable = { var = yug_unification_fatigue value = 6 }
+
+      add_political_power = 25
+      add_to_variable = { var = yug_oil_dependency value = 10 }
+      add_stability = -0.02
+   }
+  }
+  focus = {
+   id = YGU_medvedev_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_economy }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 10 }
+      add_to_variable = { var = yug_elite_loyalty value = -3 }
+
+      army_experience = 30
+      add_war_support = 0.06
+      add_stability = -0.02
+   }
+  }
+  focus = {
+   id = YGU_medvedev_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_army }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = -4 }
+      add_to_variable = { var = yug_unification_fatigue value = 6 }
+
+      add_to_variable = { var = yug_resistance value = 5 }
+      add_to_variable = { var = yug_formal_power value = 10 }
+      add_war_support = 0.02
+   }
+  }
+  focus = {
+   id = YGU_medvedev_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_regions }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = 5 }
+      add_to_variable = { var = yug_elite_loyalty value = -5 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_medvedev_model_established
+   }
+  }
+  focus = {
+   id = YGU_medvedev_party_monopoly_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_model }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = {
+      set_country_flag = YGU_party_total_ban
+      set_politics = { ruling_party = fascist elections_allowed = no }
+      set_party_name = { ideology = fascist name = YGU_party_medvedev_short long_name = YGU_party_medvedev_long }
+      set_popularities = { fascist = 100 authoritarian_democrat = 0 social_liberal = 0 communist = 0 }
+      add_to_variable = { var = yug_legitimacy value = -8 }
+      add_to_variable = { var = yug_elite_loyalty value = -5 }
+      add_to_variable = { var = yug_resistance value = 8 }
+      add_stability = -0.03
+      add_ideas = YGU_medvedev_one_party_state
+   }
+  }
+
+  focus = {
+   id = YGU_navalny_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_six_paths }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 1 }
+      add_to_variable = { var = yug_elite_loyalty value = -8 }
+
+      add_to_variable = { var = yug_oil_dependency value = -12 }
+      add_to_variable = { var = yug_legitimacy value = 5 }
+      add_stability = -0.01
+   }
+  }
+  focus = {
+   id = YGU_navalny_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_economy }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      add_to_variable = { var = yug_unification_fatigue value = -4 }
+      add_to_variable = { var = yug_elite_loyalty value = -3 }
+
+      army_experience = 15
+      add_to_variable = { var = yug_formal_power value = 5 }
+      add_stability = 0.03
+   }
+  }
+  focus = {
+   id = YGU_navalny_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_army }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 4 }
+      add_to_variable = { var = yug_unification_fatigue value = -6 }
+
+      add_to_variable = { var = yug_resistance value = -15 }
+      add_to_variable = { var = yug_legitimacy value = 10 }
+      add_stability = 0.03
+   }
+  }
+  focus = {
+   id = YGU_navalny_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_regions }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      add_to_variable = { var = yug_living_standards value = 3 }
+      add_to_variable = { var = yug_elite_loyalty value = 4 }
+
+      add_political_power = 50
+      add_stability = 0.02
+      set_country_flag = YGU_navalny_model_established
+   }
+  }
+  focus = {
+   id = YGU_navalny_party_pluralism_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_model }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      set_country_flag = YGU_party_pluralism_reform
+      set_politics = { ruling_party = social_liberal elections_allowed = yes }
+      set_party_name = { ideology = social_liberal name = YGU_party_navalny_short long_name = YGU_party_navalny_long }
+      set_popularities = { social_liberal = 55 authoritarian_democrat = 20 fascist = 10 communist = 15 }
+      add_to_variable = { var = yug_legitimacy value = 6 }
+      add_to_variable = { var = yug_elite_loyalty value = -3 }
+      add_ideas = YGU_party_pluralism
+   }
+  }
+
+  focus = {
+   id = YGU_corporate_council
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 1
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  OR = { AND = { has_country_flag = YGU_leader_route_locked NOT = { has_country_flag = YGU_flag_polaris } NOT = { has_country_flag = yug_polaris_leader } } has_country_flag = YGU_corporate_route_chosen }  } }
+   prerequisite = { focus = YGU_six_paths }
+   available = {
+    has_country_flag = YGU_leader_route_locked
+    NOT = { has_country_flag = YGU_corporate_route_chosen }
+    NOT = { has_country_flag = YGU_flag_polaris }
+    NOT = { has_country_flag = yug_polaris_leader }
+   }
+   completion_reward = { set_country_flag = YGU_corporate_offer_seen country_event = { id = YGU_union.41 } }
+  }
+  focus = {
+   id = YGU_corporate_audit
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 2
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_council }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 5 } add_to_variable = { var = YGU_corporate_autonomy value = -2 } country_event = { id = YGU_union.42 } }
+  }
+  focus = {
+   id = YGU_corporate_supply
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 3
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_audit }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 5 } add_to_variable = { var = yug_living_standards value = 2 } add_stability = 0.01 }
+  }
+  focus = {
+   id = YGU_corporate_social_contract
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 4
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_supply }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = YGU_social_obligations value = 8 } add_to_variable = { var = yug_living_standards value = 3 } country_event = { id = YGU_union.43 } }
+  }
+  focus = {
+   id = YGU_corporate_arbitration
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 5
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_social_contract }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = YGU_corporate_autonomy value = -5 } add_to_variable = { var = yug_formal_power value = 5 } country_event = { id = YGU_union.44 } }
+  }
+  focus = {
+   id = YGU_corporate_planning
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 6
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_arbitration }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 8 } add_to_variable = { var = yug_oil_dependency value = -5 } country_event = { id = YGU_union.45 } }
+  }
+  focus = {
+   id = YGU_corporate_reconstruction
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 13
+   y = 7
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_route_chosen  } }
+   prerequisite = { focus = YGU_corporate_planning }
+   available = { has_country_flag = YGU_corporate_route_chosen }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 10 } add_to_variable = { var = yug_unification_fatigue value = -3 } add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_assets_private_contracts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_corporate_reconstruction }
+   available = { has_country_flag = YGU_corporate_assets_route }
+   completion_reward = {
+    add_to_variable = { var = YGU_corporate_autonomy value = 8 }
+    add_to_variable = { var = YGU_asset_concentration value = 8 }
+    add_political_power = 35
+    if = {
+     limit = { NOT = { has_country_flag = YGU_polaris_corporate_intro_seen } }
+     if = { limit = { NOT = { has_country_flag = yug_polaris_initialized } } set_variable = { var = yug_polaris_trust value = 50 } set_variable = { var = yug_polaris_autonomy value = 10 } set_variable = { var = yug_polaris_development value = 0 } set_country_flag = yug_polaris_initialized }
+     set_country_flag = YGU_polaris_corporate_intro_seen
+     country_event = { id = YGU_polaris.10 }
+    }
+   }
+  }
+  focus = {
+   id = YGU_assets_buy_loyalty
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_assets_private_contracts }
+   available = { has_country_flag = YGU_corporate_assets_route }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 8 } add_to_variable = { var = YGU_asset_concentration value = 5 } }
+  }
+  focus = {
+   id = YGU_assets_regional_deals
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_assets_buy_loyalty }
+   available = { has_country_flag = YGU_corporate_assets_route }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -8 } add_to_variable = { var = yug_legitimacy value = 3 } }
+  }
+  focus = {
+   id = YGU_assets_private_logistics
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_assets_regional_deals }
+   available = { has_country_flag = YGU_corporate_assets_route }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 8 } add_to_variable = { var = yug_oil_dependency value = 3 } }
+  }
+  focus = {
+   id = YGU_assets_contract_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_assets_private_logistics }
+   available = { has_country_flag = YGU_corporate_assets_route }
+   completion_reward = { add_to_variable = { var = YGU_social_obligations value = 5 } add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_assets_russia_inc
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_assets_route  } }
+   prerequisite = { focus = YGU_assets_contract_state }
+   available = { has_country_flag = YGU_corporate_assets_route has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = YGU_asset_concentration value = 10 } add_to_variable = { var = yug_unification_fatigue value = 4 } set_country_flag = YGU_corporate_assets_endgame country_event = { id = YGU_union.47 } }
+  }
+  focus = {
+   id = YGU_enterprise_five_year_plan
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_corporate_reconstruction }
+   available = { has_country_flag = YGU_corporate_enterprise_route }
+   completion_reward = {
+    add_to_variable = { var = YGU_corporate_capacity value = 10 }
+    add_to_variable = { var = YGU_corporate_autonomy value = -5 }
+    if = {
+     limit = { NOT = { has_country_flag = YGU_polaris_corporate_intro_seen } }
+     if = { limit = { NOT = { has_country_flag = yug_polaris_initialized } } set_variable = { var = yug_polaris_trust value = 50 } set_variable = { var = yug_polaris_autonomy value = 10 } set_variable = { var = yug_polaris_development value = 0 } set_country_flag = yug_polaris_initialized }
+     set_country_flag = YGU_polaris_corporate_intro_seen
+     country_event = { id = YGU_polaris.10 }
+    }
+   }
+  }
+  focus = {
+   id = YGU_enterprise_audit_reports
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_enterprise_five_year_plan }
+   available = { has_country_flag = YGU_corporate_enterprise_route }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 4 } add_to_variable = { var = YGU_corporate_autonomy value = -3 } country_event = { id = YGU_union.45 } }
+  }
+  focus = {
+   id = YGU_enterprise_social_guarantees
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_enterprise_audit_reports }
+   available = { has_country_flag = YGU_corporate_enterprise_route }
+   completion_reward = { add_to_variable = { var = YGU_social_obligations value = 10 } add_to_variable = { var = yug_living_standards value = 5 } }
+  }
+  focus = {
+   id = YGU_enterprise_standardise_army
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_enterprise_social_guarantees }
+   available = { has_country_flag = YGU_corporate_enterprise_route }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 5 } army_experience = 15 add_to_variable = { var = yug_unification_fatigue value = -2 } }
+  }
+  focus = {
+   id = YGU_enterprise_regional_districts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_enterprise_standardise_army }
+   available = { has_country_flag = YGU_corporate_enterprise_route }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -10 } add_to_variable = { var = yug_formal_power value = 5 } }
+  }
+  focus = {
+   id = YGU_enterprise_performance_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_enterprise_route  } }
+   prerequisite = { focus = YGU_enterprise_regional_districts }
+   available = { has_country_flag = YGU_corporate_enterprise_route has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 10 } add_to_variable = { var = YGU_asset_concentration value = 5 } set_country_flag = YGU_corporate_enterprise_endgame country_event = { id = YGU_union.49 } }
+  }
+  focus = {
+   id = YGU_directorate_energy_block
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_corporate_reconstruction }
+   available = { has_country_flag = YGU_corporate_directorate_route }
+   completion_reward = {
+    add_to_variable = { var = YGU_corporate_capacity value = 5 }
+    add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+    if = {
+     limit = { NOT = { has_country_flag = YGU_polaris_corporate_intro_seen } }
+     if = { limit = { NOT = { has_country_flag = yug_polaris_initialized } } set_variable = { var = yug_polaris_trust value = 50 } set_variable = { var = yug_polaris_autonomy value = 10 } set_variable = { var = yug_polaris_development value = 0 } set_country_flag = yug_polaris_initialized }
+     set_country_flag = YGU_polaris_corporate_intro_seen
+     country_event = { id = YGU_polaris.10 }
+    }
+   }
+  }
+  focus = {
+   id = YGU_directorate_transport_block
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_directorate_energy_block }
+   available = { has_country_flag = YGU_corporate_directorate_route }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 5 } add_to_variable = { var = yug_integration_progress value = 5 } }
+  }
+  focus = {
+   id = YGU_directorate_defence_block
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_directorate_transport_block }
+   available = { has_country_flag = YGU_corporate_directorate_route }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 4 } army_experience = 15 add_to_variable = { var = YGU_social_obligations value = -2 } }
+  }
+  focus = {
+   id = YGU_directorate_finance_block
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_directorate_defence_block }
+   available = { has_country_flag = YGU_corporate_directorate_route }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 8 } add_to_variable = { var = YGU_asset_concentration value = 5 } }
+  }
+  focus = {
+   id = YGU_directorate_four_signatures
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_directorate_finance_block }
+   available = { has_country_flag = YGU_corporate_directorate_route }
+   completion_reward = { add_to_variable = { var = YGU_corporate_autonomy value = 5 } add_to_variable = { var = yug_legitimacy value = 3 } country_event = { id = YGU_union.44 } }
+  }
+  focus = {
+   id = YGU_directorate_collective_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 15
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_corporate_directorate_route  } }
+   prerequisite = { focus = YGU_directorate_four_signatures }
+   available = { has_country_flag = YGU_corporate_directorate_route has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = YGU_corporate_capacity value = 8 } add_to_variable = { var = YGU_corporate_autonomy value = 5 } set_country_flag = YGU_corporate_directorate_endgame country_event = { id = YGU_union.48 } }
+  }
+
+
+ # === Углублённые личные программы лидеров ===
+  focus = {
+   id = YGU_zolotov_security_audit
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_model }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_to_variable = { var = yug_shadow_power value = -8 } add_to_variable = { var = yug_formal_power value = 6 } add_political_power = 25 }
+  }
+  focus = {
+   id = YGU_zolotov_security_contour
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_security_audit }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_unification_fatigue value = 2 } add_war_support = 0.02 }
+  }
+  focus = {
+   id = YGU_zolotov_order_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_security_contour }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 10 } add_to_variable = { var = yug_resistance value = 4 } add_stability = 0.03 set_country_flag = YGU_zolotov_order_state }
+  }
+  focus = {
+   id = YGU_sever_veteran_districts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_model }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_to_variable = { var = yug_veterans_influence value = 8 } add_to_variable = { var = yug_resistance value = -5 } }
+  }
+  focus = {
+   id = YGU_sever_mobilisation_economy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_veteran_districts }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_living_standards value = -3 } army_experience = 25 }
+  }
+  focus = {
+   id = YGU_sever_frontline_republic
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_mobilisation_economy }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_veterans_influence value = 5 } add_stability = 0.03 set_country_flag = YGU_sever_frontline_republic }
+  }
+  # Two optional character focuses: his memory of the front and his reconstruction network.
+  focus = {
+   id = YGU_mikhalkov_frontline_memory
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_model }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    add_to_variable = { var = yug_war_memory value = 5 }
+    add_to_variable = { var = yug_legitimacy value = 4 }
+    add_stability = 0.01
+    set_country_flag = YGU_mikhalkov_frontline_memory_acknowledged
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_sibstroy_reconstruction
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_model }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    add_to_variable = { var = yug_living_standards value = 4 }
+    add_to_variable = { var = yug_elite_loyalty value = -3 }
+    add_political_power = 15
+    set_country_flag = YGU_mikhalkov_sibstroy_reconstruction_started
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_public_budget
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_model }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_elite_loyalty value = -3 } add_political_power = 25 }
+  }
+  focus = {
+   id = YGU_mikhalkov_federal_compact
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_public_budget }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -10 } add_to_variable = { var = yug_integration_progress value = 8 } add_to_variable = { var = yug_formal_power value = -2 } }
+  }
+  focus = {
+   id = YGU_mikhalkov_new_social_contract
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_federal_compact }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 5 } add_to_variable = { var = yug_legitimacy value = 8 } add_stability = 0.03 set_country_flag = YGU_mikhalkov_social_contract }
+  }
+  focus = {
+   id = YGU_putin_restore_vertical
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_model }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 8 } add_to_variable = { var = yug_elite_loyalty value = 5 } add_political_power = 30 }
+  }
+  focus = {
+   id = YGU_putin_federal_districts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_restore_vertical }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 10 } add_to_variable = { var = yug_resistance value = -6 } add_to_variable = { var = yug_shadow_power value = -3 } }
+  }
+  focus = {
+   id = YGU_putin_state_return
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_federal_districts }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 6 } add_to_variable = { var = yug_elite_loyalty value = 6 } add_stability = 0.03 set_country_flag = YGU_putin_state_return }
+  }
+  focus = {
+   id = YGU_medvedev_retribution_doctrine
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_model }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_to_variable = { var = yug_war_memory value = 8 } add_to_variable = { var = yug_unification_fatigue value = 3 } add_war_support = 0.04 }
+  }
+  focus = {
+   id = YGU_medvedev_strategic_reserve
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_retribution_doctrine }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { army_experience = 30 add_to_variable = { var = yug_living_standards value = -3 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  }
+  focus = {
+   id = YGU_medvedev_great_judgment
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_strategic_reserve }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 8 } add_to_variable = { var = yug_resistance value = 5 } add_stability = -0.01 add_war_support = 0.05 set_country_flag = YGU_medvedev_great_judgment }
+  }
+  focus = {
+   id = YGU_navalny_open_procurement
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_model }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 6 } add_to_variable = { var = yug_elite_loyalty value = -5 } add_political_power = 25 }
+  }
+  focus = {
+   id = YGU_navalny_independent_oversight
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_open_procurement }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+      set_country_flag = YGU_polaris_recovery_tools_unlocked add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_resistance value = -5 } add_stability = -0.01 }
+  }
+  focus = {
+   id = YGU_navalny_no_untouchables
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_independent_oversight }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 10 } add_to_variable = { var = yug_elite_loyalty value = -4 } add_stability = 0.03 set_country_flag = YGU_navalny_no_untouchables }
+  }
+
+
+  # === Развилки личных программ лидеров: взаимоисключающие политические модели (0.5.4) ===
+  focus = {
+   id = YGU_zolotov_central_command_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_order_state }
+   mutually_exclusive = { focus = YGU_zolotov_security_pact_focus }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 10 } add_to_variable = { var = yug_resistance value = 4 } add_to_variable = { var = yug_shadow_power value = -6 } set_country_flag = YGU_zolotov_central_command_chosen }
+  }
+  focus = {
+   id = YGU_zolotov_central_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_central_command_focus }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_ideas = YGU_zolotov_central_command set_country_flag = YGU_zolotov_central_command_path add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_zolotov_security_pact_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_order_state }
+   mutually_exclusive = { focus = YGU_zolotov_central_command_focus }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 8 } add_to_variable = { var = yug_shadow_power value = 5 } add_political_power = 25 set_country_flag = YGU_zolotov_security_pact_chosen }
+  }
+  focus = {
+   id = YGU_zolotov_security_pact_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_zolotov } }
+   prerequisite = { focus = YGU_zolotov_security_pact_focus }
+   available = { has_country_flag = YGU_flag_zolotov }
+   completion_reward = { add_ideas = YGU_zolotov_security_pact set_country_flag = YGU_zolotov_security_pact_path add_stability = 0.03 }
+  }
+  focus = {
+   id = YGU_sever_total_mobilisation_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_frontline_republic }
+   mutually_exclusive = { focus = YGU_sever_veteran_social_focus }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_to_variable = { var = yug_unification_fatigue value = 6 } add_to_variable = { var = yug_living_standards value = -4 } army_experience = 25 add_war_support = 0.04 set_country_flag = YGU_sever_total_mobilisation_chosen }
+  }
+  focus = {
+   id = YGU_sever_mobilised_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_total_mobilisation_focus }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_ideas = YGU_sever_mobilised_state set_country_flag = YGU_sever_mobilised_path add_war_support = 0.03 }
+  }
+  focus = {
+   id = YGU_sever_veteran_social_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_frontline_republic }
+   mutually_exclusive = { focus = YGU_sever_total_mobilisation_focus }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_to_variable = { var = yug_veterans_influence value = 6 } add_to_variable = { var = yug_living_standards value = 4 } add_to_variable = { var = yug_unification_fatigue value = -3 } set_country_flag = YGU_sever_veteran_social_chosen }
+  }
+  focus = {
+   id = YGU_sever_veteran_social_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_veteran_social_focus }
+   available = { has_country_flag = YGU_flag_sever }
+   completion_reward = { add_ideas = YGU_sever_veteran_social set_country_flag = YGU_sever_veteran_social_path add_stability = 0.03 }
+  }
+  focus = {
+   id = YGU_mikhalkov_liberal_federation_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_new_social_contract }
+   mutually_exclusive = { focus = YGU_mikhalkov_cautious_republic_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = -4 } add_to_variable = { var = yug_resistance value = -10 } add_to_variable = { var = yug_legitimacy value = 8 } set_country_flag = YGU_mikhalkov_liberal_federation_chosen }
+  }
+  focus = {
+   id = YGU_mikhalkov_liberal_federation_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_liberal_federation_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_ideas = YGU_mikhalkov_liberal_federation set_country_flag = YGU_mikhalkov_liberal_federation_path add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_mikhalkov_cautious_republic_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_new_social_contract }
+   mutually_exclusive = { focus = YGU_mikhalkov_liberal_federation_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_legitimacy value = 4 } add_political_power = 35 set_country_flag = YGU_mikhalkov_cautious_republic_chosen }
+  }
+  focus = {
+   id = YGU_mikhalkov_cautious_republic_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_cautious_republic_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = { add_ideas = YGU_mikhalkov_cautious_republic set_country_flag = YGU_mikhalkov_cautious_republic_path add_stability = 0.03 }
+  }
+  focus = {
+   id = YGU_putin_restored_vertical_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_state_return }
+   mutually_exclusive = { focus = YGU_putin_managed_federation_focus }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 10 } add_to_variable = { var = yug_shadow_power value = -8 } add_to_variable = { var = yug_elite_loyalty value = 4 } set_country_flag = YGU_putin_restored_vertical_chosen }
+  }
+  focus = {
+   id = YGU_putin_restored_vertical_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_restored_vertical_focus }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_ideas = YGU_putin_restored_vertical set_country_flag = YGU_putin_restored_vertical_path add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_putin_managed_federation_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_state_return }
+   mutually_exclusive = { focus = YGU_putin_restored_vertical_focus }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 10 } add_to_variable = { var = yug_resistance value = -8 } add_to_variable = { var = yug_formal_power value = -2 } set_country_flag = YGU_putin_managed_federation_chosen }
+  }
+  focus = {
+   id = YGU_putin_managed_federation_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_putin } }
+   prerequisite = { focus = YGU_putin_managed_federation_focus }
+   available = { has_country_flag = YGU_flag_putin }
+   completion_reward = { add_ideas = YGU_putin_managed_federation set_country_flag = YGU_putin_managed_federation_path add_stability = 0.03 }
+  }
+  focus = {
+   id = YGU_medvedev_great_retribution_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_great_judgment }
+   mutually_exclusive = { focus = YGU_medvedev_strategic_deterrence_focus }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_to_variable = { var = yug_war_memory value = 10 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.06 add_stability = -0.02 set_country_flag = YGU_medvedev_great_retribution_chosen }
+  }
+  focus = {
+   id = YGU_medvedev_total_retribution_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_great_retribution_focus }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_ideas = YGU_medvedev_total_retribution set_country_flag = YGU_medvedev_total_retribution_path add_war_support = 0.03 }
+  }
+  focus = {
+   id = YGU_medvedev_strategic_deterrence_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_great_judgment }
+   mutually_exclusive = { focus = YGU_medvedev_great_retribution_focus }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_to_variable = { var = yug_nuclear_readiness value = 8 } add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_unification_fatigue value = -3 } set_country_flag = YGU_medvedev_strategic_deterrence_chosen }
+  }
+  focus = {
+   id = YGU_medvedev_strategic_deterrence_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_medvedev } }
+   prerequisite = { focus = YGU_medvedev_strategic_deterrence_focus }
+   available = { has_country_flag = YGU_flag_medvedev }
+   completion_reward = { add_ideas = YGU_medvedev_strategic_deterrence set_country_flag = YGU_medvedev_strategic_deterrence_path add_stability = 0.02 }
+  }
+  focus = {
+   id = YGU_navalny_full_lustration_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_no_untouchables }
+   mutually_exclusive = { focus = YGU_navalny_negotiated_transition_focus }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 10 } add_to_variable = { var = yug_elite_loyalty value = -10 } add_to_variable = { var = yug_formal_power value = -3 } set_country_flag = YGU_navalny_full_lustration_chosen }
+  }
+  focus = {
+   id = YGU_navalny_full_lustration_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_full_lustration_focus }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_ideas = YGU_navalny_full_lustration set_country_flag = YGU_navalny_full_lustration_path add_stability = -0.01 }
+  }
+  focus = {
+   id = YGU_navalny_negotiated_transition_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_no_untouchables }
+   mutually_exclusive = { focus = YGU_navalny_full_lustration_focus }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_legitimacy value = 5 } add_stability = 0.02 set_country_flag = YGU_navalny_negotiated_transition_chosen }
+  }
+  focus = {
+   id = YGU_navalny_negotiated_transition_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_negotiated_transition_focus }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { add_ideas = YGU_navalny_negotiated_transition set_country_flag = YGU_navalny_negotiated_transition_path add_stability = 0.03 }
+  }
+
+
+  # 0.0.6 — расширение пути Навального: три альтернативных курса.
+  # Общая стартовая линия сохраняет прежние фокусы и баланс «мандат — аппарат».
+  focus = {
+   id = YGU_navalny_red_mandate
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 14
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_no_untouchables }
+   mutually_exclusive = { focus = YGU_navalny_democratic_republic focus = YGU_navalny_civic_nation }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = {
+    set_country_flag = YGU_navalny_red_path
+    add_to_variable = { var = yug_legitimacy value = 4 }
+    add_to_variable = { var = yug_elite_loyalty value = -3 }
+    add_political_power = 25
+   }
+  }
+  focus = {
+   id = YGU_navalny_workers_coalition
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_red_mandate }
+   available = { has_country_flag = YGU_navalny_red_path }
+   completion_reward = { add_stability = 0.02 add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_elite_loyalty value = -2 } }
+  }
+  focus = {
+   id = YGU_navalny_resource_rent
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_workers_coalition }
+   available = { has_country_flag = YGU_navalny_red_path }
+   completion_reward = { add_to_variable = { var = yug_oil_dependency value = -5 } add_to_variable = { var = yug_living_standards value = 2 } add_ideas = YGU_navalny_social_republic }
+  }
+  focus = {
+   id = YGU_navalny_social_republic_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 17
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_resource_rent }
+   available = { has_country_flag = YGU_navalny_red_path }
+   completion_reward = { add_stability = 0.02 add_to_variable = { var = yug_unification_fatigue value = -2 } set_country_flag = YGU_navalny_red_conclusion }
+  }
+
+  focus = {
+   id = YGU_navalny_democratic_republic
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_no_untouchables }
+   mutually_exclusive = { focus = YGU_navalny_red_mandate focus = YGU_navalny_civic_nation }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { set_country_flag = YGU_navalny_democratic_path add_to_variable = { var = yug_legitimacy value = 5 } add_political_power = 25 }
+  }
+  focus = {
+   id = YGU_navalny_independent_courts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_democratic_republic }
+   available = { has_country_flag = YGU_navalny_democratic_path }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_elite_loyalty value = -3 } add_stability = -0.01 }
+  }
+  focus = {
+   id = YGU_navalny_local_democracy
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_independent_courts }
+   available = { has_country_flag = YGU_navalny_democratic_path }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -5 } add_to_variable = { var = yug_legitimacy value = 4 } add_ideas = YGU_navalny_rule_of_law }
+  }
+  focus = {
+   id = YGU_navalny_parliamentary_republic_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 17
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_local_democracy }
+   available = { has_country_flag = YGU_navalny_democratic_path }
+   completion_reward = { add_political_power = 50 add_stability = 0.02 set_country_flag = YGU_navalny_democratic_conclusion }
+  }
+
+  focus = {
+   id = YGU_navalny_civic_nation
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 14
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_no_untouchables }
+   mutually_exclusive = { focus = YGU_navalny_red_mandate focus = YGU_navalny_democratic_republic }
+   available = { has_country_flag = YGU_flag_navalny }
+   completion_reward = { set_country_flag = YGU_navalny_national_path add_to_variable = { var = yug_formal_power value = 5 } add_to_variable = { var = yug_legitimacy value = 2 } add_war_support = 0.02 }
+  }
+  focus = {
+   id = YGU_navalny_strategic_sovereignty
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_civic_nation }
+   available = { has_country_flag = YGU_navalny_national_path }
+   completion_reward = { add_to_variable = { var = yug_oil_dependency value = -3 } add_to_variable = { var = yug_living_standards value = 1 } add_ideas = YGU_navalny_civic_sovereignty }
+  }
+  focus = {
+   id = YGU_navalny_unity_and_regions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_strategic_sovereignty }
+   available = { has_country_flag = YGU_navalny_national_path }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -3 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+  }
+  focus = {
+   id = YGU_navalny_civic_republic_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 17
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_navalny } }
+   prerequisite = { focus = YGU_navalny_unity_and_regions }
+   available = { has_country_flag = YGU_navalny_national_path }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 4 } add_war_support = 0.02 set_country_flag = YGU_navalny_national_conclusion }
+  }
+
+  # Идеологическая эволюция Михалкова: курс определяется балансом сил и решениями.
+  focus = {
+   id = YGU_mikhalkov_ideology_social_republic_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_new_social_contract }
+   mutually_exclusive = {
+    focus = YGU_mikhalkov_ideology_centrist_focus
+    focus = YGU_mikhalkov_ideology_national_liberal_focus
+   }
+   available = {
+    has_country_flag = YGU_flag_mikhalkov
+    is_power_balance_in_range = { id = YGU_mikhalkov_ideology_balance range = YGU_mikhalkov_socialist_course_strong }
+   }
+   completion_reward = {
+    add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = -0.20 tooltip_side = YGU_mikhalkov_socialist_course }
+    add_to_variable = { var = yug_living_standards value = 3 }
+    add_to_variable = { var = yug_elite_loyalty value = -3 }
+    add_political_power = -25
+    set_country_flag = YGU_mikhalkov_ideology_social_republic_chosen
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_ideology_social_republic_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_ideology_social_republic_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    remove_ideas = YGU_mikhalkov_course_social_liberal
+    remove_ideas = YGU_mikhalkov_course_centrist
+    remove_ideas = YGU_mikhalkov_course_national_liberal
+    add_ideas = YGU_mikhalkov_course_socialist
+    add_stability = 0.02
+    set_country_flag = YGU_mikhalkov_course_socialist_active
+    clr_country_flag = YGU_mikhalkov_course_social_liberal_active
+    clr_country_flag = YGU_mikhalkov_course_centrist_active
+    clr_country_flag = YGU_mikhalkov_course_national_liberal_active
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_ideology_centrist_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_new_social_contract }
+   mutually_exclusive = {
+    focus = YGU_mikhalkov_ideology_social_republic_focus
+    focus = YGU_mikhalkov_ideology_national_liberal_focus
+   }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = 0.15 tooltip_side = YGU_mikhalkov_centrist_course }
+    add_to_variable = { var = yug_legitimacy value = 5 }
+    add_political_power = 25
+    set_country_flag = YGU_mikhalkov_ideology_centrist_chosen
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_ideology_centrist_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_ideology_centrist_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    remove_ideas = YGU_mikhalkov_course_socialist
+    remove_ideas = YGU_mikhalkov_course_social_liberal
+    remove_ideas = YGU_mikhalkov_course_national_liberal
+    add_ideas = YGU_mikhalkov_course_centrist
+    add_stability = 0.03
+    set_country_flag = YGU_mikhalkov_course_centrist_active
+    clr_country_flag = YGU_mikhalkov_course_socialist_active
+    clr_country_flag = YGU_mikhalkov_course_social_liberal_active
+    clr_country_flag = YGU_mikhalkov_course_national_liberal_active
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_ideology_national_liberal_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_new_social_contract }
+   mutually_exclusive = {
+    focus = YGU_mikhalkov_ideology_social_republic_focus
+    focus = YGU_mikhalkov_ideology_centrist_focus
+   }
+   available = {
+    has_country_flag = YGU_flag_mikhalkov
+    is_power_balance_in_range = { id = YGU_mikhalkov_ideology_balance range = YGU_mikhalkov_national_liberal_course_strong }
+   }
+   completion_reward = {
+    add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = 0.22 tooltip_side = YGU_mikhalkov_national_liberal_course }
+    add_to_variable = { var = yug_elite_loyalty value = 4 }
+    add_to_variable = { var = YGU_asset_concentration value = 3 }
+    add_political_power = -25
+    set_country_flag = YGU_mikhalkov_ideology_national_liberal_chosen
+   }
+  }
+  focus = {
+   id = YGU_mikhalkov_ideology_national_liberal_state_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_mikhalkov } }
+   prerequisite = { focus = YGU_mikhalkov_ideology_national_liberal_focus }
+   available = { has_country_flag = YGU_flag_mikhalkov }
+   completion_reward = {
+    remove_ideas = YGU_mikhalkov_course_socialist
+    remove_ideas = YGU_mikhalkov_course_social_liberal
+    remove_ideas = YGU_mikhalkov_course_centrist
+    add_ideas = YGU_mikhalkov_course_national_liberal
+    add_stability = -0.01
+    set_country_flag = YGU_mikhalkov_course_national_liberal_active
+    clr_country_flag = YGU_mikhalkov_course_socialist_active
+    clr_country_flag = YGU_mikhalkov_course_social_liberal_active
+    clr_country_flag = YGU_mikhalkov_course_centrist_active
+   }
+  }
+
+
+  # POLARIS — optional branch accessible through Mikhalkov's reform programme.
+  focus = {
+   id = YGU_polaris_digital_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 5
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = yug_polaris_route_unlocked }  } }
+   prerequisite = { focus = YGU_mikhalkov_model }
+   available = { has_country_flag = YGU_flag_mikhalkov NOT = { has_country_flag = yug_polaris_path_closed } }
+   completion_reward = {
+    add_to_variable = { var = yug_polaris_development value = 25 }
+    add_political_power = 15
+   }
+  }
+  focus = {
+   id = YGU_polaris_unified_contour
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = yug_polaris_route_unlocked }  } }
+   prerequisite = { focus = YGU_polaris_digital_state }
+   available = { has_country_flag = YGU_flag_mikhalkov NOT = { has_country_flag = yug_polaris_path_closed } }
+   completion_reward = {
+    add_to_variable = { var = yug_polaris_development value = 25 }
+    add_to_variable = { var = yug_polaris_trust value = 5 }
+   }
+  }
+  focus = {
+   id = YGU_polaris_system
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 7
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = yug_polaris_route_unlocked }  } }
+   prerequisite = { focus = YGU_polaris_unified_contour }
+   available = { has_country_flag = YGU_flag_mikhalkov NOT = { has_country_flag = yug_polaris_path_closed } }
+   completion_reward = {
+    add_to_variable = { var = yug_polaris_development value = 25 }
+    set_country_flag = yug_polaris_story_started
+    set_country_flag = YGU_polaris_recovery_tools_unlocked
+    country_event = { id = YGU_polaris.1 days = 2 }
+   }
+  }
+  focus = {
+   id = YGU_polaris_crisis_mandate
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 8
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = yug_polaris_route_unlocked }  } }
+   prerequisite = { focus = YGU_polaris_system }
+   available = {
+    has_country_flag = YGU_flag_mikhalkov
+    NOT = { has_country_flag = yug_polaris_path_closed }
+    check_variable = { var = yug_polaris_development value > 59.9999 }
+    check_variable = { var = yug_polaris_autonomy value > 14.9999 }
+    has_country_flag = yug_polaris_limited_autonomy
+   }
+   completion_reward = { country_event = { id = YGU_polaris.5 } }
+  }
+
+  # POLARIS main tree: only available after the leadership transfer event.
+  focus = {
+   id = YGU_polaris_new_order
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 5
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_crisis_mandate }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_stability = -0.02 add_to_variable = { var = yug_polaris_trust value = 5 } }
+  }
+  focus = {
+   id = YGU_polaris_algorithm_under_review
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_new_order }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { set_country_flag = yug_polaris_independent_audit add_stability = 0.03 add_to_variable = { var = yug_legitimacy value = 5 } }
+  }
+  focus = {
+   id = YGU_polaris_state_as_calculation
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_new_order }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_polaris_development value = 20 } add_to_variable = { var = yug_formal_power value = 5 } }
+  }
+  focus = {
+   id = YGU_polaris_emergency_operator
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_new_order }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_stability = -0.03 add_to_variable = { var = yug_polaris_autonomy value = 15 } add_to_variable = { var = yug_legitimacy value = -5 } }
+  }
+  focus = {
+   id = YGU_polaris_public_appeal
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_algorithm_under_review }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_stability = 0.02 add_to_variable = { var = yug_polaris_trust value = 8 } }
+  }
+  focus = {
+   id = YGU_polaris_industrial_prediction
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_state_as_calculation }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 3 } add_to_variable = { var = yug_polaris_development value = 10 } }
+  }
+  focus = {
+   id = YGU_polaris_permanent_emergency
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 7
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_emergency_operator }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_polaris_autonomy value = 10 } add_to_variable = { var = yug_legitimacy value = -8 } }
+  }
+
+  # POLARIS — полноценное дерево: экономика, политический контроль, безопасность и объединение.
+  focus = {
+   id = YGU_polaris_human_review_board
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 8
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_public_appeal }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_polaris_trust value = 4 } add_political_power = 15 }
+  }
+  focus = {
+   id = YGU_polaris_regional_councils
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_human_review_board }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -5 } add_to_variable = { var = yug_integration_progress value = 5 } add_to_variable = { var = yug_polaris_trust value = 3 } }
+  }
+  focus = {
+   id = YGU_polaris_public_mandate
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 7
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_regional_councils }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_ideas = YGU_polaris_civic_algorithm add_to_variable = { var = yug_polaris_autonomy value = -4 } add_to_variable = { var = yug_legitimacy value = 4 } set_country_flag = YGU_polaris_political_branch_complete }
+  }
+
+  focus = {
+   id = YGU_polaris_energy_reliability
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 8
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_industrial_prediction }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_polaris_development value = 8 } }
+  }
+  focus = {
+   id = YGU_polaris_predictive_maintenance
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_energy_reliability }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 3 } add_to_variable = { var = yug_living_standards value = 1 } add_to_variable = { var = yug_polaris_trust value = 2 } add_to_variable = { var = yug_polaris_development value = 8 } }
+  }
+  focus = {
+   id = YGU_polaris_household_compact
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_predictive_maintenance }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_ideas = YGU_polaris_economic_planning add_to_variable = { var = yug_living_standards value = 3 } add_to_variable = { var = yug_polaris_trust value = 3 } set_country_flag = YGU_polaris_economic_branch_complete }
+  }
+
+  focus = {
+   id = YGU_polaris_extremism_network
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 8
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_permanent_emergency }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 3 } country_event = { id = YGU_polaris.12 days = 2 } }
+  }
+  focus = {
+   id = YGU_polaris_resistance_mapping
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_extremism_network }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_polaris_development value = 5 } country_event = { id = YGU_polaris.13 days = 2 } }
+  }
+  focus = {
+   id = YGU_polaris_anti_extremism_rules
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 9
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_resistance_mapping }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_ideas = YGU_polaris_security_coordination add_to_variable = { var = yug_legitimacy value = 2 } set_country_flag = YGU_polaris_security_branch_complete }
+  }
+
+  # Отдельная линия объединения: она дополняет существующую механику YGU_unification_claim/confirmed.
+  focus = {
+   id = YGU_polaris_fragment_map
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 6
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_new_order }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_to_variable = { var = yug_polaris_development value = 8 } add_to_variable = { var = yug_integration_progress value = 5 } set_country_flag = YGU_polaris_fragment_map_ready }
+  }
+  focus = {
+   id = YGU_polaris_regional_compacts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 7
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_fragment_map }
+   available = { has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -6 } add_to_variable = { var = yug_unification_fatigue value = -2 } add_to_variable = { var = yug_polaris_trust value = 4 } }
+  }
+  focus = {
+   id = YGU_polaris_integrated_administration
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 8
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_regional_compacts }
+   available = { has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_integration_progress value = 10 } add_to_variable = { var = yug_legitimacy value = 2 } }
+  }
+  focus = {
+   id = YGU_polaris_unification_protocol
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 9
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_integrated_administration }
+   available = { has_country_flag = YGU_unification_claim }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 10 } add_to_variable = { var = yug_unification_fatigue value = 2 } set_country_flag = YGU_polaris_unification_protocol_ready }
+  }
+  focus = {
+   id = YGU_polaris_russian_common_space
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 12
+   y = 10
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_unification_protocol }
+   available = { has_country_flag = YGU_unification_confirmed }
+   completion_reward = { add_ideas = YGU_polaris_reintegration add_to_variable = { var = yug_polaris_trust value = 8 } add_to_variable = { var = yug_legitimacy value = 4 } set_country_flag = YGU_polaris_russian_contour_open }
+  }
+
+  # Архитектурный выбор доступен после развития политической, экономической и безопасностной основы.
+  focus = {
+   id = YGU_polaris_architecture_choice
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 11
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = {
+    focus = YGU_polaris_public_mandate
+    focus = YGU_polaris_household_compact
+    focus = YGU_polaris_anti_extremism_rules
+   }
+   available = { has_country_flag = yug_polaris_route_unlocked }
+   completion_reward = { add_political_power = 35 set_country_flag = YGU_polaris_architecture_choice_unlocked }
+  }
+
+  focus = {
+   id = YGU_polaris_mikhalkov_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 6
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_architecture_choice }
+   mutually_exclusive = { focus = YGU_polaris_1984_model focus = YGU_polaris_quarantine_model }
+   available = { has_country_flag = YGU_polaris_architecture_choice_unlocked }
+   completion_reward = { set_country_flag = YGU_polaris_model_mikhalkov set_country_flag = YGU_polaris_human_led_model add_to_variable = { var = yug_polaris_autonomy value = -4 } add_to_variable = { var = yug_polaris_trust value = 4 } }
+  }
+  focus = {
+   id = YGU_polaris_reform_continuity
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 6
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_mikhalkov  } }
+   prerequisite = { focus = YGU_polaris_mikhalkov_model }
+   available = { has_country_flag = YGU_polaris_model_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 4 } add_to_variable = { var = yug_formal_power value = 3 } }
+  }
+  focus = {
+   id = YGU_polaris_civilian_audit
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 6
+   y = 14
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_mikhalkov  } }
+   prerequisite = { focus = YGU_polaris_reform_continuity }
+   available = { has_country_flag = YGU_polaris_model_mikhalkov }
+   completion_reward = { add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_polaris_trust value = 5 } add_to_variable = { var = yug_legitimacy value = 3 } }
+  }
+  focus = {
+   id = YGU_polaris_mikhalkov_model_end
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 6
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_mikhalkov  } }
+   prerequisite = { focus = YGU_polaris_civilian_audit }
+   available = { has_country_flag = YGU_polaris_model_mikhalkov }
+   completion_reward = { add_ideas = YGU_polaris_civic_algorithm add_to_variable = { var = yug_resistance value = -5 } set_country_flag = YGU_polaris_mikhalkov_model_complete }
+  }
+
+  focus = {
+   id = YGU_polaris_1984_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_architecture_choice }
+   mutually_exclusive = { focus = YGU_polaris_mikhalkov_model focus = YGU_polaris_quarantine_model }
+   available = { has_country_flag = YGU_polaris_architecture_choice_unlocked }
+   completion_reward = { set_country_flag = YGU_polaris_model_1984 set_country_flag = YGU_polaris_surveillance_state add_to_variable = { var = yug_polaris_autonomy value = 8 } add_to_variable = { var = yug_polaris_trust value = -5 } }
+  }
+  focus = {
+   id = YGU_polaris_public_camera_grid
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_1984  } }
+   prerequisite = { focus = YGU_polaris_1984_model }
+   available = { has_country_flag = YGU_polaris_model_1984 }
+   completion_reward = { add_to_variable = { var = yug_formal_power value = 5 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  }
+  focus = {
+   id = YGU_polaris_predictive_list
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 14
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_1984  } }
+   prerequisite = { focus = YGU_polaris_public_camera_grid }
+   available = { has_country_flag = YGU_polaris_model_1984 }
+   completion_reward = { add_to_variable = { var = yug_polaris_autonomy value = 5 } add_to_variable = { var = yug_resistance value = -4 } }
+  }
+  focus = {
+   id = YGU_polaris_preemptive_state
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 8
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_1984  } }
+   prerequisite = { focus = YGU_polaris_predictive_list }
+   available = { has_country_flag = YGU_polaris_model_1984 }
+   completion_reward = { add_ideas = YGU_polaris_surveillance_state add_to_variable = { var = yug_legitimacy value = -6 } add_to_variable = { var = yug_polaris_trust value = -6 } set_country_flag = YGU_polaris_model_1984_complete }
+  }
+
+  focus = {
+   id = YGU_polaris_quarantine_model
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 10
+   y = 12
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = yug_polaris_route_unlocked  } }
+   prerequisite = { focus = YGU_polaris_architecture_choice }
+   mutually_exclusive = { focus = YGU_polaris_mikhalkov_model focus = YGU_polaris_1984_model }
+   available = { AND = { has_country_flag = YGU_polaris_architecture_choice_unlocked has_country_flag = YGU_unification_confirmed } }
+   completion_reward = { set_country_flag = YGU_polaris_model_quarantine country_event = { id = YGU_polaris.14 days = 2 } }
+  }
+  focus = {
+   id = YGU_polaris_supply_under_restrictions
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 10
+   y = 13
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_quarantine  } }
+   prerequisite = { focus = YGU_polaris_quarantine_model }
+   available = { has_country_flag = YGU_polaris_model_quarantine }
+   completion_reward = { add_to_variable = { var = yug_polaris_development value = 8 } add_to_variable = { var = yug_living_standards value = -2 } add_to_variable = { var = yug_formal_power value = 3 } }
+  }
+  focus = {
+   id = YGU_polaris_exit_protocol
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 10
+   y = 14
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  has_country_flag = YGU_polaris_model_quarantine  } }
+   prerequisite = { focus = YGU_polaris_supply_under_restrictions }
+   available = { has_country_flag = YGU_polaris_model_quarantine }
+   completion_reward = {
+    if = { limit = { has_country_flag = YGU_polaris_quarantine_strict } add_ideas = YGU_polaris_surveillance_state add_to_variable = { var = yug_legitimacy value = -4 } }
+    else_if = { limit = { has_country_flag = YGU_polaris_quarantine_reviewed } add_to_variable = { var = yug_polaris_trust value = 5 } add_to_variable = { var = yug_legitimacy value = 3 } }
+    else = { add_to_variable = { var = yug_polaris_trust value = 2 } add_to_variable = { var = yug_legitimacy value = 1 } }
+    set_country_flag = YGU_polaris_quarantine_exit_protocol
+   }
+  }
+
+
+
+  # 0.0.6 — расширенная программа Севера: отдельная договорная или военно-мобилизационная модель объединения.
+  focus = {
+   id = YGU_sever_unification_doctrine
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 14
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_frontline_republic }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { set_country_flag = YGU_sever_unification_doctrine add_war_support = 0.02 country_event = { id = YGU_sever.1 } }
+  }
+  focus = {
+   id = YGU_sever_winter_corridors
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_unification_doctrine }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_ideas = YGU_sever_logistics_network add_to_variable = { var = yug_integration_progress value = 3 } country_event = { id = YGU_sever.2 } }
+  }
+  focus = {
+   id = YGU_sever_frontline_logistics
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_unification_doctrine }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_elite_loyalty value = 3 } army_experience = 10 }
+  }
+  focus = {
+   id = YGU_sever_regional_delegation
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 15
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_unification_doctrine }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 3 } country_event = { id = YGU_sever.3 } }
+  }
+  focus = {
+   id = YGU_sever_mobile_repair_units
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 0
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_winter_corridors }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_unification_fatigue value = -2 } }
+  }
+  focus = {
+   id = YGU_sever_veteran_engineers
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_frontline_logistics }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_veterans_influence value = 4 } add_to_variable = { var = yug_elite_loyalty value = 2 } country_event = { id = YGU_sever.4 } }
+  }
+  focus = {
+   id = YGU_sever_railway_priorities
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_frontline_logistics }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_integration_progress value = 4 } add_political_power = 15 country_event = { id = YGU_sever.5 } }
+  }
+  focus = {
+   id = YGU_sever_regional_compact
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  AND = {
+       has_country_flag = YGU_leader_route_locked
+       AND = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_compact_route }
+   }  } }
+   prerequisite = { focus = YGU_sever_regional_delegation }
+   mutually_exclusive = { focus = YGU_sever_operational_districts }
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = { has_country_flag = YGU_sever_mobilised_path has_country_flag = YGU_sever_veteran_social_path }
+    NOT = { has_country_flag = YGU_sever_military_route }
+   }
+   completion_reward = { set_country_flag = YGU_sever_compact_route add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_resistance value = -3 } }
+  }
+  focus = {
+   id = YGU_sever_operational_districts
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 16
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  AND = {
+       has_country_flag = YGU_leader_route_locked
+       AND = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_compact_route }
+   }  } }
+   prerequisite = { focus = YGU_sever_frontline_logistics }
+   mutually_exclusive = { focus = YGU_sever_regional_compact }
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = { has_country_flag = YGU_sever_mobilised_path has_country_flag = YGU_sever_veteran_social_path }
+    NOT = { has_country_flag = YGU_sever_compact_route }
+   }
+   completion_reward = { set_country_flag = YGU_sever_military_route add_ideas = YGU_sever_mobilisation_command add_to_variable = { var = yug_unification_fatigue value = 3 } }
+  }
+  focus = {
+   id = YGU_sever_unification_command
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 1
+   y = 17
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_veteran_engineers }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { army_experience = 15 add_to_variable = { var = yug_elite_loyalty value = 3 } }
+  }
+  focus = {
+   id = YGU_sever_civilian_reserves
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 2
+   y = 17
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_unification_command }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 2 } add_to_variable = { var = yug_unification_fatigue value = -2 } }
+  }
+  focus = {
+   id = YGU_sever_local_guarantees
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 17
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_regional_compact }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_legitimacy value = 4 } add_to_variable = { var = yug_resistance value = -4 } }
+  }
+  focus = {
+   id = YGU_sever_control_corridors
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 17
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_operational_districts }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -6 } add_war_support = 0.02 country_event = { id = YGU_sever.6 } }
+  }
+  focus = {
+   id = YGU_sever_mobile_groups
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 17
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_operational_districts }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { army_experience = 20 add_to_variable = { var = yug_unification_fatigue value = 2 } }
+  }
+  focus = {
+   id = YGU_sever_armistice_windows
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 18
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_local_guarantees }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -5 } add_to_variable = { var = yug_legitimacy value = 3 } }
+  }
+  focus = {
+   id = YGU_sever_winter_offensive
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 18
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_control_corridors }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_unification_fatigue value = 4 } add_war_support = 0.03 army_experience = 15 }
+  }
+  focus = {
+   id = YGU_sever_rear_area_protocol
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 18
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_mobile_groups }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_resistance value = -3 } add_to_variable = { var = yug_living_standards value = -1 } }
+  }
+  focus = {
+   id = YGU_sever_regional_treaty
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 19
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_armistice_windows }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { set_country_flag = YGU_sever_treaty_negotiations country_event = { id = YGU_sever.7 } }
+  }
+  focus = {
+   id = YGU_sever_campaign_orders
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 4
+   y = 19
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_winter_offensive }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } country_event = { id = YGU_sever.9 } }
+  }
+  focus = {
+   id = YGU_sever_supply_service
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 19
+   cost = 4
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked has_country_flag = YGU_flag_sever } }
+   prerequisite = { focus = YGU_sever_rear_area_protocol }
+   
+   available = {
+    has_country_flag = YGU_flag_sever
+    OR = {
+     has_country_flag = YGU_sever_mobilised_path
+     has_country_flag = YGU_sever_veteran_social_path
+    }
+   }
+   completion_reward = { add_to_variable = { var = yug_living_standards value = 1 } add_to_variable = { var = yug_elite_loyalty value = 2 } }
+  }
+  focus = {
+   id = YGU_sever_negotiated_reunification_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 3
+   y = 20
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  AND = {
+       has_country_flag = YGU_leader_route_locked
+       AND = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_compact_route }
+   }  } }
+   prerequisite = { focus = YGU_sever_regional_treaty }
+   
+   available = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_compact_route }
+   mutually_exclusive = { focus = YGU_sever_military_reunification_focus }
+   completion_reward = { set_country_flag = YGU_sever_negotiated_reunification set_country_flag = YGU_unification_method_chosen set_country_flag = YGU_unification_method_diplomatic set_country_flag = YGU_unification_claim add_ideas = YGU_sever_regional_compact_idea add_to_variable = { var = yug_integration_progress value = 10 } country_event = { id = YGU_sever.8 } }
+  }
+  focus = {
+   id = YGU_sever_military_reunification_focus
+   icon = GFX_goal_YGU_focus_placeholder_working
+   x = 5
+   y = 20
+   cost = 5
+   allow_branch = { AND = { has_country_flag = YGU_leader_route_locked  AND = {
+       has_country_flag = YGU_leader_route_locked
+       AND = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_military_route }
+   }  } }
+   prerequisite = { focus = YGU_sever_campaign_orders }
+   
+   available = { has_country_flag = YGU_flag_sever has_country_flag = YGU_sever_military_route }
+   mutually_exclusive = { focus = YGU_sever_negotiated_reunification_focus }
+   completion_reward = { set_country_flag = YGU_sever_military_reunification set_country_flag = YGU_unification_method_chosen set_country_flag = YGU_unification_method_military set_country_flag = YGU_unification_claim add_ideas = YGU_sever_mobilisation_command add_to_variable = { var = yug_integration_progress value = 15 } country_event = { id = YGU_sever.8 } }
+  }
+}

@@ -1,0 +1,24 @@
+﻿ideas = {
+    country = {
+        YGU_parliament_stable_majority = {
+            picture = YGU_asset_37_handshake_03
+            modifier = { stability_factor = 0.02 political_power_gain = 0.03 }
+        }
+        YGU_parliament_fragile_majority = {
+            picture = YGU_asset_37_handshake_03
+            modifier = { stability_factor = -0.01 political_power_gain = -0.02 }
+        }
+        YGU_parliament_no_confidence = {
+            picture = YGU_asset_37_handshake_03
+            modifier = { stability_factor = -0.04 political_power_gain = -0.04 }
+        }
+        YGU_parliament_emergency_rule = {
+            picture = YGU_asset_37_handshake_03
+            modifier = { political_power_gain = 0.03 stability_factor = -0.02 }
+        }
+        YGU_parliament_regional_compromise = {
+            picture = YGU_asset_37_handshake_03
+            modifier = { stability_factor = 0.02 political_power_gain = -0.01 }
+        }
+    }
+}

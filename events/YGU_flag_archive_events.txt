@@ -1,0 +1,16 @@
+add_namespace = YGU_flag_archive
+
+# Quiet archival joke referencing the old YGU/Yugoslavia tag collision. No balance effects.
+country_event = {
+    id = YGU_flag_archive.1
+    title = YGU_flag_archive.1.t
+    desc = YGU_flag_archive.1.d
+    picture = GFX_report_event_generic
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = YGU_flag_archive.1.a
+        set_country_flag = YGU_flag_archive_easter_egg_seen
+    }
+}

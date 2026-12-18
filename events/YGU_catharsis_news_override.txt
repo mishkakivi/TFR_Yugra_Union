@@ -1,0 +1,62 @@
+﻿# Narrow compatibility override for the TFR Schwab-victory news event.
+# Kept separate so the submod does not shadow the full TFR news-event file.
+# Source: the user-provided TFR archive; only the two destination event IDs are changed.
+
+news_event = {
+	id = news.578
+	title = news.578.t
+	desc = news.578.d
+	picture = GFX_GER_schwab_news
+	is_triggered_only = yes
+	major = yes
+	trigger = {
+	}
+	option = {
+		name = news.578.a
+		trigger = {
+			NOT = {
+				tag = GER
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				set_country_flag = GER_schwab_victory_super
+				scoped_sound_effect = TFR_se_schwab_victory
+				scoped_play_song = "one_minute_of_silence"
+				scoped_play_song = "elegia"
+			}
+			GER = {
+				country_event = {
+					id = YGU_catharsis.1
+					days = 7
+				}
+			}
+		}
+	}
+	option = {
+		name = news.578.b
+		trigger = {
+			tag = GER
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				set_country_flag = GER_schwab_victory_super
+				scoped_sound_effect = TFR_se_schwab_victory
+				scoped_play_song = "one_minute_of_silence"
+				scoped_play_song = "elegia"
+			}
+			GER = {
+				country_event = {
+					id = YGU_catharsis.1
+					days = 7
+				}
+			}
+		}
+	}
+}

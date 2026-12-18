@@ -1,0 +1,731 @@
+﻿YGU_internal_affairs = {
+ YGU_negotiate_dual_power = {
+  cost = 50 fire_only_once = yes
+  visible = { has_completed_focus = YGU_formal_authority }
+  complete_effect = { add_to_variable = { var = yug_formal_power value = 8 } add_to_variable = { var = yug_shadow_power value = -8 } add_stability = 0.02 add_ideas = YGU_balanced_dual_power set_country_flag = YGU_dual_power_negotiated }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_secure_veterans_compromise = {
+  cost = 35 fire_only_once = yes
+  visible = { check_variable = { var = yug_veterans_influence value > 0 } }
+  complete_effect = { add_to_variable = { var = yug_veterans_influence value = -10 } add_to_variable = { var = yug_formal_power value = 5 } add_ideas = YGU_veterans_compromise add_stability = 0.01 set_country_flag = YGU_veterans_compromise_signed }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_begin_economic_diversification = {
+  cost = 75 fire_only_once = yes
+  visible = { check_variable = { var = yug_oil_dependency value > 0 } }
+  complete_effect = { add_to_variable = { var = yug_oil_dependency value = -12 } add_ideas = YGU_economic_diversification add_stability = -0.01 set_country_flag = YGU_diversification_started }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_choose_regime_flag = {
+  cost = 0 fire_only_once = yes
+  visible = { has_country_flag = YGU_six_paths_unlocked NOT = { has_country_flag = YGU_leader_route_locked } NOT = { has_country_flag = YGU_political_contest_active } NOT = { has_country_flag = YGU_political_contest_resolved } }
+  complete_effect = { country_event = { id = YGU_power_struggle.1 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+YGU_reunification = {
+ YGU_confirm_unification = {
+  cost = 100
+  fire_only_once = yes
+  visible = {
+   has_completed_focus = YGU_russia_reunification
+   NOT = { has_country_flag = YGU_unification_confirmed }
+   OR = {
+    AND = {
+     has_country_flag = YGU_unification_method_diplomatic
+     has_country_flag = YGU_gathered_urals
+     has_country_flag = YGU_gathered_siberia
+     has_country_flag = YGU_gathered_volga
+     has_country_flag = YGU_gathered_northwest
+     has_country_flag = YGU_gathered_far_east
+    }
+    AND = {
+     has_country_flag = YGU_flag_sever
+     has_country_flag = YGU_sever_negotiated_reunification
+     has_country_flag = YGU_sever_deal_urals
+     has_country_flag = YGU_sever_deal_siberia
+     has_country_flag = YGU_sever_deal_volga
+     has_country_flag = YGU_sever_deal_northwest
+     has_country_flag = YGU_sever_deal_far_east
+    }
+   }
+  }
+  complete_effect = {
+   # Territory was integrated during each regional accord; this decision formalises the union-wide settlement.
+   every_owned_state = { add_core_of = YGU }
+   set_country_flag = YGU_unification_confirmed
+   add_to_variable = { var = yug_legitimacy value = 10 }
+   add_to_variable = { var = yug_integration_progress value = 10 }
+   add_ideas = YGU_unification_drive
+   country_event = { id = YGU_union.60 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+YGU_public_voice = {
+ YGU_hear_kitchen_talk = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_public_event_20_seen } 
+    has_country_flag = YGU_opening_complete
+  }
+  complete_effect = { set_country_flag = YGU_public_event_20_seen country_event = { id = YGU_union.20 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_hear_oil_workers = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_public_event_21_seen } 
+    has_country_flag = YGU_opening_complete
+  }
+  complete_effect = { set_country_flag = YGU_public_event_21_seen country_event = { id = YGU_union.21 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_hear_missing_soldier_family = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_public_event_22_seen } 
+    has_country_flag = YGU_opening_complete
+    OR = { has_country_flag = YGU_flag_zolotov has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_putin has_country_flag = YGU_flag_medvedev }
+  }
+  complete_effect = { set_country_flag = YGU_public_event_22_seen country_event = { id = YGU_union.22 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_hear_veterans = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_public_event_23_seen } 
+    has_country_flag = YGU_opening_complete
+    OR = { has_country_flag = YGU_flag_zolotov has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_putin }
+  }
+  complete_effect = { set_country_flag = YGU_public_event_23_seen country_event = { id = YGU_union.23 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_hear_students = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_public_event_24_seen } 
+    has_country_flag = YGU_opening_complete
+    OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny has_country_flag = YGU_flag_polaris has_country_flag = YGU_corporate_enterprise_route has_country_flag = YGU_corporate_directorate_route }
+  }
+  complete_effect = { set_country_flag = YGU_public_event_24_seen country_event = { id = YGU_union.24 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+
+# National condition: living standards, elite loyalty and unification fatigue.
+YGU_national_condition = {
+ YGU_support_families = {
+  cost = 50
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_living_standards value < 85 } }
+  complete_effect = {
+   add_to_variable = { var = yug_living_standards value = 8 }
+   add_to_variable = { var = yug_unification_fatigue value = -4 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_closed_council = {
+  cost = 35
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_elite_loyalty value < 85 } }
+  complete_effect = {
+   add_to_variable = { var = yug_elite_loyalty value = 8 }
+   add_to_variable = { var = yug_shadow_power value = 3 }
+   add_political_power = -10
+  }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_explain_the_war = {
+  cost = 35
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_unification_fatigue value > 0 } }
+  complete_effect = {
+   add_to_variable = { var = yug_unification_fatigue value = -8 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_emergency_rationing = {
+  cost = 25
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_living_standards value < 40 } }
+  complete_effect = {
+   add_to_variable = { var = yug_living_standards value = -2 }
+   add_to_variable = { var = yug_oil_dependency value = -4 }
+   add_to_variable = { var = yug_unification_fatigue value = 3 }
+   add_stability = -0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+YGU_opposition_management = {
+ YGU_back_sokolov = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_mikhalkov_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_sokolov
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_belova
+   set_country_flag = YGU_opposition_candidate_sokolov
+   add_to_variable = { var = yug_opposition_regions value = 12 }
+   add_to_variable = { var = yug_opposition_strength value = 8 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_back_krestov_mikhalkov = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_mikhalkov_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_sokolov
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_belova
+   set_country_flag = YGU_opposition_candidate_krestov
+   add_to_variable = { var = yug_opposition_strength value = 12 }
+   add_to_variable = { var = yug_elite_loyalty value = -3 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_back_belova = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_mikhalkov_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_sokolov
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_belova
+   set_country_flag = YGU_opposition_candidate_belova
+   add_to_variable = { var = yug_opposition_regions value = 12 }
+   add_to_variable = { var = yug_opposition_strength value = 8 }
+   add_to_variable = { var = yug_legitimacy value = -2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_back_korneev = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_navalny_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_korneev
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_orlov
+   clr_country_flag = YGU_opposition_candidate_yashin
+   set_country_flag = YGU_opposition_candidate_korneev
+   add_to_variable = { var = yug_opposition_left value = 12 }
+   add_to_variable = { var = yug_opposition_strength value = 8 }
+   add_to_variable = { var = yug_living_standards value = 2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_back_yashin = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_navalny_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_korneev
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_orlov
+   clr_country_flag = YGU_opposition_candidate_yashin
+   set_country_flag = YGU_opposition_candidate_yashin
+   add_to_variable = { var = yug_opposition_order value = 12 }
+   add_to_variable = { var = yug_opposition_strength value = 8 }
+   add_to_variable = { var = yug_elite_loyalty value = 3 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_back_orlov = {
+  cost = 35
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_navalny_opposition_active }
+  complete_effect = {
+   clr_country_flag = YGU_opposition_candidate_korneev
+   clr_country_flag = YGU_opposition_candidate_krestov
+   clr_country_flag = YGU_opposition_candidate_orlov
+   set_country_flag = YGU_opposition_candidate_orlov
+   add_to_variable = { var = yug_opposition_old_elites value = 12 }
+   add_to_variable = { var = yug_opposition_strength value = 8 }
+   add_to_variable = { var = yug_legitimacy value = -2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_deescalate_opposition = {
+  cost = 50
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_opposition_strength value > 0 } }
+  complete_effect = {
+   add_to_variable = { var = yug_opposition_strength value = -12 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_to_variable = { var = yug_elite_loyalty value = -2 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_crackdown_opposition = {
+  cost = 35
+  days_re_enable = 180
+  visible = { OR = { has_country_flag = YGU_mikhalkov_opposition_active has_country_flag = YGU_navalny_opposition_active } }
+  complete_effect = {
+   add_to_variable = { var = yug_opposition_strength value = -15 }
+   add_to_variable = { var = yug_legitimacy value = -5 }
+   add_to_variable = { var = yug_shadow_power value = 4 }
+   add_stability = -0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+# Юбилейная версия 0.5: дополнительные сюжетные главы
+YGU_chronicle = {
+ YGU_chronicle_snow = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_opening_complete NOT = { has_country_flag = YGU_chronicle_snow_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_snow_seen country_event = { id = YGU_union.35 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_chronicle_oil = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_opening_complete NOT = { has_country_flag = YGU_chronicle_oil_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_oil_seen country_event = { id = YGU_union.36 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_chronicle_missing = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_opening_complete NOT = { has_country_flag = YGU_chronicle_missing_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_missing_seen country_event = { id = YGU_union.37 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_chronicle_congress = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_opening_complete NOT = { has_country_flag = YGU_chronicle_congress_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_congress_seen country_event = { id = YGU_union.38 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_chronicle_letter = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_opening_complete NOT = { has_country_flag = YGU_chronicle_letter_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_letter_seen country_event = { id = YGU_union.39 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_chronicle_future = {
+  cost = 0
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_unification_claim NOT = { has_country_flag = YGU_chronicle_future_seen } }
+  complete_effect = { set_country_flag = YGU_chronicle_future_seen country_event = { id = YGU_union.40 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+
+# Корпоративное государство — решения 0.5.1
+YGU_corporate_governance = {
+ YGU_corporate_audit_contracts = {
+  cost = 35
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_corporate_route_chosen }
+  complete_effect = { add_to_variable = { var = YGU_corporate_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = 3 } add_political_power = -10 country_event = { id = YGU_union.42 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_expand_social_compact = {
+  cost = 50
+  fire_only_once = yes
+  visible = { check_variable = { var = YGU_social_obligations value < 30 } }
+  complete_effect = { add_to_variable = { var = YGU_social_obligations value = 10 } add_to_variable = { var = yug_living_standards value = 4 } add_stability = 0.02 country_event = { id = YGU_union.43 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_arbitrate_dispute = {
+  cost = 40
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_corporate_directorate_route }
+  complete_effect = { add_to_variable = { var = YGU_corporate_autonomy value = -5 } add_to_variable = { var = yug_elite_loyalty value = 3 } country_event = { id = YGU_union.44 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_emergency_plan = {
+  cost = 25
+  fire_only_once = yes
+  visible = { check_variable = { var = YGU_corporate_capacity value < 40 } }
+  complete_effect = { add_to_variable = { var = YGU_corporate_capacity value = 8 } add_to_variable = { var = YGU_social_obligations value = -3 } add_to_variable = { var = yug_unification_fatigue value = 2 } add_stability = -0.01 country_event = { id = YGU_union.45 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_restructure_monopoly = {
+  cost = 60
+  fire_only_once = yes
+  visible = { check_variable = { var = YGU_asset_concentration value > 15 } }
+  complete_effect = { add_to_variable = { var = YGU_asset_concentration value = -10 } add_to_variable = { var = YGU_corporate_autonomy value = 4 } add_to_variable = { var = yug_elite_loyalty value = -4 } add_stability = -0.01 }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_city_compact = {
+  cost = 30
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_corporate_route_chosen }
+  complete_effect = { country_event = { id = YGU_union.46 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_corporate_board_vote = {
+  cost = 30
+  fire_only_once = yes
+  visible = { has_country_flag = YGU_corporate_directorate_route }
+  complete_effect = { country_event = { id = YGU_union.48 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+
+# 0.5.2 — корпорации при Собянине: игрок выбирает ведущий блок, а не нового лидера
+YGU_sobyanin_corporate_factions = {
+ YGU_choose_gas_bloc = {
+  icon = GFX_YGU_gas_compressor_station
+  cost = 50
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route }
+  complete_effect = {
+   clr_country_flag = YGU_leading_gas_bloc
+   clr_country_flag = YGU_leading_oil_bloc
+   clr_country_flag = YGU_leading_industry_bloc
+   clr_country_flag = YGU_leading_transport_bloc
+   set_country_flag = YGU_leading_gas_bloc
+   add_to_variable = { var = YGU_gas_bloc_influence value = 15 }
+   add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+   add_to_variable = { var = YGU_corporate_capacity value = 3 }
+   country_event = { id = YGU_union.50 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_choose_oil_bloc = {
+  icon = GFX_YGU_oil_storage_tank
+  cost = 50
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route }
+  complete_effect = {
+   clr_country_flag = YGU_leading_gas_bloc
+   clr_country_flag = YGU_leading_oil_bloc
+   clr_country_flag = YGU_leading_industry_bloc
+   clr_country_flag = YGU_leading_transport_bloc
+   set_country_flag = YGU_leading_oil_bloc
+   add_to_variable = { var = YGU_oil_bloc_influence value = 15 }
+   add_to_variable = { var = YGU_asset_concentration value = 4 }
+   add_to_variable = { var = YGU_corporate_capacity value = 3 }
+   country_event = { id = YGU_union.51 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_choose_industry_bloc = {
+  cost = 50
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route }
+  complete_effect = {
+   clr_country_flag = YGU_leading_gas_bloc
+   clr_country_flag = YGU_leading_oil_bloc
+   clr_country_flag = YGU_leading_industry_bloc
+   clr_country_flag = YGU_leading_transport_bloc
+   set_country_flag = YGU_leading_industry_bloc
+   add_to_variable = { var = YGU_industry_bloc_influence value = 15 }
+   add_to_variable = { var = YGU_corporate_capacity value = 3 }
+   add_to_variable = { var = YGU_social_obligations value = -2 }
+   country_event = { id = YGU_union.52 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_choose_transport_bloc = {
+  cost = 50
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route }
+  complete_effect = {
+   clr_country_flag = YGU_leading_gas_bloc
+   clr_country_flag = YGU_leading_oil_bloc
+   clr_country_flag = YGU_leading_industry_bloc
+   clr_country_flag = YGU_leading_transport_bloc
+   set_country_flag = YGU_leading_transport_bloc
+   add_to_variable = { var = YGU_transport_bloc_influence value = 15 }
+   add_to_variable = { var = yug_integration_progress value = 3 }
+   add_to_variable = { var = YGU_social_obligations value = 2 }
+   country_event = { id = YGU_union.53 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sobyanin_state_not_for_sale = {
+  cost = 50
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route check_variable = { var = YGU_corporate_autonomy value > 15 } }
+  complete_effect = { country_event = { id = YGU_union.54 } }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_sobyanin_corporate_crisis = {
+  cost = 25
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_corporate_enterprise_route check_variable = { var = YGU_asset_concentration value > 20 } }
+  complete_effect = { country_event = { id = YGU_union.55 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+
+# Баланс сил 0.5.5 — решения доступны при активном балансе лидера.
+YGU_mikhalkov_balance_decisions = {
+ YGU_mikhalkov_back_reformers = { cost = 50 days_re_enable = 90 visible = { has_power_balance = { id = YGU_mikhalkov_balance } } complete_effect = { add_power_balance_value = { id = YGU_mikhalkov_balance value = -0.15 tooltip_side = YGU_mikhalkov_reformers } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_elite_loyalty value = -2 } } ai_will_do = { factor = 1 } }
+ YGU_mikhalkov_compromise_with_apparatus = { cost = 35 days_re_enable = 120 visible = { has_power_balance = { id = YGU_mikhalkov_balance } } complete_effect = { add_power_balance_value = { id = YGU_mikhalkov_balance value = 0.12 tooltip_side = YGU_mikhalkov_old_guard } add_to_variable = { var = yug_elite_loyalty value = 4 } add_to_variable = { var = yug_legitimacy value = -1 } } ai_will_do = { factor = 1 } }
+}
+YGU_navalny_balance_decisions = {
+ YGU_navalny_mobilise_public = { cost = 50 days_re_enable = 90 visible = { has_power_balance = { id = YGU_navalny_balance } } complete_effect = { add_power_balance_value = { id = YGU_navalny_balance value = -0.15 tooltip_side = YGU_navalny_public_mandate } add_to_variable = { var = yug_legitimacy value = 3 } add_to_variable = { var = yug_elite_loyalty value = -3 } } ai_will_do = { factor = 1 } }
+ YGU_navalny_negotiate_with_officials = { cost = 35 days_re_enable = 120 visible = { has_power_balance = { id = YGU_navalny_balance } } complete_effect = { add_power_balance_value = { id = YGU_navalny_balance value = 0.12 tooltip_side = YGU_navalny_security_apparatus } add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_legitimacy value = -1 } } ai_will_do = { factor = 1 } }
+}
+YGU_putin_balance_decisions = {
+ YGU_putin_strengthen_vertical = { cost = 50 days_re_enable = 90 visible = { has_power_balance = { id = YGU_putin_balance } } complete_effect = { add_power_balance_value = { id = YGU_putin_balance value = -0.15 tooltip_side = YGU_putin_presidential_power } add_to_variable = { var = yug_formal_power value = 3 } add_to_variable = { var = yug_shadow_power value = -3 } } ai_will_do = { factor = 1 } }
+ YGU_putin_make_elite_deal = { cost = 35 days_re_enable = 120 visible = { has_power_balance = { id = YGU_putin_balance } } complete_effect = { add_power_balance_value = { id = YGU_putin_balance value = 0.12 tooltip_side = YGU_putin_autonomous_elites } add_to_variable = { var = yug_elite_loyalty value = 5 } add_to_variable = { var = yug_shadow_power value = 2 } } ai_will_do = { factor = 1 } }
+}
+
+
+# Идеологический баланс Михалкова: решения двигают шкалу, а не выбирают курс мгновенно.
+YGU_mikhalkov_ideology_decisions = {
+
+ YGU_mikhalkov_course_socialist_decision = {
+  cost = 50
+  days_re_enable = 90
+  visible = { has_power_balance = { id = YGU_mikhalkov_ideology_balance } }
+  complete_effect = {
+   add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = -0.18 tooltip_side = YGU_mikhalkov_socialist_course }
+   add_to_variable = { var = yug_living_standards value = 2 }
+   add_to_variable = { var = yug_elite_loyalty value = -2 }
+   add_political_power = -10
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_mikhalkov_course_social_liberal_decision = {
+  cost = 35
+  days_re_enable = 90
+  visible = { has_power_balance = { id = YGU_mikhalkov_ideology_balance } }
+  complete_effect = {
+   add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = -0.06 tooltip_side = YGU_mikhalkov_social_liberal_course }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_political_power = -5
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_mikhalkov_course_centrist_decision = {
+  cost = 40
+  days_re_enable = 90
+  visible = { has_power_balance = { id = YGU_mikhalkov_ideology_balance } }
+  complete_effect = {
+   add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = 0.20 tooltip_side = YGU_mikhalkov_centrist_course }
+   add_to_variable = { var = yug_elite_loyalty value = 2 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_mikhalkov_course_national_liberal_decision = {
+  cost = 50
+  days_re_enable = 120
+  visible = { has_power_balance = { id = YGU_mikhalkov_ideology_balance } }
+  complete_effect = {
+   add_power_balance_value = { id = YGU_mikhalkov_ideology_balance value = 0.22 tooltip_side = YGU_mikhalkov_national_liberal_course }
+   add_to_variable = { var = yug_elite_loyalty value = 3 }
+   add_to_variable = { var = YGU_asset_concentration value = 3 }
+   add_stability = -0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+
+
+# Северная инфраструктура: абстрактные национальные программы до проверки state ID TFR.
+YGU_northern_infrastructure = {
+ YGU_clear_winter_roads = {
+  icon = GFX_YGU_decision_snow_clearing
+  cost = 35
+  days_re_enable = 180
+  visible = { check_variable = { var = yug_living_standards value < 95 } }
+  complete_effect = {
+   add_to_variable = { var = yug_living_standards value = 4 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 1 }
+ }
+ YGU_protected_supply_convoys = {
+  icon = GFX_YGU_decision_escorted_convoys
+  cost = 40
+  days_re_enable = 180
+  visible = { NOT = { has_country_flag = YGU_supply_convoys_secured } }
+  complete_effect = {
+   set_country_flag = YGU_supply_convoys_secured
+   add_to_variable = { var = yug_shadow_power value = -3 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0.5 }
+ }
+ YGU_northern_road_fund = {
+  icon = GFX_YGU_decision_northern_road_fund
+  cost = 75
+  days_re_enable = 365
+  visible = { check_variable = { var = yug_oil_dependency value > 0 } }
+  complete_effect = {
+   add_to_variable = { var = yug_oil_dependency value = -3 }
+   add_to_variable = { var = yug_living_standards value = 2 }
+   add_political_power = -15
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0.25 }
+ }
+ YGU_expand_arctic_radio_network = {
+  icon = GFX_YGU_arctic_radio_mast
+  cost = 45
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_arctic_radio_network_expanded } }
+  complete_effect = {
+   set_country_flag = YGU_arctic_radio_network_expanded
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_living_standards value = 2 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0.25 }
+ }
+}
+
+# 0.0.6.4.0 — отдельные циклы решений корпоративных режимов.
+YGU_assets_owner_policies = {
+ YGU_assets_priority_contracts = {
+  icon = GFX_YGU_oil_storage_tank
+  cost = 40
+  days_re_enable = 180
+  visible = { check_variable = { var = YGU_corporate_capacity value < 70 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_corporate_capacity value = 5 }
+   add_to_variable = { var = YGU_asset_concentration value = 4 }
+   add_to_variable = { var = YGU_corporate_autonomy value = 2 }
+   add_to_variable = { var = yug_oil_dependency value = 2 }
+   add_political_power = 10
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_assets_worker_guarantee_fund = {
+  cost = 60
+  days_re_enable = 365
+  visible = { check_variable = { var = YGU_social_obligations value < 40 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_social_obligations value = 6 }
+   add_to_variable = { var = yug_living_standards value = 3 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = YGU_corporate_capacity value = -2 }
+   add_to_variable = { var = yug_elite_loyalty value = -2 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_assets_regional_subcontractors = {
+  cost = 45
+  days_re_enable = 180
+  visible = { check_variable = { var = YGU_asset_concentration value > 12 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_asset_concentration value = -5 }
+   add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+   add_to_variable = { var = yug_resistance value = -4 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+YGU_enterprise_state_policies = {
+ YGU_enterprise_real_output_audit = {
+  icon = GFX_goal_YGU_TFR_audit
+  cost = 40
+  days_re_enable = 180
+  visible = { check_variable = { var = YGU_corporate_capacity value > 10 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_corporate_capacity value = -2 }
+   add_to_variable = { var = yug_legitimacy value = 4 }
+   add_to_variable = { var = YGU_corporate_autonomy value = -2 }
+   add_to_variable = { var = yug_oil_dependency value = -2 }
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_enterprise_social_service_targets = {
+  cost = 50
+  days_re_enable = 365
+  visible = { check_variable = { var = YGU_social_obligations value < 45 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_social_obligations value = 6 }
+   add_to_variable = { var = yug_living_standards value = 4 }
+   add_to_variable = { var = YGU_corporate_capacity value = -3 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_enterprise_break_sector_cartel = {
+  cost = 65
+  days_re_enable = 365
+  visible = { check_variable = { var = YGU_asset_concentration value > 15 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_asset_concentration value = -8 }
+   add_to_variable = { var = YGU_corporate_autonomy value = -3 }
+   add_to_variable = { var = yug_elite_loyalty value = -4 }
+   add_to_variable = { var = yug_formal_power value = 3 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_stability = -0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+YGU_directorate_board_policies = {
+ YGU_directorate_sector_negotiations = {
+  cost = 35
+  days_re_enable = 180
+  visible = {
+   check_variable = { var = YGU_gas_bloc_influence value < 40 }
+   check_variable = { var = YGU_oil_bloc_influence value < 40 }
+   check_variable = { var = YGU_industry_bloc_influence value < 40 }
+   check_variable = { var = YGU_transport_bloc_influence value < 40 }
+  }
+  complete_effect = {
+   add_to_variable = { var = YGU_gas_bloc_influence value = 2 }
+   add_to_variable = { var = YGU_oil_bloc_influence value = 2 }
+   add_to_variable = { var = YGU_industry_bloc_influence value = 2 }
+   add_to_variable = { var = YGU_transport_bloc_influence value = 2 }
+   add_to_variable = { var = YGU_corporate_autonomy value = 3 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = YGU_corporate_capacity value = -2 }
+   country_event = { id = YGU_union.48 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_directorate_emergency_vote = {
+  cost = 50
+  days_re_enable = 180
+  visible = { check_variable = { var = YGU_corporate_capacity value < 45 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_corporate_capacity value = 8 }
+   add_to_variable = { var = YGU_corporate_autonomy value = -5 }
+   add_to_variable = { var = yug_elite_loyalty value = -2 }
+   add_to_variable = { var = YGU_social_obligations value = -2 }
+   add_stability = -0.01
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_directorate_rotate_chair = {
+  cost = 40
+  days_re_enable = 180
+  visible = { check_variable = { var = YGU_corporate_autonomy value < 40 } }
+  complete_effect = {
+   add_to_variable = { var = YGU_corporate_autonomy value = 4 }
+   add_to_variable = { var = yug_elite_loyalty value = 3 }
+   add_to_variable = { var = YGU_corporate_capacity value = -2 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}
+

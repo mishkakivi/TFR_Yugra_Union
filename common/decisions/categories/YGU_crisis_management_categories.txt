@@ -1,0 +1,14 @@
+﻿# 0.0.6.3.8.1.8 — route-specific responses to state-capacity crises.
+YGU_crisis_management = {
+    icon = GFX_decision_category_power_struggle
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_breakthrough_initialized
+        OR = {
+            has_country_flag = YGU_state_data_opacity_active
+            has_country_flag = YGU_state_logistics_fragility_active
+            has_country_flag = YGU_state_regional_strain_active
+        }
+    }
+}

@@ -1,0 +1,36 @@
+# 0.0.5.9.2 — короткие сюжетные цепочки Северной хроники.
+YGU_northern_chronicle = {
+
+ YGU_north_hear_clinic_report = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_north_clinic_chain_started } }
+  complete_effect = {
+   set_country_flag = YGU_north_clinic_chain_started
+   country_event = { id = YGU_north.1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_north_review_heating_failure = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_north_heat_chain_started } }
+  complete_effect = {
+   set_country_flag = YGU_north_heat_chain_started
+   country_event = { id = YGU_north.3 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_north_review_contractor = {
+  cost = 0
+  fire_only_once = yes
+  visible = { NOT = { has_country_flag = YGU_north_contracts_seen } }
+  complete_effect = {
+   set_country_flag = YGU_north_contracts_seen
+   country_event = { id = YGU_north.5 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

@@ -1,0 +1,100 @@
+guiTypes = {
+    containerWindowType = {
+        name = "YGU_post_russia_map_container"
+        clipping = no
+        iconType = { name = "YGU_post_russia_map_background" position = { x = 0 y = -360 } spriteType = "GFX_YGU_post_russia_map_bg" }
+        buttonType = {
+            name = "YGU_map_region_urals_btn"
+            position = { x = 268 y = -231 }
+            size = { width = 111 height = 126 }
+            quadTextureSprite = "GFX_YGU_post_russia_hitbox_urals"
+            transparencecheck = yes
+            pdx_tooltip = "YGU_postrussia_map_tooltip_urals"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "YGU_map_region_urals_selected"
+            position = { x = 268 y = -231 }
+            spriteType = "GFX_YGU_post_russia_selected_urals"
+        }
+        buttonType = {
+            name = "YGU_map_region_siberia_btn"
+            position = { x = 360 y = -259 }
+            size = { width = 187 height = 149 }
+            quadTextureSprite = "GFX_YGU_post_russia_hitbox_siberia"
+            transparencecheck = yes
+            pdx_tooltip = "YGU_postrussia_map_tooltip_siberia"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "YGU_map_region_siberia_selected"
+            position = { x = 360 y = -259 }
+            spriteType = "GFX_YGU_post_russia_selected_siberia"
+        }
+        buttonType = {
+            name = "YGU_map_region_volga_btn"
+            position = { x = 103 y = -171 }
+            size = { width = 164 height = 98 }
+            quadTextureSprite = "GFX_YGU_post_russia_hitbox_volga"
+            transparencecheck = yes
+            pdx_tooltip = "YGU_postrussia_map_tooltip_volga"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "YGU_map_region_volga_selected"
+            position = { x = 103 y = -171 }
+            spriteType = "GFX_YGU_post_russia_selected_volga"
+        }
+        buttonType = {
+            name = "YGU_map_region_northwest_btn"
+            position = { x = 77 y = -255 }
+            size = { width = 193 height = 108 }
+            quadTextureSprite = "GFX_YGU_post_russia_hitbox_northwest"
+            transparencecheck = yes
+            pdx_tooltip = "YGU_postrussia_map_tooltip_northwest"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "YGU_map_region_northwest_selected"
+            position = { x = 77 y = -255 }
+            spriteType = "GFX_YGU_post_russia_selected_northwest"
+        }
+        buttonType = {
+            name = "YGU_map_region_far_east_btn"
+            position = { x = 535 y = -246 }
+            size = { width = 195 height = 164 }
+            quadTextureSprite = "GFX_YGU_post_russia_hitbox_far_east"
+            transparencecheck = yes
+            pdx_tooltip = "YGU_postrussia_map_tooltip_far_east"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "YGU_map_region_far_east_selected"
+            position = { x = 535 y = -246 }
+            spriteType = "GFX_YGU_post_russia_selected_far_east"
+        }
+        instantTextBoxType = { name = "YGU_map_title_text" position = { x = 17 y = -349 } font = "VCR02_20" text = "YGU_postrussia_map_title" maxWidth = 720 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_side_title_text" position = { x = 772 y = -299 } font = "VCR02_16" text = "YGU_postrussia_map_side_title" maxWidth = 218 maxHeight = 25 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_default_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_instructions" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_footer_text" position = { x = 17 y = -10 } font = "VCR02_14" text = "YGU_postrussia_map_footer" maxWidth = 950 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_selected_urals_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_desc_urals" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_selected_siberia_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_desc_siberia" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_selected_volga_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_desc_volga" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_selected_northwest_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_desc_northwest" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_selected_far_east_text" position = { x = 772 y = -258 } font = "VCR02_16" text = "YGU_postrussia_map_desc_far_east" maxWidth = 218 maxHeight = 170 fixedsize = yes alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_label_northwest" position = { x = 85 y = -265 } font = "VCR02_16" text = "YGU_postrussia_map_label_northwest" maxWidth = 136 maxHeight = 36 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_label_volga" position = { x = 104 y = -182 } font = "VCR02_16" text = "YGU_postrussia_map_label_volga" maxWidth = 100 maxHeight = 36 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_label_urals" position = { x = 284 y = -240 } font = "VCR02_16" text = "YGU_postrussia_map_label_urals" maxWidth = 104 maxHeight = 36 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_label_siberia" position = { x = 398 y = -255 } font = "VCR02_16" text = "YGU_postrussia_map_label_siberia" maxWidth = 150 maxHeight = 36 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextBoxType = { name = "YGU_map_label_far_east" position = { x = 585 y = -240 } font = "VCR02_16" text = "YGU_postrussia_map_label_far_east" maxWidth = 125 maxHeight = 36 fixedsize = yes format = center alwaystransparent = yes }
+        buttonType = {
+            name = "YGU_map_all_btn"
+            position = { x = 772 y = -102 }
+            size = { width = 218 height = 28 }
+            spriteType = "GFX_YGU_map_show_all_button"
+            pdx_tooltip = "YGU_postrussia_map_tooltip_show_all"
+            clicksound = click_default
+        }
+        instantTextBoxType = { name = "YGU_map_all_button_label" position = { x = 776 y = -98 } font = "VCR02_16" text = "YGU_postrussia_map_show_all" maxWidth = 210 maxHeight = 22 fixedsize = yes format = center alwaystransparent = yes }
+    }
+}

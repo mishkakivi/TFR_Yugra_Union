@@ -1,0 +1,45 @@
+﻿# 0.0.6.3.8.1.0 — strategic trade-offs. These are permanent national choices; wartime operational ideas below are timed.
+ideas = {
+    country = {
+        YGU_supply_model_industry_spirit = {
+            picture = YGU_asset_05_refinery_02
+            modifier = {
+                industrial_capacity_factory = 0.04
+                production_speed_arms_factory_factor = 0.10
+                production_factory_efficiency_gain_factor = 0.04
+                consumer_goods_factor = 0.02
+                production_speed_buildings_factor = -0.02
+                stability_factor = -0.01
+            }
+        }
+        YGU_supply_model_rail_spirit = {
+            picture = YGU_asset_18_factory_04
+            modifier = {
+                production_speed_buildings_factor = 0.04
+                production_speed_infrastructure_factor = 0.12
+                supply_consumption_factor = -0.05
+                army_speed_factor = 0.02
+                industrial_capacity_factory = -0.02
+            }
+        }
+        YGU_supply_model_civilian_spirit = {
+            picture = YGU_visual_local_services
+            modifier = {
+                stability_factor = 0.03
+                production_speed_buildings_factor = 0.025
+                supply_consumption_factor = -0.02
+                war_support_factor = -0.02
+                production_speed_arms_factory_factor = -0.08
+            }
+        }
+
+        YGU_campaign_opening_tempo = { picture = YGU_asset_08_arctic_snow_02 modifier = { army_speed_factor = 0.04 planning_speed = 0.05 supply_consumption_factor = 0.08 war_support_factor = 0.02 stability_factor = -0.02 } }
+        YGU_campaign_opening_coordination = { picture = YGU_asset_18_factory_04 modifier = { supply_consumption_factor = -0.04 army_org_factor = 0.025 production_speed_buildings_factor = 0.02 stability_factor = 0.01 army_speed_factor = -0.02 } }
+        YGU_campaign_supply_corridor = { picture = YGU_asset_08_arctic_snow_02 modifier = { supply_consumption_factor = -0.07 production_speed_buildings_factor = 0.02 stability_factor = 0.01 planning_speed = 0.02 } }
+        YGU_campaign_emergency_requisition = { picture = YGU_asset_43_warning_02 modifier = { army_org_factor = 0.025 planning_speed = 0.04 supply_consumption_factor = 0.06 consumer_goods_factor = 0.02 stability_factor = -0.02 } }
+        YGU_campaign_rapid_tempo = { picture = YGU_asset_01_oil_rig_02 modifier = { army_speed_factor = 0.05 planning_speed = 0.08 supply_consumption_factor = 0.10 war_support_factor = 0.02 stability_factor = -0.02 } }
+        YGU_campaign_consolidation = { picture = YGU_asset_18_factory_04 modifier = { army_org_factor = 0.05 supply_consumption_factor = -0.06 army_speed_factor = -0.03 stability_factor = 0.01 } }
+        YGU_campaign_rotation = { picture = YGU_asset_08_arctic_snow_02 modifier = { army_org_factor = 0.04 supply_consumption_factor = -0.04 planning_speed = -0.02 stability_factor = 0.01 } }
+        YGU_campaign_hold_front = { picture = YGU_asset_43_warning_02 modifier = { army_attack_factor = 0.03 army_org_factor = 0.025 army_speed_factor = -0.02 war_support_factor = 0.02 supply_consumption_factor = 0.02 } }
+    }
+}

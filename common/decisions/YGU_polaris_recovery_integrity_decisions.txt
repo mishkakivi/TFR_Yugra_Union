@@ -1,0 +1,65 @@
+# 0.0.6.3.7.6.10 — POLARIS supports reconstruction and anti-corruption under political oversight.
+YGU_polaris_recovery_and_integrity = {
+ YGU_polaris_map_reconstruction_contracts = {
+  cost = 25
+  days_re_enable = 90
+  visible = { has_country_flag = YGU_polaris_recovery_tools_unlocked has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = {
+   add_to_variable = { var = yug_polaris_development value = 2 }
+   add_to_variable = { var = yug_living_standards value = 2 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+   country_event = { id = YGU_polaris.15 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_polaris_crosscheck_procurement = {
+  cost = 35
+  days_re_enable = 120
+  visible = { has_country_flag = YGU_polaris_recovery_tools_unlocked has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = {
+   add_to_variable = { var = yug_polaris_trust value = 3 }
+   add_to_variable = { var = yug_shadow_power value = -2 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_political_power = 10
+   country_event = { id = YGU_polaris.16 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_polaris_publish_recovery_dashboard = {
+  cost = 20
+  days_re_enable = 150
+  visible = { has_country_flag = YGU_polaris_recovery_tools_unlocked has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = {
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_stability = 0.01
+   add_to_variable = { var = yug_polaris_trust value = 2 }
+   country_event = { id = YGU_polaris.17 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_polaris_review_conflict_of_interest = {
+  cost = 40
+  days_re_enable = 180
+  visible = { has_country_flag = YGU_polaris_recovery_tools_unlocked }
+  complete_effect = {
+   add_to_variable = { var = yug_shadow_power value = -3 }
+   add_to_variable = { var = yug_elite_loyalty value = -2 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_polaris_trust value = 1 }
+   country_event = { id = YGU_polaris.18 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ YGU_polaris_human_review_board_for_repairs = {
+  cost = 30
+  days_re_enable = 120
+  visible = { has_country_flag = YGU_polaris_recovery_tools_unlocked has_country_flag = YGU_reconstruction_program_unlocked }
+  complete_effect = {
+   add_to_variable = { var = yug_polaris_autonomy value = -2 }
+   add_to_variable = { var = yug_polaris_trust value = 4 }
+   add_to_variable = { var = yug_living_standards value = 1 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

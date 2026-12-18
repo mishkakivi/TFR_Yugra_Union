@@ -1,0 +1,20 @@
+spriteTypes = {
+    spriteType = { name = "GFX_idea_YGU_visual_resource_rent" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/resource_rent.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_local_services" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/local_services.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_transparent_contracts" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/transparent_contracts.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_local_patronage" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/local_patronage.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_paper_state" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/paper_state.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_supply" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/supply.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_integration" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/integration.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_veterans" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/veterans.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_radio" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/radio.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_oil_pumpjack" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/oil_pumpjack.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_gas" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/gas.png" }
+    spriteType = { name = "GFX_idea_YGU_visual_security" texturefile = "gfx/interface/ideas/YGU_visual_pack_02/security.png" }
+    spriteType = { name = "GFX_YGU_decision_resource_rent" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/resource_rent.png" }
+    spriteType = { name = "GFX_YGU_decision_transparent_contracts" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/transparent_contracts.png" }
+    spriteType = { name = "GFX_YGU_decision_paper_state" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/paper_state.png" }
+    spriteType = { name = "GFX_YGU_decision_supply" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/supply.png" }
+    spriteType = { name = "GFX_YGU_decision_integration" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/integration.png" }
+    spriteType = { name = "GFX_YGU_decision_security" texturefile = "gfx/interface/decisions/YGU_visual_pack_02/security.png" }
+}

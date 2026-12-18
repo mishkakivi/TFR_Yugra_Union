@@ -1,0 +1,49 @@
+add_namespace = YGU_mikhalkov_russia
+
+# Event 1: the physician's first post-war choice about how to treat the record of defeat.
+country_event = {
+ id = YGU_mikhalkov_russia.1
+ title = YGU_mikhalkov_russia.1.t
+ desc = YGU_mikhalkov_russia.1.d
+ picture = GFX_report_event_generic
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_mikhalkov_russia.1.a
+  ai_chance = { factor = 55 }
+  set_global_flag = YGU_MIKHALKOV_POSTWAR_RECORD_PUBLIC
+  add_political_power = 10
+  add_stability = -0.01
+  country_event = { id = YGU_mikhalkov_russia.2 days = 180 }
+ }
+ option = {
+  name = YGU_mikhalkov_russia.1.b
+  ai_chance = { factor = 45 }
+  set_global_flag = YGU_MIKHALKOV_POSTWAR_RECORD_PRIVATE
+  add_stability = 0.01
+  country_event = { id = YGU_mikhalkov_russia.2 days = 180 }
+ }
+}
+
+# Event 2: his public profile begins locally; the channel and the contractor network grow over time, not overnight.
+country_event = {
+ id = YGU_mikhalkov_russia.2
+ title = YGU_mikhalkov_russia.2.t
+ desc = YGU_mikhalkov_russia.2.d
+ picture = GFX_YGU_mikhalkov_stage_1
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = {
+  name = YGU_mikhalkov_russia.2.a
+  ai_chance = { factor = 55 }
+  set_global_flag = YGU_MIKHALKOV_MEDIA_PLATFORM
+  add_political_power = 15
+  add_stability = -0.01
+ }
+ option = {
+  name = YGU_mikhalkov_russia.2.b
+  ai_chance = { factor = 45 }
+  set_global_flag = YGU_MIKHALKOV_SIBSTROY_FIRST
+  add_stability = 0.01
+ }
+}

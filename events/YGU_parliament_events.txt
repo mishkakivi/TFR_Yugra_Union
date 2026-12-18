@@ -1,0 +1,165 @@
+﻿# 0.0.6.3.8.0.9 — recurring assembly sessions, limited legislative agenda, confidence crises.
+add_namespace = YGU_parliament
+
+country_event = {
+    id = YGU_parliament.1
+    title = YGU_parliament.1.t
+    desc = YGU_parliament.1.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { NOT = { has_country_flag = YGU_parliament_support_initialized } }
+            set_variable = { YGU_parliamentary_support = 45 }
+            if = {
+                limit = { has_country_flag = YGU_government_compact_majority }
+                add_to_variable = { var = YGU_parliamentary_support value = 12 }
+            }
+            else_if = {
+                limit = { has_country_flag = YGU_government_compact_fragile }
+                add_to_variable = { var = YGU_parliamentary_support value = 4 }
+            }
+            else = {
+                add_to_variable = { var = YGU_parliamentary_support value = -10 }
+            }
+            if = {
+                limit = { has_country_flag = YGU_flag_sever }
+                add_to_variable = { var = YGU_parliamentary_support value = 3 }
+            }
+            else_if = {
+                limit = { has_country_flag = YGU_flag_mikhalkov }
+                add_to_variable = { var = YGU_parliamentary_support value = 3 }
+            }
+            else_if = {
+                limit = { has_country_flag = YGU_flag_navalny }
+                add_to_variable = { var = YGU_parliamentary_support value = 3 }
+            }
+            set_country_flag = YGU_parliament_support_initialized
+        }
+        if = {
+            limit = { check_variable = { var = YGU_parliamentary_support value > 80 } }
+            set_variable = { YGU_parliamentary_support = 80 }
+        }
+        if = {
+            limit = { check_variable = { var = YGU_parliamentary_support value < 0 } }
+            set_variable = { YGU_parliamentary_support = 0 }
+        }
+        set_country_flag = YGU_parliament_session_open
+        set_variable = { YGU_assembly_actions_used = 0 }
+        clr_country_flag = YGU_parliament_bill_budget_passed
+        clr_country_flag = YGU_parliament_bill_audit_passed
+        clr_country_flag = YGU_parliament_bill_veterans_passed
+        clr_country_flag = YGU_parliament_bill_regions_passed
+        clr_country_flag = YGU_parliament_majority_last_vote
+        clr_country_flag = YGU_parliament_fragile_last_vote
+        clr_country_flag = YGU_parliament_emergency_rule_active
+        clr_country_flag = YGU_parliament_regional_compromise_active
+        country_event = { id = YGU_parliament.2 days = 60 }
+    }
+    option = { name = YGU_parliament.1.a add_political_power = 5 }
+}
+
+# Vote result is determined by the visible support variable. Only one result option is available.
+country_event = {
+    id = YGU_parliament.2
+    title = YGU_parliament.2.t
+    desc = YGU_parliament.2.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = YGU_parliament_session_open
+        remove_ideas = YGU_parliament_stable_majority
+        remove_ideas = YGU_parliament_fragile_majority
+        remove_ideas = YGU_parliament_no_confidence
+        if = {
+            limit = { check_variable = { var = YGU_parliamentary_support value > 80 } }
+            set_variable = { YGU_parliamentary_support = 80 }
+        }
+        if = {
+            limit = { check_variable = { var = YGU_parliamentary_support value < 0 } }
+            set_variable = { YGU_parliamentary_support = 0 }
+        }
+    }
+    option = {
+        name = YGU_parliament.2.a
+        trigger = { check_variable = { var = YGU_parliamentary_support value > 64 } }
+        set_country_flag = YGU_parliament_majority_last_vote
+        clr_country_flag = YGU_parliament_no_confidence
+        add_timed_idea = { idea = YGU_parliament_stable_majority days = 240 }
+        add_stability = 0.02
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        country_event = { id = YGU_parliament.1 days = 270 }
+    }
+    option = {
+        name = YGU_parliament.2.b
+        trigger = {
+            check_variable = { var = YGU_parliamentary_support value > 44 }
+            NOT = { check_variable = { var = YGU_parliamentary_support value > 64 } }
+        }
+        set_country_flag = YGU_parliament_fragile_last_vote
+        clr_country_flag = YGU_parliament_no_confidence
+        add_timed_idea = { idea = YGU_parliament_fragile_majority days = 240 }
+        add_stability = -0.01
+        add_to_variable = { var = yug_legitimacy value = -1 }
+        country_event = { id = YGU_parliament.1 days = 270 }
+    }
+    option = {
+        name = YGU_parliament.2.c
+        trigger = { NOT = { check_variable = { var = YGU_parliamentary_support value > 44 } } }
+        set_country_flag = YGU_parliament_no_confidence
+        set_country_flag = YGU_parliament_no_confidence_seen
+        add_timed_idea = { idea = YGU_parliament_no_confidence days = 90 }
+        add_stability = -0.04
+        add_to_variable = { var = yug_legitimacy value = -3 }
+        country_event = { id = YGU_parliament.3 days = 3 }
+    }
+}
+
+country_event = {
+    id = YGU_parliament.3
+    title = YGU_parliament.3.t
+    desc = YGU_parliament.3.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { has_country_flag = YGU_parliament_no_confidence }
+    option = {
+        name = YGU_parliament.3.a
+        trigger = { has_political_power > 34 }
+        clr_country_flag = YGU_parliament_no_confidence
+        set_country_flag = YGU_parliament_compromise_reached
+        remove_ideas = YGU_parliament_no_confidence
+        add_political_power = -35
+        add_to_variable = { var = YGU_parliamentary_support value = 12 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = YGU_political_debt value = 1 }
+        add_stability = 0.02
+        add_timed_idea = { idea = YGU_parliament_fragile_majority days = 180 }
+        country_event = { id = YGU_parliament.1 days = 270 }
+    }
+    option = {
+        name = YGU_parliament.3.b
+        clr_country_flag = YGU_parliament_no_confidence
+        set_country_flag = YGU_parliament_emergency_rule_active
+        remove_ideas = YGU_parliament_no_confidence
+        add_to_variable = { var = YGU_parliamentary_support value = -8 }
+        add_to_variable = { var = yug_formal_power value = 4 }
+        add_to_variable = { var = yug_shadow_power value = 3 }
+        add_to_variable = { var = yug_legitimacy value = -5 }
+        add_stability = 0.01
+        add_timed_idea = { idea = YGU_parliament_emergency_rule days = 180 }
+        country_event = { id = YGU_parliament.1 days = 270 }
+    }
+    option = {
+        name = YGU_parliament.3.c
+        clr_country_flag = YGU_parliament_no_confidence
+        set_country_flag = YGU_parliament_regional_compromise_active
+        remove_ideas = YGU_parliament_no_confidence
+        add_to_variable = { var = YGU_parliamentary_support value = 8 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = yug_resistance value = -4 }
+        add_to_variable = { var = yug_elite_loyalty value = -3 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_timed_idea = { idea = YGU_parliament_regional_compromise days = 180 }
+        country_event = { id = YGU_parliament.1 days = 270 }
+    }
+}

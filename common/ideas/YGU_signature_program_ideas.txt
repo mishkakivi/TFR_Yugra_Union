@@ -1,0 +1,14 @@
+ideas = {
+ country = {
+  YGU_signature_idea_zolotov = { picture = YGU_administration modifier = { political_power_gain = 0.03 war_support_factor = 0.02 stability_factor = -0.02 } }
+  YGU_signature_idea_sever = { picture = YGU_asset_08_arctic_snow_02 modifier = { army_org_factor = 0.04 planning_speed = 0.03 stability_factor = -0.02 } }
+  YGU_signature_idea_mikhalkov = { picture = YGU_asset_35_parliament_03 modifier = { stability_factor = 0.02 political_power_gain = 0.02 construction_speed = 0.03 industrial_capacity_factory = -0.01 } }
+  YGU_signature_idea_putin = { picture = YGU_asset_32_shield_04 modifier = { political_power_gain = 0.03 stability_factor = 0.02 consumer_goods_factor = 0.01 } }
+  YGU_signature_idea_medvedev = { picture = YGU_asset_43_warning_02 modifier = { war_support_factor = 0.04 planning_speed = 0.03 stability_factor = -0.03 political_power_gain = -0.02 } }
+  YGU_signature_idea_navalny = { picture = YGU_asset_26_document_06 modifier = { stability_factor = 0.02 political_power_gain = 0.03 industrial_capacity_factory = -0.01 } }
+  YGU_signature_idea_bogdanov = { picture = YGU_asset_05_refinery_02 modifier = { industrial_capacity_factory = 0.04 production_speed_buildings_factor = 0.03 stability_factor = -0.02 } }
+  YGU_signature_idea_sobyanin = { picture = YGU_visual_local_services modifier = { construction_speed = 0.04 stability_factor = 0.03 political_power_gain = -0.02 } }
+  YGU_signature_idea_directorate = { picture = YGU_asset_28_briefcase_02 modifier = { industrial_capacity_factory = 0.03 political_power_gain = 0.01 stability_factor = -0.02 } }
+  YGU_signature_idea_polaris = { picture = YGU_asset_35_parliament_03 modifier = { research_speed_factor = 0.03 production_speed_buildings_factor = 0.03 stability_factor = -0.01 consumer_goods_factor = 0.01 } }
+ }
+}

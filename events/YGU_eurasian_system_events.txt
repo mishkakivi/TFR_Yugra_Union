@@ -1,0 +1,703 @@
+# 0.0.5.9.8 — дипломатическая система и режимы зависимых правительств.
+add_namespace = YGU_eurasian
+
+
+country_event = {
+ id = YGU_eurasian.101
+ title = YGU_eurasian.101.t
+ desc = YGU_eurasian.101.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.101.a
+  trigger = { FROM = { NOT = { has_country_flag = YGU_eurasian_policy_sever } } }
+  ai_chance = { factor = 20 modifier = { factor = 2.5 FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov } } modifier = { factor = 3 FROM = { has_country_flag = YGU_eurasian_policy_navalny } } modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_putin } } modifier = { factor = 0.6 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  FROM = { puppet = ROOT set_country_flag = YGU_eurasian_offer_accepted_KAZ set_country_flag = YGU_eurasian_subject_KAZ country_event = { id = YGU_eurasian.201 days = 1 } }
+  set_country_flag = YGU_eurasian_client_government
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime set_country_flag = YGU_eurasian_regime_reformist }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic set_country_flag = YGU_eurasian_regime_civic }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime set_country_flag = YGU_eurasian_regime_restoration }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime set_country_flag = YGU_eurasian_regime_security }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime set_country_flag = YGU_eurasian_regime_revanchist }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+ }
+ option = {
+  name = YGU_eurasian.101.b
+  trigger = { FROM = { has_country_flag = YGU_eurasian_policy_sever } tag = KAZ }
+  ai_chance = { factor = 30 }
+  set_country_flag = YGU_northern_security_compact
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_security_overture }
+  FROM = { set_country_flag = YGU_eurasian_offer_accepted_KAZ country_event = { id = YGU_eurasian.201 days = 1 } }
+ }
+ option = {
+  name = YGU_eurasian.101.c
+  ai_chance = { factor = 80 modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_ultimatum }
+  FROM = { set_country_flag = YGU_eurasian_offer_refused_KAZ country_event = { id = YGU_eurasian.201 days = 1 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.102
+ title = YGU_eurasian.102.t
+ desc = YGU_eurasian.102.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.102.a
+  trigger = { FROM = { NOT = { has_country_flag = YGU_eurasian_policy_sever } } }
+  ai_chance = { factor = 20 modifier = { factor = 2.5 FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov } } modifier = { factor = 3 FROM = { has_country_flag = YGU_eurasian_policy_navalny } } modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_putin } } modifier = { factor = 0.6 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  FROM = { puppet = ROOT set_country_flag = YGU_eurasian_offer_accepted_UZB set_country_flag = YGU_eurasian_subject_UZB country_event = { id = YGU_eurasian.202 days = 1 } }
+  set_country_flag = YGU_eurasian_client_government
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime set_country_flag = YGU_eurasian_regime_reformist }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic set_country_flag = YGU_eurasian_regime_civic }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime set_country_flag = YGU_eurasian_regime_restoration }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime set_country_flag = YGU_eurasian_regime_security }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime set_country_flag = YGU_eurasian_regime_revanchist }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+ }
+ option = {
+  name = YGU_eurasian.102.c
+  ai_chance = { factor = 80 modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_ultimatum }
+  FROM = { set_country_flag = YGU_eurasian_offer_refused_UZB country_event = { id = YGU_eurasian.202 days = 1 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.103
+ title = YGU_eurasian.103.t
+ desc = YGU_eurasian.103.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.103.a
+  trigger = { FROM = { NOT = { has_country_flag = YGU_eurasian_policy_sever } } }
+  ai_chance = { factor = 20 modifier = { factor = 2.5 FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov } } modifier = { factor = 3 FROM = { has_country_flag = YGU_eurasian_policy_navalny } } modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_putin } } modifier = { factor = 0.6 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  FROM = { puppet = ROOT set_country_flag = YGU_eurasian_offer_accepted_KYR set_country_flag = YGU_eurasian_subject_KYR country_event = { id = YGU_eurasian.203 days = 1 } }
+  set_country_flag = YGU_eurasian_client_government
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime set_country_flag = YGU_eurasian_regime_reformist }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic set_country_flag = YGU_eurasian_regime_civic }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime set_country_flag = YGU_eurasian_regime_restoration }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime set_country_flag = YGU_eurasian_regime_security }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime set_country_flag = YGU_eurasian_regime_revanchist }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+ }
+ option = {
+  name = YGU_eurasian.103.c
+  ai_chance = { factor = 80 modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_ultimatum }
+  FROM = { set_country_flag = YGU_eurasian_offer_refused_KYR country_event = { id = YGU_eurasian.203 days = 1 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.104
+ title = YGU_eurasian.104.t
+ desc = YGU_eurasian.104.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.104.a
+  trigger = { FROM = { NOT = { has_country_flag = YGU_eurasian_policy_sever } } }
+  ai_chance = { factor = 20 modifier = { factor = 2.5 FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov } } modifier = { factor = 3 FROM = { has_country_flag = YGU_eurasian_policy_navalny } } modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_putin } } modifier = { factor = 0.6 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  FROM = { puppet = ROOT set_country_flag = YGU_eurasian_offer_accepted_TAJ set_country_flag = YGU_eurasian_subject_TAJ country_event = { id = YGU_eurasian.204 days = 1 } }
+  set_country_flag = YGU_eurasian_client_government
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime set_country_flag = YGU_eurasian_regime_reformist }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic set_country_flag = YGU_eurasian_regime_civic }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime set_country_flag = YGU_eurasian_regime_restoration }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime set_country_flag = YGU_eurasian_regime_security }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime set_country_flag = YGU_eurasian_regime_revanchist }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+ }
+ option = {
+  name = YGU_eurasian.104.c
+  ai_chance = { factor = 80 modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_ultimatum }
+  FROM = { set_country_flag = YGU_eurasian_offer_refused_TAJ country_event = { id = YGU_eurasian.204 days = 1 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.105
+ title = YGU_eurasian.105.t
+ desc = YGU_eurasian.105.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.105.a
+  trigger = { FROM = { NOT = { has_country_flag = YGU_eurasian_policy_sever } } }
+  ai_chance = { factor = 20 modifier = { factor = 2.5 FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov } } modifier = { factor = 3 FROM = { has_country_flag = YGU_eurasian_policy_navalny } } modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_putin } } modifier = { factor = 0.6 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  FROM = { puppet = ROOT set_country_flag = YGU_eurasian_offer_accepted_TMS set_country_flag = YGU_eurasian_subject_TMS country_event = { id = YGU_eurasian.205 days = 1 } }
+  set_country_flag = YGU_eurasian_client_government
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime set_country_flag = YGU_eurasian_regime_reformist }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic set_country_flag = YGU_eurasian_regime_civic }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime set_country_flag = YGU_eurasian_regime_restoration }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime set_country_flag = YGU_eurasian_regime_security }
+  if = { limit = { FROM = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime set_country_flag = YGU_eurasian_regime_revanchist }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+  if = { limit = { FROM = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+ }
+ option = {
+  name = YGU_eurasian.105.c
+  ai_chance = { factor = 80 modifier = { factor = 1.5 FROM = { has_country_flag = YGU_eurasian_policy_medvedev } } }
+  add_opinion_modifier = { target = FROM modifier = YGU_eurasian_ultimatum }
+  FROM = { set_country_flag = YGU_eurasian_offer_refused_TMS country_event = { id = YGU_eurasian.205 days = 1 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.201
+ title = YGU_eurasian.201.t
+ desc = YGU_eurasian.201.d
+ picture = GFX_report_event_generic_handshake
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.201.a
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_KAZ NOT = { has_country_flag = YGU_eurasian_policy_sever } }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_stability = 0.02
+  add_political_power = 25
+  set_country_flag = YGU_eurasian_subject_KAZ
+  clr_country_flag = YGU_eurasian_offer_accepted_KAZ
+ }
+ option = {
+  name = YGU_eurasian.201.c
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_KAZ has_country_flag = YGU_eurasian_policy_sever }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+  army_experience = 10
+  set_country_flag = YGU_eurasian_northern_security_compact
+  clr_country_flag = YGU_eurasian_offer_accepted_KAZ
+ }
+ option = {
+  name = YGU_eurasian.201.b
+  trigger = { has_country_flag = YGU_eurasian_offer_refused_KAZ }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 10
+  set_country_flag = YGU_eurasian_diplomatic_setback_KAZ
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.202
+ title = YGU_eurasian.202.t
+ desc = YGU_eurasian.202.d
+ picture = GFX_report_event_generic_handshake
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.202.a
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_UZB }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_stability = 0.02
+  add_political_power = 25
+  set_country_flag = YGU_eurasian_subject_UZB
+  clr_country_flag = YGU_eurasian_offer_accepted_UZB
+ }
+ option = {
+  name = YGU_eurasian.202.b
+  trigger = { has_country_flag = YGU_eurasian_offer_refused_UZB }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 10
+  set_country_flag = YGU_eurasian_diplomatic_setback_UZB
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.203
+ title = YGU_eurasian.203.t
+ desc = YGU_eurasian.203.d
+ picture = GFX_report_event_generic_handshake
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.203.a
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_KYR }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_stability = 0.02
+  add_political_power = 25
+  set_country_flag = YGU_eurasian_subject_KYR
+  clr_country_flag = YGU_eurasian_offer_accepted_KYR
+ }
+ option = {
+  name = YGU_eurasian.203.b
+  trigger = { has_country_flag = YGU_eurasian_offer_refused_KYR }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 10
+  set_country_flag = YGU_eurasian_diplomatic_setback_KYR
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.204
+ title = YGU_eurasian.204.t
+ desc = YGU_eurasian.204.d
+ picture = GFX_report_event_generic_handshake
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.204.a
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_TAJ }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_stability = 0.02
+  add_political_power = 25
+  set_country_flag = YGU_eurasian_subject_TAJ
+  clr_country_flag = YGU_eurasian_offer_accepted_TAJ
+ }
+ option = {
+  name = YGU_eurasian.204.b
+  trigger = { has_country_flag = YGU_eurasian_offer_refused_TAJ }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 10
+  set_country_flag = YGU_eurasian_diplomatic_setback_TAJ
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.205
+ title = YGU_eurasian.205.t
+ desc = YGU_eurasian.205.d
+ picture = GFX_report_event_generic_handshake
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.205.a
+  trigger = { has_country_flag = YGU_eurasian_offer_accepted_TMS }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_elite_loyalty value = 2 }
+  add_stability = 0.02
+  add_political_power = 25
+  set_country_flag = YGU_eurasian_subject_TMS
+  clr_country_flag = YGU_eurasian_offer_accepted_TMS
+ }
+ option = {
+  name = YGU_eurasian.205.b
+  trigger = { has_country_flag = YGU_eurasian_offer_refused_TMS }
+  add_to_variable = { var = yug_legitimacy value = -2 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 10
+  set_country_flag = YGU_eurasian_diplomatic_setback_TMS
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.1
+ title = YGU_eurasian.1.t
+ desc = YGU_eurasian.1.d
+ picture = GFX_report_event_soviet_invasion_map
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.1.zolotov
+  trigger = { has_country_flag = YGU_flag_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_zolotov
+  add_ideas = YGU_eurasian_security_regime
+  add_to_variable = { var = yug_shadow_power value = 3 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+ }
+ option = {
+  name = YGU_eurasian.1.sever
+  trigger = { has_country_flag = YGU_flag_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_sever
+  add_ideas = YGU_eurasian_military_protectorate
+  add_to_variable = { var = yug_war_memory value = 3 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+ }
+ option = {
+  name = YGU_eurasian.1.mikhalkov
+  trigger = { has_country_flag = YGU_flag_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_mikhalkov
+  add_ideas = YGU_eurasian_reformist_regime
+  add_to_variable = { var = yug_legitimacy value = 5 }
+  add_to_variable = { var = yug_elite_loyalty value = -3 }
+ }
+ option = {
+  name = YGU_eurasian.1.putin
+  trigger = { has_country_flag = YGU_flag_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_putin
+  add_ideas = YGU_eurasian_restoration_regime
+  add_to_variable = { var = yug_formal_power value = 4 }
+  add_to_variable = { var = yug_legitimacy value = 3 }
+ }
+ option = {
+  name = YGU_eurasian.1.medvedev
+  trigger = { has_country_flag = YGU_flag_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_medvedev
+  add_ideas = YGU_eurasian_revanchist_regime
+  add_to_variable = { var = yug_war_memory value = 8 }
+  add_to_variable = { var = yug_legitimacy value = -4 }
+  add_war_support = 0.04
+ }
+ option = {
+  name = YGU_eurasian.1.navalny
+  trigger = { has_country_flag = YGU_flag_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_navalny
+  add_ideas = YGU_eurasian_civic_republic
+  add_to_variable = { var = yug_legitimacy value = 5 }
+  add_to_variable = { var = yug_elite_loyalty value = -2 }
+ }
+
+ option = {
+  name = YGU_eurasian.1.corporate_assets
+  trigger = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_corporate_assets
+  add_to_variable = { var = YGU_asset_concentration value = 2 }
+  add_to_variable = { var = YGU_corporate_capacity value = 1 }
+}
+ option = {
+  name = YGU_eurasian.1.corporate_enterprise
+  trigger = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_corporate_enterprise
+  add_to_variable = { var = YGU_corporate_capacity value = 2 }
+  add_to_variable = { var = yug_living_standards value = 1 }
+}
+ option = {
+  name = YGU_eurasian.1.corporate_directorate
+  trigger = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_corporate_directorate
+  add_to_variable = { var = YGU_corporate_capacity value = 1 }
+  add_to_variable = { var = yug_formal_power value = 2 }
+}
+ option = {
+  name = YGU_eurasian.1.polaris
+  trigger = { has_country_flag = YGU_flag_polaris }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_polaris
+  add_to_variable = { var = yug_polaris_trust value = 3 }
+  add_to_variable = { var = yug_polaris_autonomy value = 2 }
+}
+ option = {
+  name = YGU_eurasian.1.fallback
+  trigger = { NOT = { OR = { has_country_flag = YGU_flag_zolotov has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_putin has_country_flag = YGU_flag_medvedev has_country_flag = YGU_flag_navalny has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_flag_polaris } } }
+  set_country_flag = YGU_eurasian_policy_set
+  set_country_flag = YGU_eurasian_policy_putin
+  add_ideas = YGU_eurasian_restoration_regime
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.301
+ title = YGU_eurasian.301.t
+ desc = YGU_eurasian.301.d
+ picture = GFX_report_event_generic_defensive_preparations
+ is_triggered_only = yes
+ option = { name = YGU_eurasian.301.a add_war_support = 0.02 add_political_power = 10 }
+}
+
+
+country_event = {
+ id = YGU_eurasian.302
+ title = YGU_eurasian.302.t
+ desc = YGU_eurasian.302.d
+ picture = GFX_report_event_generic_defensive_preparations
+ is_triggered_only = yes
+ option = { name = YGU_eurasian.302.a add_war_support = 0.02 add_political_power = 10 }
+}
+
+
+country_event = {
+ id = YGU_eurasian.303
+ title = YGU_eurasian.303.t
+ desc = YGU_eurasian.303.d
+ picture = GFX_report_event_generic_defensive_preparations
+ is_triggered_only = yes
+ option = { name = YGU_eurasian.303.a add_war_support = 0.02 add_political_power = 10 }
+}
+
+
+country_event = {
+ id = YGU_eurasian.304
+ title = YGU_eurasian.304.t
+ desc = YGU_eurasian.304.d
+ picture = GFX_report_event_generic_defensive_preparations
+ is_triggered_only = yes
+ option = { name = YGU_eurasian.304.a add_war_support = 0.02 add_political_power = 10 }
+}
+
+
+country_event = {
+ id = YGU_eurasian.305
+ title = YGU_eurasian.305.t
+ desc = YGU_eurasian.305.d
+ picture = GFX_report_event_generic_defensive_preparations
+ is_triggered_only = yes
+ option = { name = YGU_eurasian.305.a add_war_support = 0.02 add_political_power = 10 }
+}
+
+
+country_event = {
+ id = YGU_eurasian.401
+ title = YGU_eurasian.401.t
+ desc = YGU_eurasian.401.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.401.a
+  KAZ = {
+   set_country_flag = YGU_eurasian_settlement_done
+   set_country_flag = YGU_eurasian_client_government
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 social_liberal = 15 fascist = 20 communist = 10 } add_ideas = YGU_eurasian_military_protectorate }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+  }
+  set_country_flag = YGU_eurasian_settlement_done_KAZ
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -4 }
+  add_to_variable = { var = yug_resistance value = -3 }
+  add_political_power = 15
+  if = { limit = { has_country_flag = YGU_corporate_assets_route } add_to_variable = { var = YGU_asset_concentration value = 2 } add_to_variable = { var = YGU_corporate_capacity value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_enterprise_route } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_living_standards value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_directorate_route } add_to_variable = { var = YGU_corporate_capacity value = 2 } add_to_variable = { var = yug_formal_power value = 2 } }
+ }
+ option = {
+  name = YGU_eurasian.401.b
+  KAZ = { set_country_flag = YGU_eurasian_settlement_done set_country_flag = YGU_eurasian_integrated }
+  set_country_flag = YGU_eurasian_settlement_done_KAZ
+  annex_country = { target = KAZ transfer_troops = no }
+  every_owned_state = { add_core_of = YGU }
+  add_to_variable = { var = yug_integration_progress value = 8 }
+  if = { limit = { has_country_flag = YGU_corporate_route_chosen } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = yug_polaris_trust value = -4 } add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = -4 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_medvedev } add_to_variable = { var = yug_war_memory value = 7 } add_to_variable = { var = yug_legitimacy value = -5 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.03 }
+  else_if = { limit = { OR = { has_country_flag = YGU_eurasian_policy_mikhalkov has_country_flag = YGU_eurasian_policy_navalny } } add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_unification_fatigue value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_sever } add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } army_experience = 10 }
+  else = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.402
+ title = YGU_eurasian.402.t
+ desc = YGU_eurasian.402.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.402.a
+  UZB = {
+   set_country_flag = YGU_eurasian_settlement_done
+   set_country_flag = YGU_eurasian_client_government
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 social_liberal = 15 fascist = 20 communist = 10 } add_ideas = YGU_eurasian_military_protectorate }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+  }
+  set_country_flag = YGU_eurasian_settlement_done_UZB
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -4 }
+  add_to_variable = { var = yug_resistance value = -3 }
+  add_political_power = 15
+  if = { limit = { has_country_flag = YGU_corporate_assets_route } add_to_variable = { var = YGU_asset_concentration value = 2 } add_to_variable = { var = YGU_corporate_capacity value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_enterprise_route } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_living_standards value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_directorate_route } add_to_variable = { var = YGU_corporate_capacity value = 2 } add_to_variable = { var = yug_formal_power value = 2 } }
+ }
+ option = {
+  name = YGU_eurasian.402.b
+  UZB = { set_country_flag = YGU_eurasian_settlement_done set_country_flag = YGU_eurasian_integrated }
+  set_country_flag = YGU_eurasian_settlement_done_UZB
+  annex_country = { target = UZB transfer_troops = no }
+  every_owned_state = { add_core_of = YGU }
+  add_to_variable = { var = yug_integration_progress value = 8 }
+  if = { limit = { has_country_flag = YGU_corporate_route_chosen } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = yug_polaris_trust value = -4 } add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = -4 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_medvedev } add_to_variable = { var = yug_war_memory value = 7 } add_to_variable = { var = yug_legitimacy value = -5 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.03 }
+  else_if = { limit = { OR = { has_country_flag = YGU_eurasian_policy_mikhalkov has_country_flag = YGU_eurasian_policy_navalny } } add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_unification_fatigue value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_sever } add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } army_experience = 10 }
+  else = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.403
+ title = YGU_eurasian.403.t
+ desc = YGU_eurasian.403.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.403.a
+  KYR = {
+   set_country_flag = YGU_eurasian_settlement_done
+   set_country_flag = YGU_eurasian_client_government
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 social_liberal = 15 fascist = 20 communist = 10 } add_ideas = YGU_eurasian_military_protectorate }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+  }
+  set_country_flag = YGU_eurasian_settlement_done_KYR
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -4 }
+  add_to_variable = { var = yug_resistance value = -3 }
+  add_political_power = 15
+  if = { limit = { has_country_flag = YGU_corporate_assets_route } add_to_variable = { var = YGU_asset_concentration value = 2 } add_to_variable = { var = YGU_corporate_capacity value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_enterprise_route } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_living_standards value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_directorate_route } add_to_variable = { var = YGU_corporate_capacity value = 2 } add_to_variable = { var = yug_formal_power value = 2 } }
+ }
+ option = {
+  name = YGU_eurasian.403.b
+  KYR = { set_country_flag = YGU_eurasian_settlement_done set_country_flag = YGU_eurasian_integrated }
+  set_country_flag = YGU_eurasian_settlement_done_KYR
+  annex_country = { target = KYR transfer_troops = no }
+  every_owned_state = { add_core_of = YGU }
+  add_to_variable = { var = yug_integration_progress value = 8 }
+  if = { limit = { has_country_flag = YGU_corporate_route_chosen } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = yug_polaris_trust value = -4 } add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = -4 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_medvedev } add_to_variable = { var = yug_war_memory value = 7 } add_to_variable = { var = yug_legitimacy value = -5 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.03 }
+  else_if = { limit = { OR = { has_country_flag = YGU_eurasian_policy_mikhalkov has_country_flag = YGU_eurasian_policy_navalny } } add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_unification_fatigue value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_sever } add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } army_experience = 10 }
+  else = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.404
+ title = YGU_eurasian.404.t
+ desc = YGU_eurasian.404.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.404.a
+  TAJ = {
+   set_country_flag = YGU_eurasian_settlement_done
+   set_country_flag = YGU_eurasian_client_government
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 social_liberal = 15 fascist = 20 communist = 10 } add_ideas = YGU_eurasian_military_protectorate }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+  }
+  set_country_flag = YGU_eurasian_settlement_done_TAJ
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -4 }
+  add_to_variable = { var = yug_resistance value = -3 }
+  add_political_power = 15
+  if = { limit = { has_country_flag = YGU_corporate_assets_route } add_to_variable = { var = YGU_asset_concentration value = 2 } add_to_variable = { var = YGU_corporate_capacity value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_enterprise_route } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_living_standards value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_directorate_route } add_to_variable = { var = YGU_corporate_capacity value = 2 } add_to_variable = { var = yug_formal_power value = 2 } }
+ }
+ option = {
+  name = YGU_eurasian.404.b
+  TAJ = { set_country_flag = YGU_eurasian_settlement_done set_country_flag = YGU_eurasian_integrated }
+  set_country_flag = YGU_eurasian_settlement_done_TAJ
+  annex_country = { target = TAJ transfer_troops = no }
+  every_owned_state = { add_core_of = YGU }
+  add_to_variable = { var = yug_integration_progress value = 8 }
+  if = { limit = { has_country_flag = YGU_corporate_route_chosen } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = yug_polaris_trust value = -4 } add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = -4 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_medvedev } add_to_variable = { var = yug_war_memory value = 7 } add_to_variable = { var = yug_legitimacy value = -5 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.03 }
+  else_if = { limit = { OR = { has_country_flag = YGU_eurasian_policy_mikhalkov has_country_flag = YGU_eurasian_policy_navalny } } add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_unification_fatigue value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_sever } add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } army_experience = 10 }
+  else = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+ }
+}
+
+
+country_event = {
+ id = YGU_eurasian.405
+ title = YGU_eurasian.405.t
+ desc = YGU_eurasian.405.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_eurasian.405.a
+  TMS = {
+   set_country_flag = YGU_eurasian_settlement_done
+   set_country_flag = YGU_eurasian_client_government
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_mikhalkov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 25 fascist = 10 communist = 10 } add_ideas = YGU_eurasian_reformist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_navalny NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 65 authoritarian_democrat = 20 fascist = 5 communist = 10 } add_ideas = YGU_eurasian_civic_republic }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_sever NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 social_liberal = 15 fascist = 20 communist = 10 } add_ideas = YGU_eurasian_military_protectorate }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_zolotov NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 55 fascist = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_eurasian_security_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_putin NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 60 social_liberal = 15 fascist = 15 communist = 10 } add_ideas = YGU_eurasian_restoration_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_eurasian_policy_medvedev NOT = { has_country_flag = YGU_corporate_route_chosen } NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = fascist elections_allowed = no } set_popularities = { fascist = 60 authoritarian_democrat = 25 social_liberal = 5 communist = 10 } add_ideas = YGU_eurasian_revanchist_regime }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = authoritarian_democrat elections_allowed = no } set_popularities = { authoritarian_democrat = 50 social_liberal = 20 fascist = 20 communist = 10 } add_ideas = YGU_postrussia_assets_governance set_country_flag = YGU_postrussia_assets_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_liberal elections_allowed = yes } set_popularities = { social_liberal = 55 authoritarian_democrat = 20 social_democrat = 15 communist = 10 } add_ideas = YGU_postrussia_enterprise_governance set_country_flag = YGU_postrussia_enterprise_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_corporate_route_chosen has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_flag_polaris } } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 authoritarian_democrat = 25 social_liberal = 10 communist = 10 } add_ideas = YGU_postrussia_directorate_governance set_country_flag = YGU_postrussia_directorate_administration }
+   if = { limit = { YGU = { has_country_flag = YGU_flag_polaris } } set_politics = { ruling_party = social_democrat elections_allowed = no } set_popularities = { social_democrat = 55 social_liberal = 20 authoritarian_democrat = 15 communist = 5 fascist = 5 } add_ideas = YGU_postrussia_polaris_administration set_country_flag = YGU_postrussia_polaris_administration }
+  }
+  set_country_flag = YGU_eurasian_settlement_done_TMS
+  add_to_variable = { var = yug_legitimacy value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -4 }
+  add_to_variable = { var = yug_resistance value = -3 }
+  add_political_power = 15
+  if = { limit = { has_country_flag = YGU_corporate_assets_route } add_to_variable = { var = YGU_asset_concentration value = 2 } add_to_variable = { var = YGU_corporate_capacity value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_enterprise_route } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_living_standards value = 2 } }
+  if = { limit = { has_country_flag = YGU_corporate_directorate_route } add_to_variable = { var = YGU_corporate_capacity value = 2 } add_to_variable = { var = yug_formal_power value = 2 } }
+ }
+ option = {
+  name = YGU_eurasian.405.b
+  TMS = { set_country_flag = YGU_eurasian_settlement_done set_country_flag = YGU_eurasian_integrated }
+  set_country_flag = YGU_eurasian_settlement_done_TMS
+  annex_country = { target = TMS transfer_troops = no }
+  every_owned_state = { add_core_of = YGU }
+  add_to_variable = { var = yug_integration_progress value = 8 }
+  if = { limit = { has_country_flag = YGU_corporate_route_chosen } add_to_variable = { var = YGU_corporate_capacity value = 3 } add_to_variable = { var = yug_unification_fatigue value = 4 } add_to_variable = { var = yug_legitimacy value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = yug_polaris_trust value = -4 } add_to_variable = { var = yug_polaris_autonomy value = -5 } add_to_variable = { var = yug_legitimacy value = -4 } add_to_variable = { var = yug_unification_fatigue value = 4 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_medvedev } add_to_variable = { var = yug_war_memory value = 7 } add_to_variable = { var = yug_legitimacy value = -5 } add_to_variable = { var = yug_unification_fatigue value = 5 } add_war_support = 0.03 }
+  else_if = { limit = { OR = { has_country_flag = YGU_eurasian_policy_mikhalkov has_country_flag = YGU_eurasian_policy_navalny } } add_to_variable = { var = yug_legitimacy value = 5 } add_to_variable = { var = yug_unification_fatigue value = -3 } }
+  else_if = { limit = { has_country_flag = YGU_eurasian_policy_sever } add_to_variable = { var = yug_war_memory value = 4 } add_to_variable = { var = yug_unification_fatigue value = 3 } army_experience = 10 }
+  else = { add_to_variable = { var = yug_formal_power value = 4 } add_to_variable = { var = yug_unification_fatigue value = 2 } }
+ }
+}

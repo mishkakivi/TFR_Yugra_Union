@@ -1,0 +1,254 @@
+﻿# 0.0.6.3.8.1.5 — resolution events for the contract audit and industrial conversion project.
+add_namespace = YGU_decision_programs
+
+# Opening notices: project flags and deadlines have already been set by the decision.
+country_event = {
+    id = YGU_decision_programs.1
+    title = YGU_decision_programs.1.t
+    desc = YGU_decision_programs.1.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = YGU_decision_programs.1.a }
+}
+
+country_event = {
+    id = YGU_decision_programs.2
+    title = YGU_decision_programs.2.t
+    desc = YGU_decision_programs.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = YGU_decision_programs.2.a
+
+        # Open register + field verification, without a closed settlement: full audit.
+        if = {
+            limit = {
+                AND = {
+                    has_country_flag = YGU_contract_audit_publish_task
+                    has_country_flag = YGU_contract_audit_inspect_task
+                    NOT = { has_country_flag = YGU_contract_audit_settlement_task }
+                }
+            }
+            add_to_variable = { var = ygu_data_quality value = 10 }
+            add_to_variable = { var = ygu_truth_gap value = -12 }
+            add_to_variable = { var = ygu_regional_trust value = 6 }
+            add_to_variable = { var = yug_legitimacy value = 4 }
+            add_to_variable = { var = yug_elite_loyalty value = -5 }
+            add_to_variable = { var = yug_shadow_power value = -3 }
+            add_to_variable = { var = ygu_extraction_pressure value = -3 }
+            add_to_variable = { var = yug_oil_dependency value = -2 }
+            add_stability = 0.02
+            if = {
+                limit = { has_country_flag = YGU_flag_polaris }
+                add_to_variable = { var = ygu_data_quality value = 3 }
+                add_to_variable = { var = yug_polaris_trust value = 2 }
+            }
+            if = {
+                limit = {
+                    OR = {
+                        has_country_flag = YGU_flag_mikhalkov
+                        has_country_flag = YGU_flag_navalny
+                    }
+                }
+                add_to_variable = { var = yug_formal_power value = 2 }
+            }
+        }
+
+        # Publishing, field verification and quiet settlement at once: the inquiry fractures into competing reports.
+        if = {
+            limit = {
+                AND = {
+                    has_country_flag = YGU_contract_audit_publish_task
+                    has_country_flag = YGU_contract_audit_inspect_task
+                    has_country_flag = YGU_contract_audit_settlement_task
+                }
+            }
+            add_to_variable = { var = ygu_data_quality value = 5 }
+            add_to_variable = { var = ygu_truth_gap value = -4 }
+            add_to_variable = { var = ygu_regional_trust value = 1 }
+            add_to_variable = { var = yug_legitimacy value = 1 }
+            add_to_variable = { var = yug_elite_loyalty value = -4 }
+            add_to_variable = { var = yug_shadow_power value = -1 }
+            add_to_variable = { var = ygu_extraction_pressure value = 2 }
+            add_stability = -0.01
+        }
+
+        # A closed settlement without both transparency measures protects the established network.
+        if = {
+            limit = {
+                AND = {
+                    has_country_flag = YGU_contract_audit_settlement_task
+                    NOT = {
+                        AND = {
+                            has_country_flag = YGU_contract_audit_publish_task
+                            has_country_flag = YGU_contract_audit_inspect_task
+                        }
+                    }
+                }
+            }
+            add_to_variable = { var = yug_elite_loyalty value = 5 }
+            add_to_variable = { var = yug_shadow_power value = 3 }
+            add_to_variable = { var = ygu_data_quality value = -5 }
+            add_to_variable = { var = ygu_truth_gap value = 7 }
+            add_to_variable = { var = ygu_regional_trust value = -5 }
+            add_to_variable = { var = ygu_extraction_pressure value = 5 }
+            add_to_variable = { var = yug_oil_dependency value = 3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+        }
+
+        # One transparency action is a partial result, provided no closed settlement was made.
+        if = {
+            limit = {
+                AND = {
+                    OR = {
+                        has_country_flag = YGU_contract_audit_publish_task
+                        has_country_flag = YGU_contract_audit_inspect_task
+                    }
+                    NOT = {
+                        AND = {
+                            has_country_flag = YGU_contract_audit_publish_task
+                            has_country_flag = YGU_contract_audit_inspect_task
+                        }
+                    }
+                    NOT = { has_country_flag = YGU_contract_audit_settlement_task }
+                }
+            }
+            add_to_variable = { var = ygu_data_quality value = 4 }
+            add_to_variable = { var = ygu_truth_gap value = -5 }
+            add_to_variable = { var = ygu_regional_trust value = 2 }
+            add_to_variable = { var = yug_legitimacy value = 1 }
+            add_to_variable = { var = yug_elite_loyalty value = -2 }
+            add_to_variable = { var = ygu_extraction_pressure value = -1 }
+        }
+
+        # If no investigative work was funded, the audit becomes another paper exercise.
+        if = {
+            limit = {
+                NOT = {
+                    OR = {
+                        has_country_flag = YGU_contract_audit_publish_task
+                        has_country_flag = YGU_contract_audit_inspect_task
+                        has_country_flag = YGU_contract_audit_settlement_task
+                    }
+                }
+            }
+            add_to_variable = { var = ygu_data_quality value = -4 }
+            add_to_variable = { var = ygu_truth_gap value = 6 }
+            add_to_variable = { var = yug_elite_loyalty value = -2 }
+            add_to_variable = { var = yug_shadow_power value = 2 }
+            add_to_variable = { var = ygu_extraction_pressure value = 4 }
+            add_to_variable = { var = yug_oil_dependency value = 2 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_stability = -0.01
+        }
+
+        clr_country_flag = YGU_contract_audit_active
+        clr_country_flag = YGU_contract_audit_publish_task
+        clr_country_flag = YGU_contract_audit_inspect_task
+        clr_country_flag = YGU_contract_audit_settlement_task
+        set_country_flag = YGU_contract_audit_last_resolved
+    }
+}
+
+country_event = {
+    id = YGU_decision_programs.3
+    title = YGU_decision_programs.3.t
+    desc = YGU_decision_programs.3.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = { name = YGU_decision_programs.3.a }
+}
+
+country_event = {
+    id = YGU_decision_programs.4
+    title = YGU_decision_programs.4.t
+    desc = YGU_decision_programs.4.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = YGU_decision_programs.4.a
+
+        # Workshop conversion produces a modest civilian industrial facility if Surgut remains under Yugra control.
+        if = {
+            limit = {
+                has_country_flag = YGU_industry_workshop_task
+                577 = { is_owned_by = YGU }
+            }
+            577 = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+            add_to_variable = { var = ygu_northern_reliability value = 3 }
+            add_to_variable = { var = yug_living_standards value = 1 }
+        }
+
+        # Converting a repair line into a limited arms-repair facility favours the security apparatus.
+        if = {
+            limit = {
+                has_country_flag = YGU_industry_armament_task
+                580 = { is_owned_by = YGU }
+            }
+            580 = {
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
+            add_to_variable = { var = yug_formal_power value = 2 }
+            add_to_variable = { var = yug_shadow_power value = 1 }
+        }
+
+        # Technical training determines whether expansion improves the state's capacity or merely adds buildings.
+        if = {
+            limit = { has_country_flag = YGU_industry_training_task }
+            add_to_variable = { var = ygu_data_quality value = 6 }
+            add_to_variable = { var = ygu_regional_trust value = 3 }
+            add_to_variable = { var = yug_living_standards value = 2 }
+            add_to_variable = { var = yug_elite_loyalty value = 1 }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_country_flag = YGU_industry_workshop_task
+                    has_country_flag = YGU_industry_armament_task
+                }
+                NOT = { has_country_flag = YGU_industry_training_task }
+            }
+            add_to_variable = { var = ygu_data_quality value = -3 }
+            add_to_variable = { var = ygu_regional_trust value = -2 }
+            add_to_variable = { var = yug_shadow_power value = 2 }
+            add_to_variable = { var = yug_living_standards value = -1 }
+        }
+        if = {
+            limit = {
+                AND = {
+                    has_country_flag = YGU_industry_workshop_task
+                    has_country_flag = YGU_industry_armament_task
+                    has_country_flag = YGU_industry_training_task
+                }
+            }
+            add_to_variable = { var = yug_legitimacy value = 3 }
+            add_to_variable = { var = ygu_regional_trust value = 3 }
+            add_stability = 0.02
+        }
+        if = {
+            limit = {
+                NOT = {
+                    OR = {
+                        has_country_flag = YGU_industry_workshop_task
+                        has_country_flag = YGU_industry_armament_task
+                        has_country_flag = YGU_industry_training_task
+                    }
+                }
+            }
+            add_to_variable = { var = ygu_data_quality value = -4 }
+            add_to_variable = { var = ygu_regional_trust value = -3 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_stability = -0.02
+        }
+
+        clr_country_flag = YGU_industrial_conversion_started
+        clr_country_flag = YGU_industry_workshop_task
+        clr_country_flag = YGU_industry_armament_task
+        clr_country_flag = YGU_industry_training_task
+        set_country_flag = YGU_industrial_conversion_resolved
+    }
+}

@@ -1,0 +1,687 @@
+# 0.0.6.3.7.7.8 — interconnected decisions, built on existing YGU variables and route flags.
+
+YGU_breakthrough_governance = {
+    YGU_show_systems_report = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 0
+        days_re_enable = 30
+        visible = { has_country_flag = YGU_breakthrough_initialized }
+        complete_effect = { country_event = { id = YGU_systems.7 } }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_truth_audit = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 35
+        days_re_enable = 180
+        visible = { check_variable = { var = ygu_truth_gap value > 10 } }
+        complete_effect = {
+            if = {
+                limit = { has_country_flag = YGU_public_data_registry }
+                add_to_variable = { var = ygu_truth_gap value = -12 }
+                add_to_variable = { var = ygu_data_quality value = 6 }
+            }
+            else = {
+                add_to_variable = { var = ygu_truth_gap value = -8 }
+                add_to_variable = { var = ygu_data_quality value = 3 }
+            }
+            add_to_variable = { var = yug_legitimacy value = 2 }
+            add_to_variable = { var = yug_elite_loyalty value = -2 }
+            add_to_variable = { var = yug_shadow_power value = -2 }
+            if = {
+                limit = { has_country_flag = YGU_public_data_registry }
+                clr_country_flag = YGU_reporting_order
+                remove_ideas = YGU_truth_reporting_state
+            }
+            add_political_power = -20
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_reporting_order = {
+        icon = GFX_decision_category_power_struggle
+        cost = 20
+        days_re_enable = 180
+        visible = {
+            NOT = { has_country_flag = YGU_reporting_order }
+            check_variable = { var = ygu_truth_gap value < 90 }
+        }
+        complete_effect = {
+            set_country_flag = YGU_reporting_order
+            add_ideas = YGU_truth_reporting_state
+            add_to_variable = { var = ygu_truth_gap value = 8 }
+            add_to_variable = { var = ygu_data_quality value = -4 }
+            add_to_variable = { var = yug_elite_loyalty value = 3 }
+            add_to_variable = { var = yug_formal_power value = 2 }
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_open_public_registry = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 45
+        fire_only_once = yes
+        visible = { NOT = { has_country_flag = YGU_public_data_registry } }
+        complete_effect = {
+            set_country_flag = YGU_public_data_registry
+            clr_country_flag = YGU_reporting_order
+            remove_ideas = YGU_truth_reporting_state
+            add_to_variable = { var = ygu_truth_gap value = -10 }
+            add_to_variable = { var = ygu_data_quality value = 15 }
+            add_to_variable = { var = yug_legitimacy value = 4 }
+            add_to_variable = { var = yug_shadow_power value = -3 }
+            add_to_variable = { var = yug_elite_loyalty value = -3 }
+            add_stability = -0.01
+            add_political_power = -15
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_northern_grid_repair = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 30
+        days_re_enable = 180
+        visible = {
+            OR = {
+                check_variable = { var = ygu_northern_reliability value < 90 }
+                check_variable = { var = ygu_extraction_pressure value > 25 }
+            }
+        }
+        complete_effect = {
+            add_to_variable = { var = ygu_northern_reliability value = 10 }
+            add_to_variable = { var = ygu_extraction_pressure value = -7 }
+            add_to_variable = { var = yug_living_standards value = 2 }
+            add_to_variable = { var = yug_legitimacy value = 1 }
+            add_political_power = -15
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_northern_output_drive = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 20
+        days_re_enable = 180
+        visible = {
+            check_variable = { var = ygu_northern_reliability value > 25 }
+            check_variable = { var = ygu_extraction_pressure value < 90 }
+        }
+        complete_effect = {
+            add_timed_idea = { idea = YGU_northern_overdrive days = 180 }
+            add_to_variable = { var = ygu_extraction_pressure value = 12 }
+            add_to_variable = { var = ygu_northern_reliability value = -4 }
+            add_to_variable = { var = yug_oil_dependency value = 2 }
+            add_political_power = 10
+            add_stability = -0.01
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_northern_towns_compact = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 35
+        days_re_enable = 240
+        visible = { check_variable = { var = yug_living_standards value < 96 } }
+        complete_effect = {
+            add_to_variable = { var = yug_living_standards value = 4 }
+            add_to_variable = { var = ygu_northern_reliability value = 2 }
+            add_to_variable = { var = ygu_regional_trust value = 3 }
+            add_to_variable = { var = yug_legitimacy value = 2 }
+            add_political_power = -20
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    # The model is a one-time constitutional choice; later crisis events are shaped by it.
+    YGU_choose_federal_compact = {
+        icon = GFX_decision_category_power_struggle
+        cost = 30
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_integration_model_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_integration_model_chosen
+            set_country_flag = YGU_model_federal_compact
+            add_to_variable = { var = ygu_regional_trust value = 18 }
+            add_to_variable = { var = ygu_integration_debt value = -8 }
+            add_to_variable = { var = yug_legitimacy value = 4 }
+            add_to_variable = { var = yug_formal_power value = -2 }
+            add_stability = 0.01
+            add_political_power = -15
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_choose_admin_standardization = {
+        icon = GFX_decision_category_power_struggle
+        cost = 20
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_integration_model_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_integration_model_chosen
+            set_country_flag = YGU_model_admin_standardization
+            add_to_variable = { var = yug_formal_power value = 8 }
+            add_to_variable = { var = ygu_regional_trust value = -5 }
+            add_to_variable = { var = ygu_integration_debt value = 8 }
+            add_to_variable = { var = yug_elite_loyalty value = 2 }
+            add_stability = 0.02
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_choose_elite_patronage = {
+        icon = GFX_decision_category_power_struggle
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_integration_model_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_integration_model_chosen
+            set_country_flag = YGU_model_elite_patronage
+            add_to_variable = { var = yug_elite_loyalty value = 8 }
+            add_to_variable = { var = yug_shadow_power value = 4 }
+            add_to_variable = { var = ygu_regional_trust value = 5 }
+            add_to_variable = { var = ygu_integration_debt value = 5 }
+            add_to_variable = { var = yug_legitimacy value = -2 }
+            add_political_power = -10
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    # These three investments are specific to the existing corporate routes.
+    YGU_assets_growth_compact_decision = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 40
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_corporate_assets_route NOT = { has_country_flag = YGU_breakthrough_corporate_policy_taken } }
+        complete_effect = {
+            set_country_flag = YGU_breakthrough_corporate_policy_taken
+            add_ideas = YGU_assets_growth_compact
+            add_to_variable = { var = YGU_corporate_capacity value = 7 }
+            add_to_variable = { var = YGU_asset_concentration value = 6 }
+            add_to_variable = { var = ygu_extraction_pressure value = 8 }
+            add_to_variable = { var = ygu_truth_gap value = 4 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_enterprise_targets_decision = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_corporate_enterprise_route NOT = { has_country_flag = YGU_breakthrough_corporate_policy_taken } }
+        complete_effect = {
+            set_country_flag = YGU_breakthrough_corporate_policy_taken
+            add_ideas = YGU_enterprise_targets_idea
+            add_to_variable = { var = YGU_corporate_capacity value = 7 }
+            add_to_variable = { var = yug_formal_power value = 4 }
+            add_to_variable = { var = ygu_truth_gap value = 8 }
+            add_to_variable = { var = yug_elite_loyalty value = -2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_directorate_procurement_decision = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 40
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_corporate_directorate_route NOT = { has_country_flag = YGU_breakthrough_corporate_policy_taken } }
+        complete_effect = {
+            set_country_flag = YGU_breakthrough_corporate_policy_taken
+            add_ideas = YGU_directorate_procurement_idea
+            add_to_variable = { var = yug_formal_power value = 5 }
+            add_to_variable = { var = yug_elite_loyalty value = 4 }
+            add_to_variable = { var = ygu_northern_reliability value = 6 }
+            add_to_variable = { var = ygu_data_quality value = -4 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    # The AI route gets a declared objective, not a generic permanent stat bonus.
+    YGU_polaris_priority_welfare = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_flag_polaris NOT = { has_country_flag = YGU_polaris_objective_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_polaris_objective_chosen
+            set_country_flag = YGU_polaris_goal_welfare
+            set_variable = { var = ygu_ai_objective value = 1 }
+            add_ideas = YGU_polaris_people_first
+            add_to_variable = { var = yug_living_standards value = 4 }
+            add_to_variable = { var = ygu_regional_trust value = 3 }
+            add_to_variable = { var = yug_polaris_trust value = 4 }
+            add_to_variable = { var = yug_polaris_autonomy value = -3 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_polaris_priority_output = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_flag_polaris NOT = { has_country_flag = YGU_polaris_objective_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_polaris_objective_chosen
+            set_country_flag = YGU_polaris_goal_output
+            set_variable = { var = ygu_ai_objective value = 2 }
+            add_ideas = YGU_polaris_output_priority
+            add_to_variable = { var = ygu_extraction_pressure value = 8 }
+            add_to_variable = { var = ygu_truth_gap value = 3 }
+            add_to_variable = { var = yug_polaris_development value = 5 }
+            add_to_variable = { var = yug_polaris_autonomy value = 4 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_polaris_priority_security = {
+        icon = GFX_decision_category_power_struggle
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_flag_polaris NOT = { has_country_flag = YGU_polaris_objective_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_polaris_objective_chosen
+            set_country_flag = YGU_polaris_goal_security
+            set_variable = { var = ygu_ai_objective value = 3 }
+            add_ideas = YGU_polaris_security_priority
+            add_to_variable = { var = yug_shadow_power value = 5 }
+            add_to_variable = { var = ygu_truth_gap value = 5 }
+            add_to_variable = { var = yug_polaris_autonomy value = 7 }
+            add_war_support = 0.03
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+YGU_settle_urals_compact = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_urals NOT = { has_country_flag = YGU_settlement_urals_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_urals_chosen
+        set_country_flag = YGU_settlement_urals_compact
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = ygu_regional_trust value = 6 }
+        add_to_variable = { var = ygu_integration_debt value = -4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_political_power = -10
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_urals_centralize = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_urals NOT = { has_country_flag = YGU_settlement_urals_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_urals_chosen
+        set_country_flag = YGU_settlement_urals_centralize
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = ygu_regional_trust value = -4 }
+        add_to_variable = { var = ygu_integration_debt value = 4 }
+        add_to_variable = { var = yug_resistance value = 2 }
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_urals_invest = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_urals NOT = { has_country_flag = YGU_settlement_urals_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_urals_chosen
+        set_country_flag = YGU_settlement_urals_invest
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = ygu_regional_trust value = 3 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -20
+        add_to_variable = { var = yug_integration_progress value = 1 }
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_siberia_compact = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_siberia NOT = { has_country_flag = YGU_settlement_siberia_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_siberia_chosen
+        set_country_flag = YGU_settlement_siberia_compact
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = ygu_regional_trust value = 6 }
+        add_to_variable = { var = ygu_integration_debt value = -4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_political_power = -10
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_siberia_centralize = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_siberia NOT = { has_country_flag = YGU_settlement_siberia_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_siberia_chosen
+        set_country_flag = YGU_settlement_siberia_centralize
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = ygu_regional_trust value = -4 }
+        add_to_variable = { var = ygu_integration_debt value = 4 }
+        add_to_variable = { var = yug_resistance value = 2 }
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_siberia_invest = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_siberia NOT = { has_country_flag = YGU_settlement_siberia_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_siberia_chosen
+        set_country_flag = YGU_settlement_siberia_invest
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = ygu_regional_trust value = 3 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -20
+        add_to_variable = { var = ygu_northern_reliability value = 4 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_volga_compact = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_volga NOT = { has_country_flag = YGU_settlement_volga_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_volga_chosen
+        set_country_flag = YGU_settlement_volga_compact
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = ygu_regional_trust value = 6 }
+        add_to_variable = { var = ygu_integration_debt value = -4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_political_power = -10
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_volga_centralize = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_volga NOT = { has_country_flag = YGU_settlement_volga_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_volga_chosen
+        set_country_flag = YGU_settlement_volga_centralize
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = ygu_regional_trust value = -4 }
+        add_to_variable = { var = ygu_integration_debt value = 4 }
+        add_to_variable = { var = yug_resistance value = 2 }
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_volga_invest = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_volga NOT = { has_country_flag = YGU_settlement_volga_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_volga_chosen
+        set_country_flag = YGU_settlement_volga_invest
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = ygu_regional_trust value = 3 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -20
+        add_to_variable = { var = yug_living_standards value = 3 }
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_northwest_compact = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_northwest NOT = { has_country_flag = YGU_settlement_northwest_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_northwest_chosen
+        set_country_flag = YGU_settlement_northwest_compact
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = ygu_regional_trust value = 6 }
+        add_to_variable = { var = ygu_integration_debt value = -4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_political_power = -10
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_northwest_centralize = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_northwest NOT = { has_country_flag = YGU_settlement_northwest_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_northwest_chosen
+        set_country_flag = YGU_settlement_northwest_centralize
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = ygu_regional_trust value = -4 }
+        add_to_variable = { var = ygu_integration_debt value = 4 }
+        add_to_variable = { var = yug_resistance value = 2 }
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_northwest_invest = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_northwest NOT = { has_country_flag = YGU_settlement_northwest_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_northwest_chosen
+        set_country_flag = YGU_settlement_northwest_invest
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = ygu_regional_trust value = 3 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -20
+        add_to_variable = { var = ygu_data_quality value = 4 }
+        add_to_variable = { var = ygu_regional_trust value = 2 }
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_far_east_compact = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_far_east NOT = { has_country_flag = YGU_settlement_far_east_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_far_east_chosen
+        set_country_flag = YGU_settlement_far_east_compact
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = ygu_regional_trust value = 6 }
+        add_to_variable = { var = ygu_integration_debt value = -4 }
+        add_to_variable = { var = yug_legitimacy value = 2 }
+        add_to_variable = { var = yug_resistance value = -2 }
+        add_to_variable = { var = yug_formal_power value = -1 }
+        add_political_power = -10
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_far_east_centralize = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_far_east NOT = { has_country_flag = YGU_settlement_far_east_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_far_east_chosen
+        set_country_flag = YGU_settlement_far_east_centralize
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_formal_power value = 3 }
+        add_to_variable = { var = ygu_regional_trust value = -4 }
+        add_to_variable = { var = ygu_integration_debt value = 4 }
+        add_to_variable = { var = yug_resistance value = 2 }
+        add_stability = 0.01
+    }
+    ai_will_do = { factor = 0 }
+}
+
+YGU_settle_far_east_invest = {
+    icon = GFX_decision_category_power_struggle
+    cost = 10
+    fire_only_once = yes
+    visible = { has_country_flag = YGU_gathered_far_east NOT = { has_country_flag = YGU_settlement_far_east_chosen } }
+    complete_effect = {
+        set_country_flag = YGU_settlement_far_east_chosen
+        set_country_flag = YGU_settlement_far_east_invest
+        add_to_variable = { var = ygu_chronicle_entries value = 1 }
+        add_to_variable = { var = yug_living_standards value = 2 }
+        add_to_variable = { var = ygu_regional_trust value = 3 }
+        add_to_variable = { var = ygu_integration_debt value = 2 }
+        add_to_variable = { var = yug_legitimacy value = 1 }
+        add_political_power = -20
+        add_to_variable = { var = ygu_northern_reliability value = 5 }
+        add_to_variable = { var = yug_resistance value = -1 }
+    }
+    ai_will_do = { factor = 0 }
+}
+
+}
+
+YGU_war_cabinet = {
+    YGU_war_mandate_civic = {
+        icon = GFX_decision_category_power_struggle
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_third_european_war_started } NOT = { has_country_flag = YGU_war_mandate_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_war_mandate_chosen
+            set_country_flag = YGU_mandate_civic
+            set_variable = { var = ygu_war_mandate value = 1 }
+            add_to_variable = { var = yug_legitimacy value = 6 }
+            add_to_variable = { var = yug_unification_fatigue value = 1 }
+            add_stability = 0.01
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_war_mandate_logistics = {
+        icon = GFX_decision_category_military_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_third_european_war_started } NOT = { has_country_flag = YGU_war_mandate_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_war_mandate_chosen
+            set_country_flag = YGU_mandate_logistics
+            set_variable = { var = ygu_war_mandate value = 2 }
+            add_timed_idea = { idea = YGU_great_march_logistics days = 365 }
+            add_to_variable = { var = ygu_northern_reliability value = 6 }
+            add_to_variable = { var = yug_unification_fatigue value = -3 }
+            add_to_variable = { var = yug_legitimacy value = 2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_war_mandate_rapid = {
+        icon = GFX_decision_category_military_operation
+        cost = 20
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_third_european_war_started } NOT = { has_country_flag = YGU_war_mandate_chosen } }
+        complete_effect = {
+            set_country_flag = YGU_war_mandate_chosen
+            set_country_flag = YGU_mandate_rapid
+            set_variable = { var = ygu_war_mandate value = 3 }
+            add_timed_idea = { idea = YGU_great_march_rapid days = 365 }
+            add_war_support = 0.04
+            add_to_variable = { var = ygu_truth_gap value = 5 }
+            add_to_variable = { var = yug_living_standards value = -3 }
+            add_to_variable = { var = yug_unification_fatigue value = 4 }
+            add_stability = -0.02
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+
+YGU_union_chronicle = {
+    YGU_chronicle_record_foundation = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 5
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_unification_confirmed NOT = { has_country_flag = YGU_chronicle_foundation_recorded } }
+        complete_effect = {
+            set_country_flag = YGU_chronicle_foundation_recorded
+            add_to_variable = { var = ygu_chronicle_entries value = 1 }
+            add_to_variable = { var = yug_legitimacy value = 1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_chronicle_record_settlement = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 5
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_integration_model_chosen NOT = { has_country_flag = YGU_chronicle_settlement_recorded } }
+        complete_effect = {
+            set_country_flag = YGU_chronicle_settlement_recorded
+            add_to_variable = { var = ygu_chronicle_entries value = 1 }
+            country_event = { id = YGU_systems.6 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_chronicle_record_crisis = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 5
+        fire_only_once = yes
+        visible = {
+            OR = { has_country_flag = YGU_truth_crisis_ever has_country_flag = YGU_northern_grid_crisis_ever has_country_flag = YGU_regional_trust_crisis_ever has_country_flag = YGU_polaris_objective_crisis_ever }
+            NOT = { has_country_flag = YGU_chronicle_crisis_recorded }
+        }
+        complete_effect = {
+            set_country_flag = YGU_chronicle_crisis_recorded
+            add_to_variable = { var = ygu_chronicle_entries value = 1 }
+            add_to_variable = { var = yug_legitimacy value = 1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_chronicle_record_march = {
+        icon = GFX_decision_category_rebuild_cities
+        cost = 5
+        fire_only_once = yes
+        visible = { has_country_flag = YGU_great_march_completed NOT = { has_country_flag = YGU_chronicle_march_recorded } }
+        complete_effect = {
+            set_country_flag = YGU_chronicle_march_recorded
+            add_to_variable = { var = ygu_chronicle_entries value = 2 }
+            add_to_variable = { var = yug_war_memory value = -2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

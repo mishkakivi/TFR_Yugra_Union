@@ -1,0 +1,49 @@
+add_namespace = YGU_succession
+
+# A second, short scene makes the accession choice matter mechanically as well as narratively.
+country_event = {
+ id = YGU_succession.1
+ title = YGU_succession.1.t
+ desc = YGU_succession.1.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = YGU_succession.1.a
+  ai_chance = { factor = 45 }
+  add_to_variable = { var = yug_legitimacy value = 5 }
+  add_to_variable = { var = yug_formal_power value = 5 }
+  add_to_variable = { var = yug_shadow_power value = -3 }
+  add_stability = 0.01
+  set_country_flag = YGU_succession_public_mandate
+ }
+ option = {
+  name = YGU_succession.1.b
+  ai_chance = { factor = 35 }
+  add_to_variable = { var = yug_legitimacy value = 2 }
+  add_to_variable = { var = yug_elite_loyalty value = 5 }
+  add_to_variable = { var = yug_shadow_power value = 2 }
+  add_political_power = 25
+  set_country_flag = YGU_succession_elite_pact
+ }
+ option = {
+  name = YGU_succession.1.c
+  trigger = { OR = { has_country_flag = YGU_flag_zolotov has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_putin has_country_flag = YGU_flag_medvedev } }
+  ai_chance = { factor = 20 }
+  add_to_variable = { var = yug_formal_power value = 4 }
+  add_to_variable = { var = yug_shadow_power value = 6 }
+  add_to_variable = { var = yug_legitimacy value = -3 }
+  add_war_support = 0.02
+  set_country_flag = YGU_succession_emergency_cabinet
+ }
+ option = {
+  name = YGU_succession.1.e
+  trigger = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } }
+  ai_chance = { factor = 25 }
+  add_to_variable = { var = yug_legitimacy value = 4 }
+  add_to_variable = { var = yug_resistance value = -4 }
+  add_to_variable = { var = yug_integration_progress value = 3 }
+  add_to_variable = { var = yug_unification_fatigue value = -2 }
+  add_stability = 0.01
+  set_country_flag = YGU_succession_regional_compact
+ }
+}

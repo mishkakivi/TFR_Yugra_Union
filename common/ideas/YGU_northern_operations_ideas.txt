@@ -1,0 +1,18 @@
+﻿ideas = {
+ country = {
+  YGU_northops_civilian_convoy = { picture = YGU_visual_local_services modifier = { stability_factor = 0.02 political_power_gain = 0.01 construction_speed = 0.02 } }
+  YGU_northops_field_supply = { picture = YGU_asset_05_refinery_02 modifier = { industrial_capacity_factory = 0.03 production_speed_buildings_factor = 0.04 stability_factor = -0.01 } }
+  YGU_northops_compressor_repair = { picture = YGU_asset_18_factory_04 modifier = { production_speed_buildings_factor = 0.02 construction_speed = 0.02 stability_factor = 0.01 } }
+  YGU_northops_output_surge = { picture = YGU_asset_01_oil_rig_02 modifier = { industrial_capacity_factory = 0.05 production_speed_buildings_factor = 0.04 construction_speed = -0.03 stability_factor = -0.02 consumer_goods_factor = 0.02 } }
+  YGU_northops_gas_capture = { picture = YGU_asset_05_refinery_02 modifier = { industrial_capacity_factory = 0.03 construction_speed = 0.02 political_power_gain = 0.01 stability_factor = 0.01 } }
+
+  YGU_northops_network_crisis = { picture = YGU_asset_43_warning_02 modifier = { industrial_capacity_factory = -0.04 production_speed_buildings_factor = -0.04 construction_speed = -0.03 stability_factor = -0.02 } }
+  YGU_northops_extraction_overdrive = { picture = YGU_asset_01_oil_rig_02 modifier = { industrial_capacity_factory = 0.03 production_speed_buildings_factor = 0.04 construction_speed = -0.04 consumer_goods_factor = 0.02 stability_factor = -0.02 } }
+  YGU_northops_integration_backlog = { picture = YGU_asset_43_warning_02 modifier = { construction_speed = -0.03 stability_factor = -0.02 political_power_gain = -0.02 } }
+  YGU_northops_stable_network = { picture = YGU_asset_08_arctic_snow_02 modifier = { construction_speed = 0.03 production_speed_buildings_factor = 0.02 stability_factor = 0.01 } }
+
+  YGU_march_forward_depots = { picture = YGU_asset_08_arctic_snow_02 modifier = { army_org_factor = 0.03 planning_speed = 0.03 supply_consumption_factor = -0.03 } }
+  YGU_march_railway_engineers = { picture = YGU_asset_18_factory_04 modifier = { construction_speed = 0.03 army_org_factor = 0.02 planning_speed = 0.03 } }
+  YGU_march_civilian_reserves = { picture = YGU_visual_local_services modifier = { stability_factor = 0.02 war_support_factor = -0.01 consumer_goods_factor = 0.01 } }
+ }
+}

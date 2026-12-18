@@ -1,0 +1,164 @@
+# 0.0.6.3.5 — шлюз цепочки Катарсиса TFR и 150-дневное окно для Югры.
+add_namespace = YGU_catharsis
+
+country_event = {
+    id = YGU_catharsis.1
+    is_triggered_only = yes
+    hidden = yes
+    trigger = { }
+    immediate = {
+        if = {
+            limit = {
+                YGU = {
+                    exists = yes
+                    is_ai = no
+                    has_country_flag = YGU_catharsis_moscow_window_started
+                    NOT = { has_country_flag = YGU_catharsis_moscow_window_done }
+                }
+            }
+            # TFR's Catharsis chain is paused only while the Moscow window is still active.
+            YGU = {
+                set_country_flag = YGU_catharsis_gate_waiting
+            }
+        }
+        else = {
+            if = {
+                limit = {
+                    YGU = {
+                        exists = yes
+                        is_ai = no
+                        has_country_flag = YGU_catharsis_moscow_window_started
+                        has_country_flag = YGU_catharsis_moscow_window_done
+                        has_country_flag = YGU_catharsis_targets_met
+                    }
+                }
+                set_global_flag = YGU_catharsis_moscow_and_caucasus_secured_global
+                country_event = { id = germany.323 }
+            }
+            else = {
+                if = {
+                    limit = {
+                        YGU = {
+                            exists = yes
+                            is_ai = no
+                            has_country_flag = YGU_catharsis_moscow_window_started
+                            has_country_flag = YGU_catharsis_moscow_window_done
+                            NOT = { has_country_flag = YGU_catharsis_targets_met }
+                            NOT = { has_country_flag = YGU_catharsis_fallback_after_eu_collapse }
+                        }
+                    }
+                    YGU = {
+                        set_country_flag = YGU_catharsis_gate_waiting
+                        country_event = { id = YGU_catharsis.3 }
+                    }
+                }
+                else = {
+                    if = {
+                        limit = { YGU = { exists = yes is_ai = no } }
+                        YGU = { set_country_flag = YGU_catharsis_fallback_after_eu_collapse }
+                    }
+                    # If Moscow was never taken, or the player selected the fallback, preserve TFR's original chain.
+                    country_event = { id = germany.323 }
+                }
+            }
+        }
+    }
+    option = { name = YGU_catharsis.1.a }
+}
+
+country_event = {
+    id = YGU_catharsis.2
+    is_triggered_only = yes
+    fire_only_once = yes
+    hidden = yes
+    trigger = { tag = YGU }
+    immediate = {
+        set_country_flag = YGU_catharsis_moscow_window_done
+        if = {
+            limit = {
+                219 = { is_controlled_by = YGU }
+                OR = {
+                    SOV = { exists = no }
+                    SOV = { has_capitulated = yes }
+                }
+                AND = {
+                    OR = { CHE = { exists = no } CHE = { is_subject_of = YGU } }
+                    OR = { DAG = { exists = no } DAG = { is_subject_of = YGU } }
+                    OR = { KBK = { exists = no } KBK = { is_subject_of = YGU } }
+                    OR = { NOA = { exists = no } NOA = { is_subject_of = YGU } }
+                    OR = { ABK = { exists = no } ABK = { is_subject_of = YGU } }
+                    OR = { KUB = { exists = no } KUB = { is_subject_of = YGU } }
+                }
+            }
+            set_country_flag = YGU_catharsis_targets_met
+            set_global_flag = YGU_catharsis_moscow_and_caucasus_secured_global
+            if = {
+                limit = { has_country_flag = YGU_catharsis_gate_waiting }
+                GER = { country_event = { id = YGU_catharsis.1 } }
+            }
+        }
+        else = {
+            # Do not trigger a player prompt or start the European chain until TFR itself reaches the gate.
+            if = {
+                limit = { has_country_flag = YGU_catharsis_gate_waiting }
+                country_event = { id = YGU_catharsis.3 }
+            }
+        }
+    }
+    option = { name = YGU_catharsis.2.a }
+}
+
+country_event = {
+    id = YGU_catharsis.3
+    title = YGU_catharsis.3.t
+    desc = YGU_catharsis.3.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { tag = YGU }
+    option = {
+        name = YGU_catharsis.3.a
+        ai_chance = { factor = 10 }
+        set_country_flag = YGU_catharsis_continue_holding
+        country_event = { id = YGU_catharsis.4 days = 1 }
+    }
+    option = {
+        name = YGU_catharsis.3.b
+        ai_chance = { factor = 90 }
+        set_country_flag = YGU_catharsis_fallback_after_eu_collapse
+        GER = { country_event = { id = YGU_catharsis.1 } }
+    }
+}
+
+country_event = {
+    id = YGU_catharsis.4
+    is_triggered_only = yes
+    hidden = yes
+    trigger = { tag = YGU }
+    immediate = {
+        if = {
+            limit = {
+                219 = { is_controlled_by = YGU }
+                OR = {
+                    SOV = { exists = no }
+                    SOV = { has_capitulated = yes }
+                }
+                AND = {
+                    OR = { CHE = { exists = no } CHE = { is_subject_of = YGU } }
+                    OR = { DAG = { exists = no } DAG = { is_subject_of = YGU } }
+                    OR = { KBK = { exists = no } KBK = { is_subject_of = YGU } }
+                    OR = { NOA = { exists = no } NOA = { is_subject_of = YGU } }
+                    OR = { ABK = { exists = no } ABK = { is_subject_of = YGU } }
+                    OR = { KUB = { exists = no } KUB = { is_subject_of = YGU } }
+                }
+            }
+            set_country_flag = YGU_catharsis_targets_met
+            set_global_flag = YGU_catharsis_moscow_and_caucasus_secured_global
+            GER = { country_event = { id = YGU_catharsis.1 } }
+        }
+        else = {
+            country_event = { id = YGU_catharsis.4 days = 15 }
+        }
+    }
+    option = { name = YGU_catharsis.4.a }
+}

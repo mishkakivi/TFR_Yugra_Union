@@ -1,0 +1,21 @@
+ideas = {
+    economy = {
+        law = yes
+        use_list_view = yes
+        YGU_emergency_economy = {
+            picture = laws_economic_business_as_usual
+            removal_cost = -1
+            level = 6
+            cancel_if_invalid = no
+            available = { always = yes }
+            allowed_to_remove = { always = yes }
+            modifier = {
+                business_value_factor = 0.08
+                consumer_goods_expected_value = 0.34
+                production_speed_arms_factory_factor = -0.05
+                industrial_development_monthly = 0.005
+                factory_energy_consumption = -0.05
+            }
+        }
+    }
+}

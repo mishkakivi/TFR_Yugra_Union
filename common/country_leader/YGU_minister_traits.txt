@@ -1,0 +1,432 @@
+﻿# YGU cabinet-minister traits. Slot architecture adapted from TGSR, effects authored for Yugra.
+leader_traits = {
+    YGU_trait_min_zolotov_head = {
+        random = no
+        political_power_gain = 0.05
+        stability_factor = 0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_zolotov_foreign = {
+        random = no
+        trade_opinion_factor = 0.08
+        improve_relations_maintain_cost_factor = -0.08
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_zolotov_economy = {
+        random = no
+        industrial_capacity_factory = 0.03
+        consumer_goods_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_zolotov_interior = {
+        random = no
+        stability_factor = 0.03
+        drift_defence_factor = 0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_zolotov_intelligence = {
+        random = no
+        political_power_gain = -0.02
+        stability_factor = 0.02
+        civilian_intel_to_others = 15
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_zolotov_theorist = {
+        random = no
+        army_defence_factor = 0.03
+        planning_speed = 0.02
+        stability_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_head = {
+        random = no
+        army_org_factor = 0.04
+        planning_speed = 0.03
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_foreign = {
+        random = no
+        trade_opinion_factor = 0.04
+        war_support_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_economy = {
+        random = no
+        production_speed_arms_factory_factor = 0.05
+        industrial_capacity_factory = 0.02
+        consumer_goods_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.15
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_intelligence = {
+        random = no
+        army_intel_to_others = 20
+        stability_factor = 0.01
+        political_power_gain = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_sever_theorist = {
+        random = no
+        army_attack_factor = 0.04
+        army_defence_factor = 0.04
+        planning_speed = 0.04
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_head = {
+        random = no
+        political_power_gain = 0.04
+        stability_factor = 0.03
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_foreign = {
+        random = no
+        trade_opinion_factor = 0.10
+        improve_relations_maintain_cost_factor = -0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_economy = {
+        random = no
+        construction_speed = 0.04
+        industrial_capacity_factory = 0.02
+        consumer_goods_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_intelligence = {
+        random = no
+        political_power_gain = 0.03
+        stability_factor = 0.01
+        drift_defence_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_mikhalkov_theorist = {
+        random = no
+        research_speed_factor = 0.03
+        political_power_gain = 0.02
+        stability_factor = 0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_head = {
+        random = no
+        political_power_gain = 0.05
+        stability_factor = 0.03
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_foreign = {
+        random = no
+        trade_opinion_factor = 0.10
+        improve_relations_maintain_cost_factor = -0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_economy = {
+        random = no
+        industrial_capacity_factory = 0.03
+        production_speed_buildings_factor = 0.02
+        consumer_goods_factor = 0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.20
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_intelligence = {
+        random = no
+        army_intel_to_others = 20
+        civilian_intel_to_others = 20
+        political_power_gain = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_putin_theorist = {
+        random = no
+        army_defence_factor = 0.03
+        planning_speed = 0.03
+        stability_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_head = {
+        random = no
+        political_power_gain = 0.04
+        war_support_factor = 0.04
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_foreign = {
+        random = no
+        trade_opinion_factor = 0.03
+        war_support_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_economy = {
+        random = no
+        production_speed_arms_factory_factor = 0.10
+        consumer_goods_factor = 0.02
+        stability_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_interior = {
+        random = no
+        drift_defence_factor = 0.20
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_intelligence = {
+        random = no
+        army_intel_to_others = 25
+        war_support_factor = 0.02
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_medvedev_theorist = {
+        random = no
+        army_attack_factor = 0.04
+        planning_speed = 0.03
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_head = {
+        random = no
+        political_power_gain = 0.04
+        stability_factor = 0.03
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_foreign = {
+        random = no
+        trade_opinion_factor = 0.10
+        improve_relations_maintain_cost_factor = -0.15
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_economy = {
+        random = no
+        industrial_capacity_factory = 0.02
+        consumer_goods_factor = -0.02
+        construction_speed = 0.03
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_interior = {
+        random = no
+        stability_factor = 0.03
+        drift_defence_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_intelligence = {
+        random = no
+        political_power_gain = 0.04
+        stability_factor = 0.01
+        civilian_intel_to_others = 10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_navalny_theorist = {
+        random = no
+        research_speed_factor = 0.03
+        stability_factor = 0.02
+        war_support_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_head = {
+        random = no
+        political_power_gain = 0.03
+        industrial_capacity_factory = 0.03
+        stability_factor = 0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_foreign = {
+        random = no
+        trade_opinion_factor = 0.12
+        improve_relations_maintain_cost_factor = -0.08
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_economy = {
+        random = no
+        industrial_capacity_factory = 0.05
+        production_speed_arms_factory_factor = 0.04
+        consumer_goods_factor = 0.03
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_interior = {
+        random = no
+        stability_factor = 0.01
+        drift_defence_factor = 0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_intelligence = {
+        random = no
+        civilian_intel_to_others = 20
+        political_power_gain = -0.02
+        consumer_goods_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_assets_theorist = {
+        random = no
+        construction_speed = 0.04
+        stability_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_head = {
+        random = no
+        political_power_gain = 0.03
+        stability_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_foreign = {
+        random = no
+        trade_opinion_factor = 0.10
+        improve_relations_maintain_cost_factor = -0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_economy = {
+        random = no
+        production_speed_buildings_factor = 0.05
+        construction_speed = 0.04
+        consumer_goods_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_interior = {
+        random = no
+        stability_factor = 0.03
+        drift_defence_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_intelligence = {
+        random = no
+        political_power_gain = 0.02
+        stability_factor = 0.02
+        civilian_intel_to_others = 10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_enterprise_theorist = {
+        random = no
+        production_factory_efficiency_gain_factor = 0.05
+        research_speed_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_head = {
+        random = no
+        political_power_gain = 0.05
+        stability_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_foreign = {
+        random = no
+        trade_opinion_factor = 0.05
+        improve_relations_maintain_cost_factor = -0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_economy = {
+        random = no
+        industrial_capacity_factory = 0.04
+        production_speed_buildings_factor = 0.03
+        consumer_goods_factor = 0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.15
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_intelligence = {
+        random = no
+        political_power_gain = -0.01
+        stability_factor = 0.01
+        army_intel_to_others = 15
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_directorate_theorist = {
+        random = no
+        army_org_factor = 0.02
+        planning_speed = 0.02
+        stability_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_head = {
+        random = no
+        political_power_gain = 0.04
+        research_speed_factor = 0.02
+        stability_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_foreign = {
+        random = no
+        trade_opinion_factor = 0.08
+        improve_relations_maintain_cost_factor = -0.10
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_economy = {
+        random = no
+        industrial_capacity_factory = 0.03
+        production_speed_buildings_factor = 0.03
+        research_speed_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_intelligence = {
+        random = no
+        army_intel_to_others = 25
+        civilian_intel_to_others = 25
+        political_power_gain = -0.02
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_polaris_theorist = {
+        random = no
+        research_speed_factor = 0.05
+        planning_speed = 0.02
+        consumer_goods_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_head = {
+        random = no
+        political_power_gain = 0.03
+        stability_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_foreign = {
+        random = no
+        trade_opinion_factor = 0.05
+        improve_relations_maintain_cost_factor = -0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_economy = {
+        random = no
+        industrial_capacity_factory = 0.02
+        construction_speed = 0.02
+        consumer_goods_factor = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_interior = {
+        random = no
+        stability_factor = 0.02
+        drift_defence_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_intelligence = {
+        random = no
+        army_intel_to_others = 15
+        political_power_gain = -0.01
+        ai_will_do = { factor = 1 }
+    }
+    YGU_trait_min_reserve_theorist = {
+        random = no
+        research_speed_factor = 0.02
+        planning_speed = 0.02
+        ai_will_do = { factor = 1 }
+    }
+}

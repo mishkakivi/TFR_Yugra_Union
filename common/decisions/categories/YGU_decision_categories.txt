@@ -1,0 +1,501 @@
+﻿# 0.0.6.3.7.5: категории решений Югорской унии, вынесенные в стандартную папку HOI4/TFR.
+
+YGU_assets_owner_policies = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_corporate_assets_route }
+}
+
+YGU_chronicle = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_opening_complete
+    }
+}
+
+YGU_corporate_governance = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_corporate_route_chosen }
+}
+
+YGU_corporate_polaris_governance = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = {
+        tag = YGU
+      has_country_flag = YGU_polaris_corporate_intro_seen
+      NOT = { has_country_flag = YGU_polaris_corporate_technical_only }
+     }
+}
+
+YGU_directorate_board_policies = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_corporate_directorate_route }
+}
+
+YGU_documentary_life = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_opening_complete
+    }
+}
+
+YGU_energy_policy = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_reconstruction_program_unlocked
+    }
+}
+
+YGU_enterprise_state_policies = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_corporate_enterprise_route }
+}
+
+YGU_eurasian_system = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+    }
+}
+
+YGU_european_settlement = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_postwar_policy_decided }
+}
+
+YGU_flag_archive_category = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_post_defeat_spawned NOT = { has_country_flag = YGU_flag_archive_easter_egg_seen } }
+}
+
+YGU_gathering_lands = {
+    scripted_gui = YGU_post_russia_map_gui
+    visible_when_empty = yes
+    icon = GFX_decision_category_military_operation
+    priority = 10
+    visible = {
+        tag = YGU
+        NOT = { has_country_flag = YGU_flag_sever }
+        has_country_flag = YGU_unification_claim
+        has_country_flag = YGU_unification_method_diplomatic
+        OR = {
+            NOT = { has_country_flag = YGU_gathered_urals }
+            NOT = { has_country_flag = YGU_gathered_siberia }
+            NOT = { has_country_flag = YGU_gathered_volga }
+            NOT = { has_country_flag = YGU_gathered_northwest }
+            NOT = { has_country_flag = YGU_gathered_far_east }
+        }
+    }
+}
+
+YGU_internal_affairs = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_leader_route_locked
+        has_completed_focus = YGU_formal_authority
+    }
+}
+
+YGU_mikhalkov_balance_decisions = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_power_balance = { id = YGU_mikhalkov_balance } }
+}
+
+YGU_mikhalkov_ideology_decisions = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_power_balance = { id = YGU_mikhalkov_ideology_balance } }
+}
+
+YGU_national_condition = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_reconstruction_program_unlocked
+    }
+}
+
+YGU_navalny_balance_decisions = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_power_balance = { id = YGU_navalny_balance } }
+}
+
+YGU_northern_chronicle = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_northern_infrastructure_unlocked
+    }
+}
+
+YGU_northern_infrastructure = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_country_flag = YGU_northern_infrastructure_unlocked }
+}
+
+YGU_opposition_management = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU OR = { has_country_flag = YGU_mikhalkov_opposition_active has_country_flag = YGU_navalny_opposition_active } }
+}
+
+YGU_post_catharsis = {
+    icon = GFX_decision_category_military_operation
+    priority = 10
+    visible = {
+        tag = YGU
+            has_global_flag = GER_mass_catharsis_event_global
+            has_country_flag = YGU_unification_confirmed
+        }
+}
+
+YGU_post_russia_relations = {
+    scripted_gui = YGU_post_russia_map_gui
+    visible_when_empty = yes
+    icon = GFX_decision_category_military_operation
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_claim
+        has_country_flag = YGU_unification_method_chosen
+        OR = {
+            has_global_flag = SOV_nato_second_nato_war_victory_global
+            has_country_flag = YGU_post_defeat_spawned
+        }
+    }
+}
+
+YGU_public_voice = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_opening_complete
+        has_country_flag = YGU_leader_route_locked
+    }
+}
+
+YGU_putin_balance_decisions = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_power_balance = { id = YGU_putin_balance } }
+}
+
+YGU_regional_reports_01 = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_northern_infrastructure_unlocked
+    }
+}
+
+YGU_reunification = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_claim
+    }
+}
+
+YGU_sever_identity_category = {
+    icon = GFX_decision_category_power_struggle
+    priority = 10
+    visible = {
+        tag = YGU has_country_flag = YGU_flag_sever NOT = { has_country_flag = YGU_sever_identity_revealed } NOT = { has_country_flag = YGU_sever_identity_kept } }
+}
+
+YGU_sever_reunification = {
+    scripted_gui = YGU_post_russia_map_gui
+    visible_when_empty = yes
+    icon = GFX_decision_category_military_operation
+    priority = 10
+    visible = {
+        tag = YGU
+        OR = { has_country_flag = YGU_sever_negotiated_reunification has_country_flag = YGU_sever_military_reunification }
+        NOT = { has_country_flag = YGU_unification_confirmed }
+    }
+}
+
+YGU_sobyanin_corporate_factions = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 10
+    visible = { tag = YGU has_country_flag = YGU_corporate_enterprise_route }
+}
+
+YGU_war_refugee_archive = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 10
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_opening_complete
+    }
+}
+
+# New decision groups: practical state-building and northern logistics.
+YGU_civic_reconstruction = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_reconstruction_program_unlocked
+    }
+}
+
+YGU_northern_development = {
+    icon = GFX_decision_category_economic_gas_wars
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_northern_infrastructure_unlocked
+    }
+}
+
+YGU_state_capacity = {
+    icon = GFX_decision_category_power_struggle
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_leader_route_locked
+        has_completed_focus = YGU_administrative_network
+    }
+}
+
+
+
+YGU_post_russia_statebuilding = {
+    icon = GFX_decision_category_power_struggle
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+    }
+}
+
+YGU_public_safety_and_extremism = {
+    icon = GFX_decision_category_power_struggle
+    priority = 12
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_reconstruction_program_unlocked
+        has_country_flag = YGU_leader_route_locked
+    }
+}
+
+
+YGU_postwar_reconstruction_decisions = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_reconstruction_program_unlocked }
+}
+
+
+YGU_polaris_recovery_and_integrity = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_polaris_recovery_tools_unlocked }
+}
+
+
+# Available only after the Union has completed internal reunification and the European campaign focus.
+YGU_european_campaign_decisions = {
+    icon = GFX_decision_category_military_operation
+    priority = 15
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+        has_country_flag = YGU_european_campaign
+        NOT = { has_country_flag = YGU_third_european_war_started }
+    }
+}
+
+
+YGU_scripted_unification_campaign = {
+    icon = GFX_decision_category_military_operation
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_unification_claim has_country_flag = YGU_unification_method_military }
+}
+
+# Leader-specific narrative council. Appears after a political route has been locked.
+YGU_leader_dossier_category = {
+    icon = GFX_decision_category_power_struggle
+    priority = 12
+    visible = { tag = YGU has_country_flag = YGU_leader_route_locked }
+}
+
+
+
+# Shown after the reunification focus has issued the formal claim; methods are selected here before opening integration or military fronts.
+YGU_reunification_strategy = {
+    icon = GFX_decision_category_military_operation
+    scripted_gui = YGU_post_russia_map_gui
+    visible_when_empty = yes
+    priority = 14
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_claim
+        OR = { has_country_flag = YGU_six_paths_unlocked has_country_flag = YGU_leader_route_locked }
+        NOT = { has_country_flag = YGU_unification_confirmed }
+        NOT = { has_country_flag = YGU_flag_sever }
+        NOT = { has_country_flag = YGU_unification_method_chosen }
+    }
+}
+
+# 0.0.6.3.7.9.7 — illustrated regional projects and campaign epilogue.
+YGU_regional_development = {
+    icon = GFX_YGU_category_regions
+    priority = 12
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_northern_infrastructure_unlocked
+        has_country_flag = YGU_regional_specialisms_applied
+    }
+}
+
+YGU_campaign_epilogue = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 5
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_postwar_victory_chain_complete
+        has_country_flag = YGU_postwar_decisive_victory
+    }
+}
+
+# 0.0.6.3.7.9.8 — route-specific national programme, unlocked only after the founding government is established.
+YGU_leader_signature_program = {
+    icon = GFX_YGU_category_leader_program
+    priority = 14
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_regional_specialisms_applied
+        has_country_flag = YGU_leader_route_locked
+        NOT = { has_country_flag = YGU_leader_signature_program_completed }
+        OR = {
+            has_country_flag = YGU_flag_zolotov
+            has_country_flag = YGU_flag_sever
+            has_country_flag = YGU_flag_mikhalkov
+            has_country_flag = YGU_flag_putin
+            has_country_flag = YGU_flag_medvedev
+            has_country_flag = YGU_flag_navalny
+            has_country_flag = YGU_corporate_assets_route
+            has_country_flag = YGU_corporate_enterprise_route
+            has_country_flag = YGU_corporate_directorate_route
+            has_country_flag = YGU_flag_polaris
+        }
+    }
+}
+
+
+# 0.0.6.3.8.0.5 — player-facing opening choice, visible immediately after Yugra forms.
+YGU_first_100_days = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 18
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_post_defeat_spawned
+        NOT = { has_country_flag = YGU_opening_priority_chosen }
+    }
+}
+
+
+# 0.0.6.3.8.0.6 — political contest for the founding mandate.
+YGU_political_struggle = {
+    icon = GFX_decision_category_power_struggle
+    priority = 19
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_political_contest_active
+    }
+}
+
+# Putin and Medvedev are not founding candidates. Their paths open only after reunification.
+YGU_special_restoration_paths = {
+    icon = GFX_decision_category_power_struggle
+    priority = 20
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_unification_confirmed
+        has_country_flag = YGU_leader_route_locked
+        NOT = { has_country_flag = YGU_flag_putin }
+        NOT = { has_country_flag = YGU_flag_medvedev }
+        NOT = { has_country_flag = YGU_putin_special_path_started }
+        NOT = { has_country_flag = YGU_medvedev_special_path_started }
+        OR = {
+            NOT = { has_country_flag = YGU_putin_special_path_closed }
+            NOT = { has_country_flag = YGU_medvedev_special_path_closed }
+        }
+    }
+}
+
+
+# Temporary campaigning category appears only after the Mikhalkov-Sever pact has produced an interim government.
+YGU_early_election_campaign = {
+    icon = GFX_decision_category_power_struggle
+    priority = 21
+    visible_when_empty = yes
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_early_elections_active
+        NOT = { has_country_flag = YGU_early_elections_resolved }
+    }
+}
+
+
+# 0.0.6.3.8.0.8 — two limited coalition agreements and their delayed policy reviews.
+YGU_government_coalition = {
+    icon = GFX_decision_category_power_struggle
+    priority = 22
+    visible_when_empty = yes
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_coalition_negotiations_open
+        NOT = { has_country_flag = YGU_coalition_phase_completed }
+    }
+}
+
+
+# Temporary legislative window: closes when the 60-day assembly vote arrives.
+YGU_regional_assembly = {
+    icon = GFX_decision_category_power_struggle
+    priority = 11
+    visible = {
+        tag = YGU
+        has_country_flag = YGU_parliament_session_open
+    }
+}
+
+
+YGU_founding_recovery = {
+    icon = GFX_decision_category_rebuild_cities
+    priority = 5
+    visible = { tag = YGU has_country_flag = YGU_post_defeat_spawned }
+}

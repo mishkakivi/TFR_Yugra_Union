@@ -1,0 +1,182 @@
+﻿# 0.0.6.3.8.1.0 — first-war briefing, reusable operations, conditional supply crisis.
+add_namespace = YGU_campaign_command
+
+country_event = {
+    id = YGU_campaign_command.1
+    title = YGU_campaign_command.1.t
+    desc = YGU_campaign_command.1.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    option = {
+        name = YGU_campaign_command.1.a
+        add_to_variable = { var = ygu_northern_reliability value = 8 }
+        add_to_variable = { var = yug_living_standards value = 1 }
+        add_to_variable = { var = yug_unification_fatigue value = -2 }
+        add_timed_idea = { idea = YGU_campaign_supply_corridor days = 120 }
+        if = { limit = { has_country_flag = YGU_supply_model_rail } add_to_variable = { var = ygu_northern_reliability value = 3 } }
+        if = { limit = { has_country_flag = YGU_supply_model_civilian } add_to_variable = { var = yug_living_standards value = 1 } }
+        if = { limit = { has_country_flag = YGU_flag_mikhalkov } add_to_variable = { var = yug_legitimacy value = 2 } add_to_variable = { var = yug_elite_loyalty value = -1 } }
+        if = { limit = { has_country_flag = YGU_flag_navalny } add_to_variable = { var = yug_legitimacy value = 2 } }
+        if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = ygu_data_quality value = 3 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_supply
+    }
+    option = {
+        name = YGU_campaign_command.1.b
+        add_to_variable = { var = ygu_northern_reliability value = -4 }
+        add_to_variable = { var = yug_living_standards value = -3 }
+        add_to_variable = { var = yug_shadow_power value = 2 }
+        add_to_variable = { var = yug_war_memory value = 2 }
+        add_timed_idea = { idea = YGU_campaign_emergency_requisition days = 120 }
+        if = { limit = { has_country_flag = YGU_supply_model_industry } add_to_variable = { var = ygu_extraction_pressure value = 3 } }
+        if = { limit = { OR = { has_country_flag = YGU_flag_sever has_country_flag = YGU_flag_medvedev } } add_war_support = 0.02 add_to_variable = { var = yug_unification_fatigue value = 1 } }
+        if = { limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } } add_to_variable = { var = yug_legitimacy value = -2 } }
+        if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = ygu_data_quality value = -3 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_supply
+    }
+}
+
+country_event = {
+    id = YGU_campaign_command.2
+    title = YGU_campaign_command.2.t
+    desc = YGU_campaign_command.2.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = YGU_campaign_command.2.a
+        add_timed_idea = { idea = YGU_campaign_rapid_tempo days = 90 }
+        add_war_support = 0.03
+        add_to_variable = { var = yug_unification_fatigue value = 3 }
+        add_to_variable = { var = ygu_northern_reliability value = -5 }
+        army_experience = 5
+        if = { limit = { has_country_flag = YGU_mandate_rapid } add_war_support = 0.02 add_to_variable = { var = yug_unification_fatigue value = 1 } }
+        if = { limit = { has_country_flag = YGU_supply_model_industry } add_to_variable = { var = ygu_extraction_pressure value = 2 } }
+        if = { limit = { has_country_flag = YGU_flag_sever } army_experience = 4 add_to_variable = { var = yug_unification_fatigue value = 1 } }
+        if = { limit = { has_country_flag = YGU_flag_medvedev } add_war_support = 0.02 add_to_variable = { var = yug_war_memory value = 2 } }
+        if = { limit = { has_country_flag = YGU_flag_mikhalkov } add_to_variable = { var = yug_legitimacy value = -2 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_tempo
+    }
+    option = {
+        name = YGU_campaign_command.2.b
+        add_timed_idea = { idea = YGU_campaign_consolidation days = 120 }
+        add_to_variable = { var = ygu_northern_reliability value = 4 }
+        add_to_variable = { var = yug_unification_fatigue value = -2 }
+        add_stability = 0.01
+        if = { limit = { has_country_flag = YGU_mandate_civic } add_to_variable = { var = yug_legitimacy value = 2 } }
+        if = { limit = { has_country_flag = YGU_supply_model_rail } add_to_variable = { var = ygu_northern_reliability value = 2 } }
+        if = { limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } } add_to_variable = { var = yug_legitimacy value = 1 } add_to_variable = { var = yug_living_standards value = 1 } }
+        if = { limit = { has_country_flag = YGU_flag_putin } add_to_variable = { var = yug_shadow_power value = 1 } add_to_variable = { var = yug_legitimacy value = 1 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_tempo
+    }
+}
+
+country_event = {
+    id = YGU_campaign_command.3
+    title = YGU_campaign_command.3.t
+    desc = YGU_campaign_command.3.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = YGU_campaign_command.3.a
+        add_timed_idea = { idea = YGU_campaign_rotation days = 120 }
+        army_experience = 8
+        add_to_variable = { var = yug_unification_fatigue value = -2 }
+        add_to_variable = { var = ygu_northern_reliability value = 2 }
+        add_stability = 0.01
+        if = { limit = { has_country_flag = YGU_supply_model_civilian } add_to_variable = { var = yug_living_standards value = 1 } }
+        if = { limit = { has_country_flag = YGU_flag_sever } army_experience = 4 }
+        if = { limit = { OR = { has_country_flag = YGU_flag_mikhalkov has_country_flag = YGU_flag_navalny } } add_to_variable = { var = yug_legitimacy value = 1 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_rotation
+    }
+    option = {
+        name = YGU_campaign_command.3.b
+        add_timed_idea = { idea = YGU_campaign_hold_front days = 90 }
+        add_war_support = 0.03
+        add_to_variable = { var = yug_unification_fatigue value = 2 }
+        add_to_variable = { var = yug_living_standards value = -1 }
+        if = { limit = { has_country_flag = YGU_mandate_rapid } add_war_support = 0.02 }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_operation_rotation
+    }
+}
+
+# Fired by the monthly controller when the northern network falls into a serious crisis during the Great March.
+country_event = {
+    id = YGU_campaign_command.4
+    title = YGU_campaign_command.4.t
+    desc = YGU_campaign_command.4.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = YGU_campaign_command.4.a
+        add_political_power = -20
+        add_to_variable = { var = ygu_northern_reliability value = 12 }
+        add_to_variable = { var = yug_living_standards value = 1 }
+        add_to_variable = { var = yug_unification_fatigue value = -1 }
+        add_timed_idea = { idea = YGU_campaign_supply_corridor days = 90 }
+        if = { limit = { has_country_flag = YGU_supply_model_rail } add_to_variable = { var = ygu_northern_reliability value = 4 } }
+        if = { limit = { has_country_flag = YGU_supply_model_industry } add_to_variable = { var = ygu_extraction_pressure value = 2 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_supply_crisis_active
+    }
+    option = {
+        name = YGU_campaign_command.4.b
+        add_to_variable = { var = ygu_northern_reliability value = -5 }
+        add_to_variable = { var = yug_living_standards value = -3 }
+        add_to_variable = { var = yug_war_memory value = 3 }
+        add_war_support = 0.03
+        add_timed_idea = { idea = YGU_campaign_emergency_requisition days = 120 }
+        if = { limit = { has_country_flag = YGU_supply_model_civilian } add_to_variable = { var = yug_living_standards value = -1 } add_stability = -0.01 }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 2 }
+        clr_country_flag = YGU_campaign_operation_active
+        clr_country_flag = YGU_campaign_supply_crisis_active
+    }
+}
+
+# The first operational directive is scheduled by the Great March start decision.
+country_event = {
+    id = YGU_campaign_command.5
+    title = YGU_campaign_command.5.t
+    desc = YGU_campaign_command.5.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = YGU_campaign_command.5.a
+        add_timed_idea = { idea = YGU_campaign_opening_tempo days = 120 }
+        add_war_support = 0.03
+        add_to_variable = { var = yug_unification_fatigue value = 3 }
+        add_to_variable = { var = ygu_northern_reliability value = -3 }
+        if = { limit = { has_country_flag = YGU_mandate_rapid } army_experience = 5 add_war_support = 0.02 }
+        if = { limit = { has_country_flag = YGU_supply_model_industry } add_to_variable = { var = ygu_extraction_pressure value = 2 } }
+        if = { limit = { has_country_flag = YGU_supply_model_rail } add_to_variable = { var = ygu_northern_reliability value = 2 } }
+        if = { limit = { has_country_flag = YGU_flag_sever } army_experience = 4 }
+        if = { limit = { has_country_flag = YGU_flag_medvedev } add_war_support = 0.02 add_to_variable = { var = yug_unification_fatigue value = 1 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 1 }
+        clr_country_flag = YGU_campaign_opening_briefing_pending
+    }
+    option = {
+        name = YGU_campaign_command.5.b
+        add_timed_idea = { idea = YGU_campaign_opening_coordination days = 120 }
+        add_to_variable = { var = ygu_northern_reliability value = 5 }
+        add_to_variable = { var = yug_unification_fatigue value = -1 }
+        add_stability = 0.01
+        if = { limit = { has_country_flag = YGU_mandate_civic } add_to_variable = { var = yug_legitimacy value = 2 } }
+        if = { limit = { has_country_flag = YGU_supply_model_rail } add_to_variable = { var = ygu_northern_reliability value = 3 } }
+        if = { limit = { has_country_flag = YGU_supply_model_civilian } add_to_variable = { var = yug_living_standards value = 2 } }
+        if = { limit = { has_country_flag = YGU_flag_mikhalkov } add_to_variable = { var = yug_legitimacy value = 1 } }
+        if = { limit = { has_country_flag = YGU_flag_polaris } add_to_variable = { var = ygu_data_quality value = 3 } }
+        set_variable = { var = ygu_campaign_operation_cooldown value = 1 }
+        clr_country_flag = YGU_campaign_opening_briefing_pending
+    }
+}

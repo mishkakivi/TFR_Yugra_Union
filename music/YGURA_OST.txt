@@ -1,0 +1,50 @@
+music_station = "YGURA_OST"
+music = {
+    song = "YGU_OST_Northern_Grid"
+    chance = { modifier = { factor = 1 } }
+}
+music = {
+    song = "YGU_OST_Oil_and_Snow"
+    chance = { modifier = { factor = 1 } }
+}
+music = {
+    song = "YGU_OST_The_Long_Road"
+    chance = { modifier = { factor = 1 } }
+}
+music = {
+    song = "YGU_OST_Empty_Offices"
+    chance = { modifier = { factor = 1 } }
+}
+music = {
+    song = "YGU_OST_The_Cost_of_Unity"
+    chance = { modifier = { factor = 1 } }
+}
+music = {
+    song = "YGU_OST_White_Night"
+    chance = { modifier = { factor = 1 } }
+}
+
+music = {
+    song = "YGU_OST_The_Convoy_Does_Not_Stop"
+    chance = { modifier = { factor = 1 } }
+}
+
+music = {
+    song = "YGU_OST_Compressor_Station_03"
+    chance = { modifier = { factor = 1 } }
+}
+
+music = {
+    song = "YGU_OST_The_Paper_Border"
+    chance = { modifier = { factor = 1 } }
+}
+
+music = {
+    song = "YGU_OST_Shift_Change_at_Dawn"
+    chance = { modifier = { factor = 1 } }
+}
+
+music = {
+    song = "YGU_OST_The_Last_Rollcall"
+    chance = { modifier = { factor = 1 } }
+}

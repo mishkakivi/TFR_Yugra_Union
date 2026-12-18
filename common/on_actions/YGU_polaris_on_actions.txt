@@ -1,0 +1,15 @@
+# POLARIS bootstrap: the storyline starts only after the player completes its first focus.
+# No automatic monthly event; the route is optional and Mikhalkov-gated in the focus tree.
+on_actions = {
+ on_monthly = {
+  effect = {
+   if = {
+    limit = { tag = YGU NOT = { has_country_flag = yug_polaris_initialized } }
+    set_variable = { var = yug_polaris_trust value = 50 }
+    set_variable = { var = yug_polaris_autonomy value = 10 }
+    set_variable = { var = yug_polaris_development value = 0 }
+    set_country_flag = yug_polaris_initialized
+   }
+  }
+ }
+}

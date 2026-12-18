@@ -1,0 +1,382 @@
+# 0.0.6.3.7.9.5 — региональные договоры теперь реально присоединяют доступные государства-преемники.
+YGU_gathering_lands = {
+ YGU_gather_urals = {
+  icon = GFX_decision_category_power_struggle
+  cost = 30
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_urals_selected
+    } has_country_flag = YGU_unification_method_diplomatic NOT = { has_country_flag = YGU_gathered_urals } }
+  available = {
+   AND = {
+    KOM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    OVO = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_urals = yes
+   set_country_flag = YGU_gathered_urals
+   add_to_variable = { var = yug_integration_progress value = 7 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_resistance value = -3 }
+   add_to_variable = { var = yug_unification_fatigue value = 2 }
+   if = { limit = { has_country_flag = YGU_breakthrough_initialized } add_to_variable = { var = ygu_regional_trust value = -3 } add_to_variable = { var = ygu_integration_debt value = 5 } }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_gather_siberia = {
+  icon = GFX_decision_category_power_struggle
+  cost = 30
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_siberia_selected
+    } has_country_flag = YGU_unification_method_diplomatic NOT = { has_country_flag = YGU_gathered_siberia } }
+  available = {
+   AND = {
+    ALT = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KHA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    YAM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    TAY = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    NEN = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_siberia = yes
+   set_country_flag = YGU_gathered_siberia
+   add_to_variable = { var = yug_integration_progress value = 8 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+   add_to_variable = { var = yug_resistance value = -2 }
+   add_to_variable = { var = yug_unification_fatigue value = 2 }
+   if = { limit = { has_country_flag = YGU_breakthrough_initialized } add_to_variable = { var = ygu_regional_trust value = -4 } add_to_variable = { var = ygu_integration_debt value = 5 } }
+   add_to_variable = { var = yug_war_memory value = 1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_gather_volga = {
+  icon = GFX_decision_category_power_struggle
+  cost = 30
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_volga_selected
+    } has_country_flag = YGU_unification_method_diplomatic NOT = { has_country_flag = YGU_gathered_volga } }
+  available = {
+   AND = {
+    DON = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KUB = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KAL = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    TAT = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    BSK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CHU = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    UDM = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    MEL = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    VGE = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_volga = yes
+   set_country_flag = YGU_gathered_volga
+   add_to_variable = { var = yug_integration_progress value = 6 }
+   add_to_variable = { var = yug_legitimacy value = 2 }
+   add_to_variable = { var = yug_resistance value = -4 }
+   add_to_variable = { var = yug_unification_fatigue value = 1 }
+   if = { limit = { has_country_flag = YGU_breakthrough_initialized } add_to_variable = { var = ygu_regional_trust value = -3 } add_to_variable = { var = ygu_integration_debt value = 5 } }
+   add_to_variable = { var = yug_living_standards value = -1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_gather_northwest = {
+  icon = GFX_decision_category_power_struggle
+  cost = 30
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_northwest_selected
+    } has_country_flag = YGU_unification_method_diplomatic NOT = { has_country_flag = YGU_gathered_northwest } }
+  available = {
+   AND = {
+    NOV = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    KAR = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CRI = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    NFJ = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_northwest = yes
+   set_country_flag = YGU_gathered_northwest
+   add_to_variable = { var = yug_integration_progress value = 5 }
+   add_to_variable = { var = yug_legitimacy value = 3 }
+   add_to_variable = { var = yug_resistance value = -2 }
+   add_to_variable = { var = yug_unification_fatigue value = 1 }
+   if = { limit = { has_country_flag = YGU_breakthrough_initialized } add_to_variable = { var = ygu_regional_trust value = -3 } add_to_variable = { var = ygu_integration_debt value = 5 } }
+   add_to_variable = { var = yug_elite_loyalty value = 1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ YGU_gather_far_east = {
+  icon = GFX_decision_category_power_struggle
+  cost = 30
+  fire_only_once = yes
+  visible = {
+    OR = {
+        NOT = { has_country_flag = YGU_postrussia_map_filter_active }
+        has_country_flag = YGU_map_region_far_east_selected
+    } has_country_flag = YGU_unification_method_diplomatic NOT = { has_country_flag = YGU_gathered_far_east } }
+  available = {
+   AND = {
+    BYA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    YAK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    VLA = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    FER = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+    CKK = {
+        OR = {
+            exists = no
+            AND = {
+                exists = yes
+                NOT = { has_war_with = YGU }
+                is_subject_of = YGU
+            }
+        }
+    }
+   }
+  }
+  complete_effect = {
+   YGU_integrate_region_far_east = yes
+   set_country_flag = YGU_gathered_far_east
+   add_to_variable = { var = yug_integration_progress value = 7 }
+   add_to_variable = { var = yug_legitimacy value = 1 }
+   add_to_variable = { var = yug_resistance value = -2 }
+   add_to_variable = { var = yug_unification_fatigue value = 2 }
+   if = { limit = { has_country_flag = YGU_breakthrough_initialized } add_to_variable = { var = ygu_regional_trust value = -4 } add_to_variable = { var = ygu_integration_debt value = 5 } }
+   add_to_variable = { var = yug_living_standards value = -1 }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+}

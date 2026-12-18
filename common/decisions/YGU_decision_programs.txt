@@ -1,0 +1,147 @@
+# 0.0.6.3.8.1.5 — multi-stage policy decisions inspired by TGSR's project-board design.
+# These decisions use existing Yugra state variables and do not add new GUI assets.
+
+YGU_governance_programs = {
+    YGU_launch_contract_audit = {
+        icon = GFX_YGU_decision_transparent_contracts
+        cost = 30
+        days_re_enable = 400
+        visible = {
+            has_country_flag = YGU_post_defeat_spawned
+            has_country_flag = YGU_leader_route_locked
+            has_country_flag = YGU_breakthrough_initialized
+            NOT = { has_country_flag = YGU_contract_audit_active }
+        }
+        complete_effect = {
+            clr_country_flag = YGU_contract_audit_publish_task
+            clr_country_flag = YGU_contract_audit_inspect_task
+            clr_country_flag = YGU_contract_audit_settlement_task
+            set_country_flag = YGU_contract_audit_active
+            country_event = { id = YGU_decision_programs.1 }
+            country_event = { id = YGU_decision_programs.2 days = 90 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_audit_publish_register = {
+        icon = GFX_YGU_decision_transparent_contracts
+        cost = 15
+        days_re_enable = 400
+        visible = {
+            has_country_flag = YGU_contract_audit_active
+            NOT = { has_country_flag = YGU_contract_audit_publish_task }
+        }
+        complete_effect = {
+            set_country_flag = YGU_contract_audit_publish_task
+            add_to_variable = { var = ygu_data_quality value = 2 }
+            add_to_variable = { var = ygu_truth_gap value = -2 }
+            add_to_variable = { var = yug_elite_loyalty value = -1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_audit_inspect_sites = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 20
+        days_re_enable = 400
+        visible = {
+            has_country_flag = YGU_contract_audit_active
+            NOT = { has_country_flag = YGU_contract_audit_inspect_task }
+        }
+        complete_effect = {
+            set_country_flag = YGU_contract_audit_inspect_task
+            add_to_variable = { var = ygu_data_quality value = 1 }
+            add_to_variable = { var = ygu_northern_reliability value = 2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_audit_negotiate_settlement = {
+        icon = GFX_decision_category_power_struggle
+        cost = 10
+        days_re_enable = 400
+        visible = {
+            has_country_flag = YGU_contract_audit_active
+            NOT = { has_country_flag = YGU_contract_audit_settlement_task }
+        }
+        complete_effect = {
+            set_country_flag = YGU_contract_audit_settlement_task
+            add_to_variable = { var = yug_elite_loyalty value = 2 }
+            add_to_variable = { var = yug_shadow_power value = 1 }
+            add_to_variable = { var = ygu_truth_gap value = 1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+
+YGU_industrial_conversion = {
+    YGU_launch_industrial_conversion = {
+        icon = GFX_YGU_region_surgut
+        cost = 45
+        fire_only_once = yes
+        visible = {
+            has_country_flag = YGU_post_defeat_spawned
+            has_country_flag = YGU_leader_route_locked
+            NOT = { has_country_flag = YGU_industrial_conversion_started }
+            NOT = { has_country_flag = YGU_industrial_conversion_resolved }
+            577 = { is_owned_by = YGU }
+            580 = { is_owned_by = YGU }
+        }
+        complete_effect = {
+            set_country_flag = YGU_industrial_conversion_started
+            clr_country_flag = YGU_industry_workshop_task
+            clr_country_flag = YGU_industry_armament_task
+            clr_country_flag = YGU_industry_training_task
+            country_event = { id = YGU_decision_programs.3 }
+            country_event = { id = YGU_decision_programs.4 days = 180 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_industry_reopen_service_workshop = {
+        icon = GFX_YGU_region_surgut
+        cost = 30
+        fire_only_once = yes
+        visible = {
+            has_country_flag = YGU_industrial_conversion_started
+            NOT = { has_country_flag = YGU_industry_workshop_task }
+            577 = { is_owned_by = YGU }
+        }
+        complete_effect = {
+            set_country_flag = YGU_industry_workshop_task
+            add_to_variable = { var = ygu_northern_reliability value = 2 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_industry_convert_repair_line = {
+        icon = GFX_decision_category_economic_gas_wars
+        cost = 35
+        fire_only_once = yes
+        visible = {
+            has_country_flag = YGU_industrial_conversion_started
+            NOT = { has_country_flag = YGU_industry_armament_task }
+            580 = { is_owned_by = YGU }
+        }
+        complete_effect = {
+            set_country_flag = YGU_industry_armament_task
+            add_to_variable = { var = yug_formal_power value = 1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    YGU_industry_train_technical_staff = {
+        icon = GFX_decision_category_power_struggle
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_country_flag = YGU_industrial_conversion_started
+            NOT = { has_country_flag = YGU_industry_training_task }
+        }
+        complete_effect = {
+            set_country_flag = YGU_industry_training_task
+            add_to_variable = { var = yug_living_standards value = 1 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
