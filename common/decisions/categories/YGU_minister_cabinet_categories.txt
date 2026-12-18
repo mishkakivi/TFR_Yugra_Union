@@ -1,9 +1,0 @@
-﻿# Cabinet Management — appears after a ministerial cabinet has been assigned.
-YGU_ministerial_cabinet = {
-    icon = GFX_decision_category_economic_gas_wars
-    priority = 15
-    visible = {
-        tag = YGU
-        has_country_flag = YGU_cabinet_initialized
-    }
-}

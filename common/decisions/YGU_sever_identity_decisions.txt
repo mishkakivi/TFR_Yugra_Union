@@ -1,9 +1,0 @@
-YGU_sever_identity_category = {
- YGU_reveal_sever_identity = {
-  cost = 25
-  fire_only_once = yes
-  visible = { has_country_flag = YGU_flag_sever NOT = { has_country_flag = YGU_sever_identity_revealed } NOT = { has_country_flag = YGU_sever_identity_kept } }
-  complete_effect = { country_event = { id = YGU_sever.12 } }
-  ai_will_do = { factor = 0 }
- }
-}

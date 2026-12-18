@@ -1,4 +1,0 @@
-﻿l_german:
- YGU_debug_tools:0 "Debug-Werkzeuge der Jugra-Union"
- YGU_DEBUG_form_yugra_now:0 "[DEBUG] Jugra zwangsweise gründen"
- YGU_DEBUG_form_yugra_now_desc:0 "Notfall-Cheat für Tests: Fügt Jugra Kerngebiete hinzu, versucht, die Jugra-Union aus der Kontrolle des aktuellen Besitzers des Staates Jugra (Staat 580) freizusetzen, und überträgt ihr Surgut, Jamal und Jugra. Außerdem wird das Flag für Russlands Niederlage gesetzt, damit die reguläre Initialisierung beim nächsten Monatstick ausgeführt werden kann. Nur zu Debug-Zwecken."

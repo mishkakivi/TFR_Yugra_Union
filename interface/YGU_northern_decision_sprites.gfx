@@ -1,5 +1,0 @@
-spriteTypes = {
- spriteType = { name = GFX_YGU_decision_snow_clearing texturefile = "gfx/interface/decisions/YGU_decision_snow_clearing.png" }
- spriteType = { name = GFX_YGU_decision_escorted_convoys texturefile = "gfx/interface/decisions/YGU_decision_escorted_convoys.png" }
- spriteType = { name = GFX_YGU_decision_northern_road_fund texturefile = "gfx/interface/decisions/YGU_decision_northern_road_fund.png" }
-}

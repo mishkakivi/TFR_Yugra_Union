@@ -1,9 +1,0 @@
-# Emergency/debug tools. Available to any country so YGU can be spawned even if its normal post-defeat hook fails.
-YGU_debug_tools = {
-    icon = GFX_decision_category_power_struggle
-    priority = 999
-    visible = {
-        tag = YGU
-        has_country_flag = YGU_debug_tools_enabled
-    }
-}

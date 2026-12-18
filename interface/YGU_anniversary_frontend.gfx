@@ -1,6 +1,0 @@
-spriteTypes = {
- spriteType = {
-  name = GFX_YGURA_menu_background_preview
-  texturefile = "gfx/interface/YGURA_MENU_0_0_6.tga"
- }
-}
