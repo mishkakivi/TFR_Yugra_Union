@@ -1,4 +1,0 @@
-﻿l_english:
- YGU_debug_tools:0 "Yugra Union Debug Tools"
- YGU_DEBUG_form_yugra_now:0 "[DEBUG] Force the Formation of Yugra"
- YGU_DEBUG_form_yugra_now_desc:0 "Emergency testing cheat: adds Yugra cores, attempts to release the Yugra Union from the current owner of the Yugra state (state 580), and transfers Surgut, Yamal and Yugra to it. It also sets the Russian defeat flag so the normal initializer can run on the next monthly tick. Debug use only."
