@@ -1,0 +1,67 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_navalnyy_portrait"
+        texturefile = "gfx/leaders/YGU/navalnyy.dds"
+    }
+    spriteType = {
+        name = "GFX_bogdanov_portrait"
+        texturefile = "gfx/leaders/YGU/bogdanov.dds"
+    }
+    spriteType = {
+        name = "GFX_miller_portrait"
+        texturefile = "gfx/leaders/YGU/gazprom.dds"
+    }
+    spriteType = {
+        name = "GFX_medvedev_default_portrait"
+        texturefile = "gfx/leaders/YGU/medvedev.dds"
+    }
+    spriteType = {
+        name = "GFX_medvedev_glass_portrait"
+        texturefile = "gfx/leaders/YGU/medvedevok.dds"
+    }
+    spriteType = {
+        name = "GFX_mikhalkov_portrait"
+        texturefile = "gfx/leaders/YGU/mikha.dds"
+    }
+    spriteType = {
+        name = "GFX_putin_military_portrait"
+        texturefile = "gfx/leaders/YGU/putinmil.dds"
+    }
+    spriteType = {
+        name = "GFX_putin_glass_portrait"
+        texturefile = "gfx/leaders/YGU/putinok.dds"
+    }
+    spriteType = {
+        name = "GFX_putin_prem_portrait"
+        texturefile = "gfx/leaders/YGU/putinprem.dds"
+    }
+    spriteType = {
+        name = "GFX_putin_president_portrait"
+        texturefile = "gfx/leaders/YGU/putinprez.dds"
+    }
+    spriteType = {
+        name = "GFX_utkin_portrait"
+        texturefile = "gfx/leaders/YGU/utkin.dds"
+    }
+    spriteType = {
+        name = "GFX_vagit_portrait"
+        texturefile = "gfx/leaders/YGU/vagit.dds"
+    }
+    spriteType = {
+        name = "GFX_vagit_default_portrait"
+        texturefile = "gfx/leaders/YGU/vagitdef.dds"
+    }
+    spriteType = {
+        name = "GFX_zolotov_portrait"
+        texturefile = "gfx/leaders/YGU/zolotov.dds"
+    }
+
+    spriteType = {
+        name = "GFX_zhaba_portrait"
+        texturefile = "gfx/leaders/KLD/zhaba.dds"
+    }
+    spriteType = {
+        name = "GFX_vadutz_portrait"
+        texturefile = "gfx/leaders/KLD/vadutz.dds"
+    }
+}
