@@ -1,4 +1,4 @@
-# Югорская уния | Сабмод для The Fire Rises
+# RU: Югорская уния | Сабмод для The Fire Rises
 
 Фанатский сабмод для The Fire Rises в Hearts of Iron IV.
 
@@ -10,7 +10,7 @@
 
 Мод находится в разработке. Новые фокусы, события, политические пути, игровые механики и арты постепенно добавляются и дорабатываются.
 
-# Yugra Union | The Fire Rises Submod
+# EN: Yugra Union | The Fire Rises Submod
 A fan-made submod for The Fire Rises in Hearts of Iron IV.
 
 Yugra Union takes place after Russia’s defeat in the Second European War, when the country is left divided and occupied. In the Urals and Western Siberia, a new state begins to take shape around the oil and gas regions of Khanty-Mansi and Yamalo-Nenets.
