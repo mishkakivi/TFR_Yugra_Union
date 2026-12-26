@@ -4,11 +4,12 @@ country_event = {
     id = YGU_newyear.1
     title = YGU_newyear.1.t
     desc = YGU_newyear.1.d
-    picture = 
+    picture = GFX_report_event_generic_truck
     is_triggered_only = yes
     fire_only_once = yes
 
     option = {
         name = YGU_newyear.1.a
+        custom_effect_tooltip = YGU_newyear.1.a.tt
     }
 }
