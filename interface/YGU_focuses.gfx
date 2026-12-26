@@ -1,0 +1,16 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_kaliningrad_nato_focus"
+        texturefile = "gfx/interface/goals/kaliningrad_focuses/kaliningrad_nato_focus.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_kaliningrad_perestroyka_focus"
+        texturefile = "gfx/interface/goals/kaliningrad_focuses/kaliningrad_perestroyka_focus.dds"
+    }
+
+    spriteType = {
+        name = "GFX_kaliningrad_drg_focus"
+        texturefile = "gfx/interface/goals/kaliningrad_focuses/kaliningrad_drg_focus.dds"
+    }
+}

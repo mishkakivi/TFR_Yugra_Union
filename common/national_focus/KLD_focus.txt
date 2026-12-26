@@ -1,0 +1,69 @@
+focus_tree = {
+    id = KLD_focus_tree
+    country = KLD
+    default = no
+
+    focus = {
+        id = KLD_nato_administration
+        icon = GFX_kaliningrad_nato_focus
+        x = 0
+        y = 0
+        cost = 3
+        completion_reward = {
+            add_stability = -0.05
+            add_war_support = -0.1
+        }
+    }
+
+    focus = {
+        id = KLD_zapusk_rekon
+        icon = GFX_kaliningrad_perestroyka_focus
+        x = 0
+        y = 1.2
+        cost = 3
+        prerequisite = { focus = KLD_nato_administration }
+        completion_reward = {
+            add_timed_idea = {
+                idea = KLD_perestroyka
+                days = 90
+            }
+        }
+    }
+
+    focus = {
+        id = KLD_zapusk_drg
+        icon = GFX_kaliningrad_drg_focus
+        x = 6
+        y = 0
+        cost = 4
+        completion_reward = {
+            add_political_power = 30
+            add_idea = KLD_rabotayet_drg
+        }
+    }
+
+    focus = {
+        id = KLD_programms
+        icon = GFX_goal_YGU_focus_placeholder_working
+        x = 2
+        y = 2.5
+        cost = 3
+        prerequisite = { focus = KLD_zapusk_rekon }
+        completion_reward = {
+            add_stability = 0.05
+            
+        }
+    }
+
+    focus = {
+        id = KLD_osobaya_zona
+        icon = GFX_goal_YGU_focus_placeholder_working
+        x = 0
+        y = 2.5
+        cost = 3
+        prerequisite = { focus = KLD_zapusk_rekon }
+        completion_reward = {
+
+        }
+    }
+}
